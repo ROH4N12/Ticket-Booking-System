@@ -65,6 +65,11 @@ An event ticket booking system built for the Incubyte assessment, enabling users
 | `backend/.env` | `NODE_ENV` | Runtime environment (`development`, `test`, `production`) | `development` |
 | `backend/.env` | `DATABASE_URL` | Prisma connection string for development | `postgresql://ticket_user:YOUR_PASSWORD@localhost:5432/ticket_booking?schema=public` |
 | `backend/.env` | `TEST_DATABASE_URL` | Prisma connection string for tests | `postgresql://ticket_user:YOUR_PASSWORD@localhost:5432/ticket_booking_test?schema=public` |
+| `backend/.env` | `JWT_SECRET` | Secret key for signing JWTs (min 32 chars) | `YOUR_JWT_SECRET` |
+| `backend/.env` | `JWT_EXPIRES_IN` | JWT lifetime (optional, default `1h`) | `1h` |
+| `backend/.env` | `ADMIN_EMAIL` | Email for the seeded admin account (seed script only) | `admin@example.com` |
+| `backend/.env` | `ADMIN_PASSWORD` | Password for the seeded admin account (min 8 chars, seed script only) | `YOUR_ADMIN_PASSWORD` |
+| `backend/.env` | `ADMIN_NAME` | Display name for the seeded admin (optional, default `Administrator`) | `Administrator` |
 
 ### 2. Start PostgreSQL
 From the repository root:
@@ -78,11 +83,20 @@ Wait until `ticket-booking-postgres` shows `(healthy)`. On first startup, the in
 ```powershell
 cd backend
 npm install
+npx prisma migrate dev
 npm run dev
 ```
 The API will log `Server listening on port 3000 (development)`.
 
-### 4. Resetting the Database
+### 4. Seed the Admin User
+Set `ADMIN_EMAIL`, `ADMIN_PASSWORD` (at least 8 characters), and optionally `ADMIN_NAME` in `backend\.env`, then run:
+```powershell
+cd backend
+npm run seed:admin
+```
+The script prints `Admin created` (or `Admin already exists` on subsequent runs) and never modifies an existing `USER` account with the same email.
+
+### 5. Resetting the Database
 If you need to wipe the PostgreSQL volume and re-run initialization (for example, after changing credentials):
 ```powershell
 docker compose down -v

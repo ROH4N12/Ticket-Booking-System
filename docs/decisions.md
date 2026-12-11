@@ -64,8 +64,8 @@ This document records architectural and technical decisions for the Event Ticket
 - **Date:** 2026-12-11
 - **Status:** Accepted
 - **Context:** Certain endpoints are restricted to admin users, and public registration should not allow arbitrary self-promotion to admin.
-- **Decision:** Provision the admin account through a database seed script configured with an environment variable for the admin email.
-- **Consequences:** Admin privileges are controlled outside public registration endpoints and no admin credentials are hardcoded in source control.
+- **Decision:** Provision the admin account through an idempotent seed script (`npm run seed:admin`) configured via `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and optional `ADMIN_NAME` (default `"Administrator"`). These variables are required only when running the seed script, not when starting the server. If an existing user with the same email has role `USER`, the seed script refuses to promote or modify that account and exits with an error for the operator to resolve manually.
+- **Consequences:** Admin privileges are controlled outside public registration endpoints, no admin credentials are hardcoded in source control, and existing regular user accounts cannot be silently escalated to admin.
 
 ## ADR-007: Authentication and Password Policy
 
@@ -108,3 +108,44 @@ This document records architectural and technical decisions for the Event Ticket
 - **Context:** Authenticated users receive a JWT on login, and login failures must not leak whether an email address is registered through either error payloads or response timing.
 - **Decision:** Issue JWTs with `sub` set to the user's numeric ID serialized as a string and `role` set to the user's `Role` (`USER` or `ADMIN`), using `JWT_SECRET` and `JWT_EXPIRES_IN` (default `1h`) from validated environment config. Return `400 VALIDATION_ERROR` for malformed login input and an identical `401 INVALID_CREDENTIALS` response for both unknown emails and wrong passwords. When an email is not found, still execute one `bcrypt` comparison against a fixed dummy hash so response timing matches the wrong-password path.
 - **Consequences:** Token verification can extract `userId` and `role` without extra database lookups, expired tokens fail automatically after 1 hour, and account enumeration via error messages or timing side channels is mitigated.
+
+
+## ADR-012: Authentication Middleware, Error Codes, and Stateless Role Trust
+
+- **Date:** 2026-12-11
+- **Status:** Accepted
+- **Context:** Protected and admin-only routes require consistent authentication and authorization enforcement without adding unnecessary database lookups on every request.
+- **Decision:** Require the `Authorization: Bearer <token>` scheme only. Return `401 UNAUTHENTICATED` when the header is missing, non-Bearer, or empty; `401 TOKEN_EXPIRED` when a JWT is expired (`TokenExpiredError`, subclassing `InvalidTokenError`); `401 INVALID_TOKEN` for malformed, tampered, or invalid-claim tokens; and `403 FORBIDDEN` when an authenticated user lacks the `ADMIN` role. Trust the `role` claim embedded in the signed JWT for its 1-hour lifetime rather than querying the database per request, and do not add an unrequested `/api/auth/me` endpoint.
+- **Consequences:** Route protection is stateless and fast, all auth failures follow the standard `{ error: { code, message } }` payload, and role changes take effect once the 1-hour token expires or the user logs in again.
+
+
+## ADR-013: Event Field Rules, Reserved Soft-Deleted Codes, Pricing, and Date Format
+
+- **Date:** 2026-12-11
+- **Status:** Accepted
+- **Context:** Event creation requires strict input validation, case-insensitive uniqueness on event codes even under concurrent requests, safe monetary representation, and unambiguous UTC timestamps.
+- **Decision:** Enforce the following rules for events:
+  - `code`: trimmed, uppercased, 3–20 alphanumeric characters (`/^[A-Z0-9]{3,20}$/`), backed by a database `UNIQUE` constraint so concurrent creates map `P2002` to `409 DUPLICATE_EVENT_CODE`. Soft-deleted events keep their `code` reserved rather than allowing reuse.
+  - `name`: trimmed, 1–120 characters; `venue`: trimmed, 1–200 characters.
+  - `category`: trimmed, lowercased, restricted to `concert`, `conference`, `sports`, or `theatre`.
+  - `priceCents` and `seatsAvailable`: non-negative integers (`>= 0`); prices are stored as integer minor units.
+  - `startsAt`: ISO-8601 datetime string with an explicit timezone offset (`Z` or `±HH:MM`), parsed and stored in UTC.
+- **Consequences:** All event timestamps are normalized to UTC regardless of client timezone, monetary calculations avoid floating-point rounding, and historical booking references to soft-deleted event codes remain unambiguous.
+
+
+## ADR-014: Excluding seatsAvailable from PUT /api/events/:id
+
+- **Date:** 2026-12-11
+- **Status:** Accepted
+- **Context:** Admins can edit event metadata via `PUT /api/events/:id` while users concurrently book or cancel tickets that atomically decrement or increment `seatsAvailable`.
+- **Decision:** Exclude `seatsAvailable` from `PUT /api/events/:id` and reject any update request containing `seatsAvailable` with `400 VALIDATION_ERROR` directing callers to `POST /api/events/:id/add-seats`.
+- **Consequences:** Concurrent bookings and cancellations cannot be accidentally overwritten by a stale `PUT` payload, and all seat capacity additions go through the dedicated transactional `add-seats` endpoint.
+
+
+## ADR-015: Atomic Event Soft Delete and Booking Data Retention
+
+- **Date:** 2026-12-11
+- **Status:** Accepted
+- **Context:** Admins must be able to delete events via `DELETE /api/events/:id` without breaking historical bookings, and repeated or concurrent delete calls must not succeed twice.
+- **Decision:** Implement `DELETE /api/events/:id` as an atomic conditional soft delete (`UPDATE "Event" SET "deletedAt" = $2 WHERE id = $1 AND "deletedAt" IS NULL`), returning `204` with an empty body on first deletion and `404 EVENT_NOT_FOUND` if the row does not exist or is already deleted. Keep the row in PostgreSQL with its `code` still reserved under the `UNIQUE` constraint, exclude soft-deleted rows from `findById` and event listings, and retain the event record so existing bookings preserve their event details.
+- **Consequences:** Concurrent or repeated delete requests cannot both succeed, deleted event codes cannot be accidentally reused, and user booking history remains intact.
