@@ -19,3 +19,17 @@ model User {
   role         Role     @default(USER)
   createdAt    DateTime @default(now())
 }
+
+model Event {
+  id             Int       @id @default(autoincrement())
+  code           String    @unique
+  name           String
+  venue          String
+  category       String
+  startsAt       DateTime
+  priceCents     Int
+  seatsAvailable Int
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  deletedAt      DateTime?
+}
