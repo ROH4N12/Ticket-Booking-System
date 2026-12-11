@@ -11,3 +11,15 @@ export class EmailAlreadyRegisteredError extends AppError {
     super(409, 'EMAIL_ALREADY_REGISTERED', message);
   }
 }
+
+export class InvalidCredentialsError extends AppError {
+  constructor(message = 'Invalid email or password') {
+    super(401, 'INVALID_CREDENTIALS', message);
+  }
+}
+
+export class InvalidTokenError extends AppError {
+  constructor(message = 'Invalid or expired token') {
+    super(401, 'INVALID_TOKEN', message);
+  }
+}
