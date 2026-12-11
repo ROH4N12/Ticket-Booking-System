@@ -43,5 +43,13 @@ An event ticket booking system built for the Incubyte assessment, enabling users
 ## Testing
 > *Placeholder: Instructions for running unit, integration, and end-to-end tests will be added as test suites are implemented.*
 
-## AI Usage Disclosure
-This project uses AI assistance during development. Unmodified AI conversation exports are stored in the `prompts/` directory for transparency.
+## AI Usage Disclosure & Design References
+This project uses AI assistance during development. To maintain full transparency:
+- **Conversation Exports (`prompts/`):** Original, unmodified AI conversation exports are stored in `prompts/` using ordered, descriptive filenames:
+  - `01-chatgpt and claude -brainstorming`
+  - `02-stitch-ui-design`
+  - `03-antigravity-repository-setup`
+  - `04-antigravity-backend-development`
+  - `05-antigravity-frontend-development`
+  - `06-antigravity-testing`
+- **Design References (`design/`):** Final UI design screenshots and visual references are stored in `design/`.
