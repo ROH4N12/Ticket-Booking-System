@@ -13,10 +13,28 @@ An event ticket booking system built for the Incubyte assessment, enabling users
 ## Project Structure
 ```text
 .
-├── design/          # Final UI design screenshots
-├── prompts/         # Unmodified AI conversation exports
-├── .gitignore       # Git ignore rules
-└── README.md        # Project documentation
+├── backend/
+│   ├── prisma/          # Database schema and migrations
+│   ├── src/
+│   │   ├── config/      # Application configuration
+│   │   ├── controllers/ # Request/response handlers
+│   │   ├── errors/      # Custom error definitions
+│   │   ├── middleware/  # Express/HTTP middleware
+│   │   ├── repositories/# Data access layer
+│   │   ├── routes/      # API route definitions
+│   │   ├── services/    # Business logic layer
+│   │   └── utils/       # Shared utility helpers
+│   └── tests/
+│       ├── integration/ # Integration tests
+│       └── unit/        # Unit tests
+├── design/              # Final UI design screenshots
+├── docs/
+│   └── decisions.md     # Architecture Decision Records (ADRs)
+├── frontend/            # Frontend application
+├── prompts/             # Unmodified AI conversation exports
+├── .gitignore           # Git ignore rules
+├── docker-compose.yml   # Container orchestration placeholder
+└── README.md            # Project documentation
 ```
 
 ## Installation
