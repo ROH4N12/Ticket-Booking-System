@@ -14,6 +14,7 @@ export interface CreateUserData {
   name: string;
   email: string;
   passwordHash: string;
+  role?: Role;
 }
 
 export interface UserRepository {
@@ -37,7 +38,7 @@ export class PrismaUserRepository implements UserRepository {
           name: data.name,
           email: data.email,
           passwordHash: data.passwordHash,
-          role: 'USER',
+          role: data.role ?? 'USER',
         },
       });
     } catch (error) {
