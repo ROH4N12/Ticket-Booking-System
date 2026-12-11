@@ -28,6 +28,25 @@ This document defines the permanent development, testing, security, documentatio
 - Never fabricate test results.
 - Do not disable failing tests simply to make the test suite pass.
 - Explain the cause of test failures before modifying existing tests.
+- Show the exact command that was run and its real output. Never state that tests pass without showing the output.
+- Tests use a separate test database, never the development database.
+- Reset data between tests. Avoid sleeps and time-dependent flakiness.
+
+## TDD Stages (Mandatory Stops)
+
+- Work in three stages and stop after each one for developer review.
+- **Red:** Write failing tests only. Run them, show the real failure output, then stop. Write no implementation code in this stage.
+- **Green:** After approval, write the minimum code to pass. Run the full suite, show the real output, then stop. Do not change tests in this stage.
+- **Refactor:** Only with all tests passing. Improve structure without changing behavior, rerun the full suite, then stop.
+- Never combine tests and implementation in one stage.
+
+## Project Context
+
+- Stack: Node.js, TypeScript (strict), Express, Prisma, PostgreSQL, Jest, Supertest. Frontend: Vite, React, Tailwind CSS. No other frameworks without approval.
+- Requirements are in `docs/requirements.md`. Resolved ambiguities are in `docs/decisions.md`. Follow both. If something is unclear, ask, or record the assumption in `docs/decisions.md` before coding.
+- Prices are integer minor units. Timestamps are UTC. Time-dependent logic uses an injectable Clock, not `new Date()` inside services.
+- Booking, cancellation and add-seats each run in a single database transaction, with an atomic conditional update so seats never go below zero.
+- Register `/api/events/search` before `/api/events/:id`.
 
 ## Security Practices
 
@@ -37,6 +56,17 @@ This document defines the permanent development, testing, security, documentatio
 - Implement consistent error handling.
 - Avoid exposing sensitive information in API responses.
 - Follow secure database access practices.
+- Hash passwords with bcrypt; never return password hashes; login returns the same error for an unknown email and a wrong password; the JWT secret comes from the environment.
+
+## Frontend Practices
+
+- Follow the screenshots in `design/` and the Tailwind tokens in the frontend config.
+- Show only the fields in `docs/requirements.md`. No fees, tiers, refunds or ticket caps.
+- Handle loading, empty, error, sold-out and started states.
+
+## Protected Files
+
+- Never modify, rename, summarize or delete anything in `prompts/` or `design/`.
 
 ## Documentation Practices
 
@@ -48,6 +78,8 @@ This document defines the permanent development, testing, security, documentatio
 - Document setup instructions, environment variables, and testing commands.
 
 ## Git Restrictions
+
+The agent does not create commits, trailers or attribution. The developer adds the assessment's required `Co-authored-by` trailer manually to every AI-assisted commit and documents AI usage in `README.md` under 'My AI Usage'. These rules keep commits under developer control; they are not meant to hide AI use.
 
 - Never create Git commits automatically.
 - Never add yourself as a co-author.
