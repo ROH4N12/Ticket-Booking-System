@@ -1,5 +1,6 @@
 import { DuplicateEventCodeError, EventNotFoundError } from '../errors/eventErrors';
 import { EventRecord, EventRepository } from '../repositories/eventRepository';
+import { Clock, systemClock } from '../utils/clock';
 import {
   validateCreateEventInput,
   validateUpdateEventInput,
@@ -34,7 +35,10 @@ function toPublicEvent(event: EventRecord): PublicEvent {
 }
 
 export class EventService {
-  constructor(private readonly eventRepository: EventRepository) {}
+  constructor(
+    private readonly eventRepository: EventRepository,
+    private readonly clock: Clock = systemClock
+  ) {}
 
   async createEvent(rawInput: unknown): Promise<PublicEvent> {
     const input = validateCreateEventInput(rawInput);
@@ -73,5 +77,16 @@ export class EventService {
     }
 
     return toPublicEvent(updated);
+  }
+
+  async deleteEvent(id: number): Promise<void> {
+    if (!this.eventRepository.softDelete) {
+      throw new Error('EventRepository does not support softDelete operations');
+    }
+
+    const deleted = await this.eventRepository.softDelete(id, this.clock.now());
+    if (!deleted) {
+      throw new EventNotFoundError();
+    }
   }
 }

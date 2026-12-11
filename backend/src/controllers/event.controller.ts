@@ -21,5 +21,14 @@ export function createEventController(eventService: EventService) {
         next(error);
       }
     },
+    remove: async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+      try {
+        const id = parsePositiveIntId(req.params.id, 'id');
+        await eventService.deleteEvent(id);
+        res.status(204).send();
+      } catch (error) {
+        next(error);
+      }
+    },
   };
 }

@@ -19,5 +19,6 @@ const eventRouter = Router();
 
 eventRouter.post('/', authenticate, requireAdmin, eventController.create);
 eventRouter.put('/:id', authenticate, requireAdmin, eventController.update);
+eventRouter.delete('/:id', authenticate, requireAdmin, eventController.remove);
 
 export { eventRouter };

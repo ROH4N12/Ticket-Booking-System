@@ -32,6 +32,7 @@ export interface EventRepository {
   findById?(id: number): Promise<EventRecord | null>;
   create(data: CreateEventData): Promise<EventRecord>;
   update?(id: number, data: UpdateEventData): Promise<EventRecord | null>;
+  softDelete?(id: number, deletedAt: Date): Promise<EventRecord | null>;
 }
 
 export class PrismaEventRepository implements EventRepository {
@@ -82,5 +83,18 @@ export class PrismaEventRepository implements EventRepository {
       }
       throw error;
     }
+  }
+
+  async softDelete(id: number, deletedAt: Date): Promise<EventRecord | null> {
+    const result = await this.prisma.event.updateMany({
+      where: { id, deletedAt: null },
+      data: { deletedAt },
+    });
+
+    if (result.count === 0) {
+      return null;
+    }
+
+    return this.prisma.event.findUnique({ where: { id } });
   }
 }
