@@ -19,7 +19,25 @@ export class InvalidCredentialsError extends AppError {
 }
 
 export class InvalidTokenError extends AppError {
-  constructor(message = 'Invalid or expired token') {
-    super(401, 'INVALID_TOKEN', message);
+  constructor(message = 'Invalid or expired token', code = 'INVALID_TOKEN') {
+    super(401, code, message);
+  }
+}
+
+export class TokenExpiredError extends InvalidTokenError {
+  constructor(message = 'Token has expired') {
+    super(message, 'TOKEN_EXPIRED');
+  }
+}
+
+export class UnauthenticatedError extends AppError {
+  constructor(message = 'Authentication required') {
+    super(401, 'UNAUTHENTICATED', message);
+  }
+}
+
+export class ForbiddenError extends AppError {
+  constructor(message = 'Admin access required') {
+    super(403, 'FORBIDDEN', message);
   }
 }

@@ -1,6 +1,6 @@
 import { Role } from '@prisma/client';
 import jwt from 'jsonwebtoken';
-import { InvalidTokenError } from '../errors/authErrors';
+import { InvalidTokenError, TokenExpiredError } from '../errors/authErrors';
 
 export interface TokenPayload {
   userId: number;
@@ -41,7 +41,10 @@ export class TokenService {
         userId,
         role: decoded.role,
       };
-    } catch {
+    } catch (error) {
+      if (error instanceof jwt.TokenExpiredError) {
+        throw new TokenExpiredError();
+      }
       throw new InvalidTokenError();
     }
   }
