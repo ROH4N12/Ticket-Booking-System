@@ -37,8 +37,63 @@ An event ticket booking system built for the Incubyte assessment, enabling users
 └── README.md            # Project documentation
 ```
 
-## Installation
-> *Placeholder: Installation and setup instructions will be added once the application stack and dependencies are initialized.*
+## Installation (Windows PowerShell)
+
+### Prerequisites
+- **Node.js 20+** and **npm**
+- **Docker Desktop** installed and running (`docker info` succeeds)
+
+### 1. Configure Environment Variables
+1. Copy both `.env.example` files from the repository root:
+   ```powershell
+   Copy-Item .env.example .env
+   Copy-Item backend\.env.example backend\.env
+   ```
+2. Choose your database credentials (any valid username/database names, and a password using **only letters and digits** with no special characters so it is safe inside a PostgreSQL URL).
+3. Update `.env` and `backend\.env` so the username, password, port, and database names match in both files (replacing `YOUR_PASSWORD` with your chosen password).
+
+#### Environment Variables
+
+| File | Variable | Purpose | Example / Placeholder |
+| --- | --- | --- | --- |
+| `.env` | `POSTGRES_USER` | PostgreSQL superuser for the container | `ticket_user` |
+| `.env` | `POSTGRES_PASSWORD` | PostgreSQL password (alphanumeric only) | `YOUR_PASSWORD` |
+| `.env` | `POSTGRES_DB` | Development database name | `ticket_booking` |
+| `.env` | `POSTGRES_TEST_DB` | Separate test database name | `ticket_booking_test` |
+| `.env` | `POSTGRES_PORT` | Host port mapped to PostgreSQL `5432` | `5432` |
+| `backend/.env` | `PORT` | Port the Express API listens on | `3000` |
+| `backend/.env` | `NODE_ENV` | Runtime environment (`development`, `test`, `production`) | `development` |
+| `backend/.env` | `DATABASE_URL` | Prisma connection string for development | `postgresql://ticket_user:YOUR_PASSWORD@localhost:5432/ticket_booking?schema=public` |
+| `backend/.env` | `TEST_DATABASE_URL` | Prisma connection string for tests | `postgresql://ticket_user:YOUR_PASSWORD@localhost:5432/ticket_booking_test?schema=public` |
+
+### 2. Start PostgreSQL
+From the repository root:
+```powershell
+docker compose up -d
+docker compose ps
+```
+Wait until `ticket-booking-postgres` shows `(healthy)`. On first startup, the init script creates both the development database and the separate test database.
+
+### 3. Start the Backend
+```powershell
+cd backend
+npm install
+npm run dev
+```
+The API will log `Server listening on port 3000 (development)`.
+
+### 4. Resetting the Database
+If you need to wipe the PostgreSQL volume and re-run initialization (for example, after changing credentials):
+```powershell
+docker compose down -v
+docker compose up -d
+```
+
+### Troubleshooting
+- **`docker` is not recognized**: Install Docker Desktop for Windows, start it, and open a new PowerShell window so `PATH` refreshes.
+- **`Missing required environment variable`**: Ensure both `.env` (repo root) and `backend\.env` exist and have non-empty values for every variable listed above.
+- **Port `5432` already in use**: Stop any local PostgreSQL service or other container using port `5432`, or set `POSTGRES_PORT` to an unused port in `.env` and update `DATABASE_URL` / `TEST_DATABASE_URL` in `backend\.env` to match.
+- **Password mismatch after changing credentials**: PostgreSQL only applies `POSTGRES_USER` and `POSTGRES_PASSWORD` when the data volume is first initialized. Run `docker compose down -v` and `docker compose up -d` to recreate the volume with the updated `.env` credentials.
 
 ## Testing
 > *Placeholder: Instructions for running unit, integration, and end-to-end tests will be added as test suites are implemented.*
