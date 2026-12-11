@@ -9,6 +9,8 @@ export interface EnvConfig {
   nodeEnv: NodeEnv;
   databaseUrl: string;
   testDatabaseUrl: string;
+  jwtSecret: string;
+  jwtExpiresIn: string;
 }
 
 const VALID_NODE_ENVS: readonly NodeEnv[] = ['development', 'test', 'production'];
@@ -38,17 +40,28 @@ function parseNodeEnv(rawNodeEnv: string): NodeEnv {
   return rawNodeEnv as NodeEnv;
 }
 
+function parseJwtSecret(rawSecret: string): string {
+  if (rawSecret.length < 32) {
+    throw new Error('JWT_SECRET environment variable must be at least 32 characters long');
+  }
+  return rawSecret;
+}
+
 export function loadEnv(): EnvConfig {
   const port = parsePort(requireEnv('PORT'));
   const nodeEnv = parseNodeEnv(requireEnv('NODE_ENV'));
   const databaseUrl = requireEnv('DATABASE_URL');
   const testDatabaseUrl = requireEnv('TEST_DATABASE_URL');
+  const jwtSecret = parseJwtSecret(requireEnv('JWT_SECRET'));
+  const jwtExpiresIn = process.env.JWT_EXPIRES_IN?.trim() || '1h';
 
   return {
     port,
     nodeEnv,
     databaseUrl,
     testDatabaseUrl,
+    jwtSecret,
+    jwtExpiresIn,
   };
 }
 
