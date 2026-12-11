@@ -43,13 +43,23 @@ An event ticket booking system built for the Incubyte assessment, enabling users
 ## Testing
 > *Placeholder: Instructions for running unit, integration, and end-to-end tests will be added as test suites are implemented.*
 
-## AI Usage Disclosure & Design References
-This project uses AI assistance during development. To maintain full transparency:
-- **Conversation Exports (`prompts/`):** Original, unmodified AI conversation exports are stored in `prompts/` using ordered, descriptive filenames:
-  - `01-chatgpt and claude -brainstorming`
-  - `02-stitch-ui-design`
-  - `03-antigravity-repository-setup`
-  - `04-antigravity-backend-development`
-  - `05-antigravity-frontend-development`
-  - `06-antigravity-testing`
-- **Design References (`design/`):** Final UI design screenshots and visual references are stored in `design/`.
+## My AI Usage
+
+### AI tools used
+TODO: developer to write
+
+### How I used them
+`AGENTS.md` sets rules for the coding agent, and the developer commits manually and adds the `Co-authored-by` trailer.
+
+TODO: developer to write
+
+### Reflection
+TODO: developer to write
+
+### Prompt history
+`prompts/` holds unmodified AI conversation exports.
+
+Naming rule: one file per tool session, lowercase, hyphens, no spaces, format `NN-tool-topic`.
+
+## Design References
+Final UI design screenshots and visual references are stored in `design/`.
