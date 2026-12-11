@@ -18,5 +18,6 @@ const authenticate = createAuthenticate(tokenService);
 const eventRouter = Router();
 
 eventRouter.post('/', authenticate, requireAdmin, eventController.create);
+eventRouter.put('/:id', authenticate, requireAdmin, eventController.update);
 
 export { eventRouter };

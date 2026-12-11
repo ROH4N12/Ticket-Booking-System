@@ -1,6 +1,9 @@
-import { DuplicateEventCodeError } from '../errors/eventErrors';
+import { DuplicateEventCodeError, EventNotFoundError } from '../errors/eventErrors';
 import { EventRecord, EventRepository } from '../repositories/eventRepository';
-import { validateCreateEventInput } from '../utils/eventValidation';
+import {
+  validateCreateEventInput,
+  validateUpdateEventInput,
+} from '../utils/eventValidation';
 
 export interface PublicEvent {
   id: number;
@@ -43,5 +46,32 @@ export class EventService {
 
     const created = await this.eventRepository.create(input);
     return toPublicEvent(created);
+  }
+
+  async updateEvent(id: number, rawInput: unknown): Promise<PublicEvent> {
+    const input = validateUpdateEventInput(rawInput);
+
+    if (!this.eventRepository.findById || !this.eventRepository.update) {
+      throw new Error('EventRepository does not support update operations');
+    }
+
+    const existing = await this.eventRepository.findById(id);
+    if (!existing) {
+      throw new EventNotFoundError();
+    }
+
+    if (input.code && input.code !== existing.code) {
+      const conflict = await this.eventRepository.findByCode(input.code);
+      if (conflict && conflict.id !== id) {
+        throw new DuplicateEventCodeError();
+      }
+    }
+
+    const updated = await this.eventRepository.update(id, input);
+    if (!updated) {
+      throw new EventNotFoundError();
+    }
+
+    return toPublicEvent(updated);
   }
 }

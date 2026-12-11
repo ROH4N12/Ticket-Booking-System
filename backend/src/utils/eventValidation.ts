@@ -13,9 +13,31 @@ export interface ValidatedCreateEventInput {
   seatsAvailable: number;
 }
 
+export type ValidatedUpdateEventInput = Partial<
+  Omit<ValidatedCreateEventInput, 'seatsAvailable'>
+>;
+
 const EVENT_CODE_REGEX = /^[A-Z0-9]{3,20}$/;
 const ISO_DATETIME_WITH_TZ_REGEX =
   /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
+
+function assertPlainObject(raw: unknown): Record<string, unknown> {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new ValidationError('Request body must be a JSON object');
+  }
+  return raw as Record<string, unknown>;
+}
+
+function parseCode(value: unknown): string {
+  if (typeof value !== 'string') {
+    throw new ValidationError('code must be a string');
+  }
+  const code = value.trim().toUpperCase();
+  if (!EVENT_CODE_REGEX.test(code)) {
+    throw new ValidationError('code must be 3 to 20 alphanumeric characters');
+  }
+  return code;
+}
 
 function parseNonEmptyString(value: unknown, field: string, maxLength: number): string {
   if (typeof value !== 'string') {
@@ -31,6 +53,30 @@ function parseNonEmptyString(value: unknown, field: string, maxLength: number): 
   return trimmed;
 }
 
+function parseCategory(value: unknown): EventCategory {
+  if (typeof value !== 'string') {
+    throw new ValidationError('category must be a string');
+  }
+  const category = value.trim().toLowerCase() as EventCategory;
+  if (!EVENT_CATEGORIES.includes(category)) {
+    throw new ValidationError(
+      `category must be one of: ${EVENT_CATEGORIES.join(', ')}`
+    );
+  }
+  return category;
+}
+
+function parseStartsAt(value: unknown): Date {
+  if (typeof value !== 'string' || !ISO_DATETIME_WITH_TZ_REGEX.test(value)) {
+    throw new ValidationError('startsAt must be an ISO-8601 datetime with timezone');
+  }
+  const startsAt = new Date(value);
+  if (Number.isNaN(startsAt.getTime())) {
+    throw new ValidationError('startsAt must be a valid datetime');
+  }
+  return startsAt;
+}
+
 function parseNonNegativeInt(value: unknown, field: string): number {
   if (typeof value !== 'number' || !Number.isInteger(value) || value < 0) {
     throw new ValidationError(`${field} must be a non-negative integer`);
@@ -38,52 +84,54 @@ function parseNonNegativeInt(value: unknown, field: string): number {
   return value;
 }
 
+export function parsePositiveIntId(rawId: unknown, label = 'id'): number {
+  if (typeof rawId !== 'string' || !/^\d+$/.test(rawId)) {
+    throw new ValidationError(`${label} must be a positive integer`);
+  }
+  const parsed = Number(rawId);
+  if (!Number.isSafeInteger(parsed) || parsed <= 0) {
+    throw new ValidationError(`${label} must be a positive integer`);
+  }
+  return parsed;
+}
+
 export function validateCreateEventInput(raw: unknown): ValidatedCreateEventInput {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
-    throw new ValidationError('Request body must be a JSON object');
-  }
+  const body = assertPlainObject(raw);
 
-  const body = raw as Record<string, unknown>;
+  return {
+    code: parseCode(body.code),
+    name: parseNonEmptyString(body.name, 'name', 120),
+    venue: parseNonEmptyString(body.venue, 'venue', 200),
+    category: parseCategory(body.category),
+    startsAt: parseStartsAt(body.startsAt),
+    priceCents: parseNonNegativeInt(body.priceCents, 'priceCents'),
+    seatsAvailable: parseNonNegativeInt(body.seatsAvailable, 'seatsAvailable'),
+  };
+}
 
-  if (typeof body.code !== 'string') {
-    throw new ValidationError('code must be a string');
-  }
-  const code = body.code.trim().toUpperCase();
-  if (!EVENT_CODE_REGEX.test(code)) {
-    throw new ValidationError('code must be 3 to 20 alphanumeric characters');
-  }
+export function validateUpdateEventInput(raw: unknown): ValidatedUpdateEventInput {
+  const body = assertPlainObject(raw);
 
-  const name = parseNonEmptyString(body.name, 'name', 120);
-  const venue = parseNonEmptyString(body.venue, 'venue', 200);
-
-  if (typeof body.category !== 'string') {
-    throw new ValidationError('category must be a string');
-  }
-  const category = body.category.trim().toLowerCase() as EventCategory;
-  if (!EVENT_CATEGORIES.includes(category)) {
+  if (body.seatsAvailable !== undefined) {
     throw new ValidationError(
-      `category must be one of: ${EVENT_CATEGORIES.join(', ')}`
+      'seatsAvailable cannot be updated here; use the add-seats endpoint'
     );
   }
 
-  if (typeof body.startsAt !== 'string' || !ISO_DATETIME_WITH_TZ_REGEX.test(body.startsAt)) {
-    throw new ValidationError('startsAt must be an ISO-8601 datetime with timezone');
-  }
-  const startsAt = new Date(body.startsAt);
-  if (Number.isNaN(startsAt.getTime())) {
-    throw new ValidationError('startsAt must be a valid datetime');
+  const patch: ValidatedUpdateEventInput = {};
+
+  if (body.code !== undefined) patch.code = parseCode(body.code);
+  if (body.name !== undefined) patch.name = parseNonEmptyString(body.name, 'name', 120);
+  if (body.venue !== undefined) patch.venue = parseNonEmptyString(body.venue, 'venue', 200);
+  if (body.category !== undefined) patch.category = parseCategory(body.category);
+  if (body.startsAt !== undefined) patch.startsAt = parseStartsAt(body.startsAt);
+  if (body.priceCents !== undefined) {
+    patch.priceCents = parseNonNegativeInt(body.priceCents, 'priceCents');
   }
 
-  const priceCents = parseNonNegativeInt(body.priceCents, 'priceCents');
-  const seatsAvailable = parseNonNegativeInt(body.seatsAvailable, 'seatsAvailable');
+  if (Object.keys(patch).length === 0) {
+    throw new ValidationError('At least one updatable field is required');
+  }
 
-  return {
-    code,
-    name,
-    venue,
-    category,
-    startsAt,
-    priceCents,
-    seatsAvailable,
-  };
+  return patch;
 }

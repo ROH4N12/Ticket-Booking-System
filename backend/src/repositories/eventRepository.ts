@@ -25,9 +25,13 @@ export interface CreateEventData {
   seatsAvailable: number;
 }
 
+export type UpdateEventData = Partial<Omit<CreateEventData, 'seatsAvailable'>>;
+
 export interface EventRepository {
   findByCode(code: string): Promise<EventRecord | null>;
+  findById?(id: number): Promise<EventRecord | null>;
   create(data: CreateEventData): Promise<EventRecord>;
+  update?(id: number, data: UpdateEventData): Promise<EventRecord | null>;
 }
 
 export class PrismaEventRepository implements EventRepository {
@@ -36,6 +40,12 @@ export class PrismaEventRepository implements EventRepository {
   async findByCode(code: string): Promise<EventRecord | null> {
     return this.prisma.event.findUnique({
       where: { code },
+    });
+  }
+
+  async findById(id: number): Promise<EventRecord | null> {
+    return this.prisma.event.findFirst({
+      where: { id, deletedAt: null },
     });
   }
 
@@ -50,6 +60,25 @@ export class PrismaEventRepository implements EventRepository {
         error.code === 'P2002'
       ) {
         throw new DuplicateEventCodeError();
+      }
+      throw error;
+    }
+  }
+
+  async update(id: number, data: UpdateEventData): Promise<EventRecord | null> {
+    try {
+      return await this.prisma.event.update({
+        where: { id, deletedAt: null },
+        data,
+      });
+    } catch (error) {
+      if (error instanceof Prisma.PrismaClientKnownRequestError) {
+        if (error.code === 'P2002') {
+          throw new DuplicateEventCodeError();
+        }
+        if (error.code === 'P2025') {
+          return null;
+        }
       }
       throw error;
     }

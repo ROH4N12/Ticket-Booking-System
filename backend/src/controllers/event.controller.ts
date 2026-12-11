@@ -1,5 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import { EventService } from '../services/eventService';
+import { parsePositiveIntId } from '../utils/eventValidation';
 
 export function createEventController(eventService: EventService) {
   return {
@@ -7,6 +8,15 @@ export function createEventController(eventService: EventService) {
       try {
         const event = await eventService.createEvent(req.body);
         res.status(201).json(event);
+      } catch (error) {
+        next(error);
+      }
+    },
+    update: async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+      try {
+        const id = parsePositiveIntId(req.params.id, 'id');
+        const event = await eventService.updateEvent(id, req.body);
+        res.status(200).json(event);
       } catch (error) {
         next(error);
       }
