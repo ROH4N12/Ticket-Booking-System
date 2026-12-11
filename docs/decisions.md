@@ -90,3 +90,21 @@ This document records architectural and technical decisions for the Event Ticket
 - **Context:** The backend requires a real relational database for development and integration testing without tests clobbering development data.
 - **Decision:** Run PostgreSQL via `docker-compose.yml` and configure a separate test database for automated test runs.
 - **Consequences:** Development and test environments share the same database engine while keeping test state isolated and safely resettable between tests.
+
+
+## ADR-010: Error Response Format and bcryptjs Selection
+
+- **Date:** 2026-12-11
+- **Status:** Accepted
+- **Context:** All API endpoints need a consistent, machine-readable error payload, and password hashing must install and run reliably on Windows without native C++ build tools.
+- **Decision:** Standardize error responses as `{ "error": { "code": "<UPPER_SNAKE_CASE>", "message": "<clear message>" } }`, and use `bcryptjs` (pure JavaScript implementation of bcrypt) for password hashing and verification.
+- **Consequences:** Clients and tests can assert stable error codes (`VALIDATION_ERROR`, `EMAIL_ALREADY_REGISTERED`, etc.) across all endpoints, and `bcryptjs` installs cleanly on Windows and Linux with identical bcrypt compatibility.
+
+
+## ADR-011: JWT Claims, Expiry, Login Errors, and Timing Equalization
+
+- **Date:** 2026-12-11
+- **Status:** Accepted
+- **Context:** Authenticated users receive a JWT on login, and login failures must not leak whether an email address is registered through either error payloads or response timing.
+- **Decision:** Issue JWTs with `sub` set to the user's numeric ID serialized as a string and `role` set to the user's `Role` (`USER` or `ADMIN`), using `JWT_SECRET` and `JWT_EXPIRES_IN` (default `1h`) from validated environment config. Return `400 VALIDATION_ERROR` for malformed login input and an identical `401 INVALID_CREDENTIALS` response for both unknown emails and wrong passwords. When an email is not found, still execute one `bcrypt` comparison against a fixed dummy hash so response timing matches the wrong-password path.
+- **Consequences:** Token verification can extract `userId` and `role` without extra database lookups, expired tokens fail automatically after 1 hour, and account enumeration via error messages or timing side channels is mitigated.
