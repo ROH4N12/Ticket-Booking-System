@@ -18,6 +18,7 @@ export function createBookingRouter(clock: Clock = systemClock): Router {
 
   const router = Router();
 
+  router.get('/me', authenticate, bookingController.listMine);
   router.post('/:id/cancel', authenticate, bookingController.cancel);
 
   return router;

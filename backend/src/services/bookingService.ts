@@ -126,6 +126,18 @@ export class BookingService {
         };
     }
   }
+
+  async listMyBookings(userId: number): Promise<CancelledBooking[]> {
+    if (!this.bookingRepository.findByUserId) {
+      throw new Error('BookingRepository does not support findByUserId');
+    }
+
+    const bookings = await this.bookingRepository.findByUserId(userId);
+    return bookings.map((booking) => ({
+      ...toPublicBooking(booking),
+      cancelledAt: booking.cancelledAt,
+    }));
+  }
 }
 
 function parsePositiveBookingId(rawId: unknown): number {

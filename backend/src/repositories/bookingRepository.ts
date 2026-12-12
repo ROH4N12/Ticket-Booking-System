@@ -56,6 +56,7 @@ export interface BookingRepository {
   cancelConfirmedBooking?(
     input: CancelConfirmedBookingInput
   ): Promise<CancelConfirmedBookingResult>;
+  findByUserId?(userId: number): Promise<BookingWithEvent[]>;
 }
 
 class TotalTooLargeRollbackError extends Error {}
@@ -206,5 +207,26 @@ export class PrismaBookingRepository implements BookingRepository {
 
       return { outcome: 'event_started' };
     });
+  }
+
+  async findByUserId(userId: number): Promise<BookingWithEvent[]> {
+    const bookings = await this.prisma.booking.findMany({
+      where: { userId },
+      orderBy: [{ bookedAt: 'desc' }, { id: 'desc' }],
+      include: {
+        event: {
+          select: {
+            id: true,
+            code: true,
+            name: true,
+            venue: true,
+            category: true,
+            startsAt: true,
+          },
+        },
+      },
+    });
+
+    return bookings;
   }
 }
