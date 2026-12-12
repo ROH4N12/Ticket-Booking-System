@@ -12,6 +12,14 @@ export function createEventController(eventService: EventService) {
         next(error);
       }
     },
+    search: async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+      try {
+        const events = await eventService.searchEvents(req.query);
+        res.status(200).json({ events });
+      } catch (error) {
+        next(error);
+      }
+    },
     create: async (req: Request, res: Response, next: NextFunction): Promise<void> => {
       try {
         const event = await eventService.createEvent(req.body);

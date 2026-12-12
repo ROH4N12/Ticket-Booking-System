@@ -45,6 +45,10 @@ export interface EventRepository {
   softDelete?(id: number, deletedAt: Date): Promise<EventRecord | null>;
 }
 
+function escapeLikePattern(value: string): string {
+  return value.replace(/[\\%_]/g, '\\$&');
+}
+
 export class PrismaEventRepository implements EventRepository {
   constructor(private readonly prisma: PrismaClient) {}
 
@@ -60,9 +64,37 @@ export class PrismaEventRepository implements EventRepository {
     });
   }
 
-  async findMany(_criteria: EventSearchCriteria): Promise<EventRecord[]> {
+  async findMany(criteria: EventSearchCriteria): Promise<EventRecord[]> {
+    const where: Prisma.EventWhereInput = { deletedAt: null };
+
+    if (criteria.q !== undefined) {
+      const escapedQ = escapeLikePattern(criteria.q);
+      where.OR = [
+        { name: { contains: escapedQ, mode: 'insensitive' } },
+        { venue: { contains: escapedQ, mode: 'insensitive' } },
+      ];
+    }
+
+    if (criteria.category !== undefined) {
+      where.category = criteria.category;
+    }
+
+    if (criteria.from !== undefined || criteria.to !== undefined) {
+      where.startsAt = {
+        ...(criteria.from !== undefined ? { gte: criteria.from } : {}),
+        ...(criteria.to !== undefined ? { lte: criteria.to } : {}),
+      };
+    }
+
+    if (criteria.minPriceCents !== undefined || criteria.maxPriceCents !== undefined) {
+      where.priceCents = {
+        ...(criteria.minPriceCents !== undefined ? { gte: criteria.minPriceCents } : {}),
+        ...(criteria.maxPriceCents !== undefined ? { lte: criteria.maxPriceCents } : {}),
+      };
+    }
+
     return this.prisma.event.findMany({
-      where: { deletedAt: null },
+      where,
       orderBy: [{ startsAt: 'asc' }, { id: 'asc' }],
     });
   }

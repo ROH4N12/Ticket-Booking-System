@@ -18,6 +18,7 @@ const authenticate = createAuthenticate(tokenService);
 const eventRouter = Router();
 
 eventRouter.get('/', authenticate, eventController.list);
+eventRouter.get('/search', authenticate, eventController.search);
 eventRouter.post('/', authenticate, requireAdmin, eventController.create);
 eventRouter.put('/:id', authenticate, requireAdmin, eventController.update);
 eventRouter.delete('/:id', authenticate, requireAdmin, eventController.remove);

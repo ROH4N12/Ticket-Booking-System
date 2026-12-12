@@ -5,6 +5,7 @@ import {
   validateCreateEventInput,
   validateUpdateEventInput,
 } from '../utils/eventValidation';
+import { parseEventSearchCriteria } from '../utils/parseEventSearchCriteria';
 
 export interface PublicEvent {
   id: number;
@@ -96,6 +97,17 @@ export class EventService {
     }
 
     const events = await this.eventRepository.findMany({});
+    return events.map(toPublicEvent);
+  }
+
+  async searchEvents(rawQuery: unknown): Promise<PublicEvent[]> {
+    const criteria = parseEventSearchCriteria(rawQuery);
+
+    if (!this.eventRepository.findMany) {
+      throw new Error('EventRepository does not support findMany operations');
+    }
+
+    const events = await this.eventRepository.findMany(criteria);
     return events.map(toPublicEvent);
   }
 }
