@@ -149,3 +149,55 @@ This document records architectural and technical decisions for the Event Ticket
 - **Context:** Admins must be able to delete events via `DELETE /api/events/:id` without breaking historical bookings, and repeated or concurrent delete calls must not succeed twice.
 - **Decision:** Implement `DELETE /api/events/:id` as an atomic conditional soft delete (`UPDATE "Event" SET "deletedAt" = $2 WHERE id = $1 AND "deletedAt" IS NULL`), returning `204` with an empty body on first deletion and `404 EVENT_NOT_FOUND` if the row does not exist or is already deleted. Keep the row in PostgreSQL with its `code` still reserved under the `UNIQUE` constraint, exclude soft-deleted rows from `findById` and event listings, and retain the event record so existing bookings preserve their event details.
 - **Consequences:** Concurrent or repeated delete requests cannot both succeed, deleted event codes cannot be accidentally reused, and user booking history remains intact.
+
+
+## ADR-016: Event Listing Response Shape, Ordering, and Non-Pagination
+
+- **Date:** 2026-12-12
+- **Status:** Accepted
+- **Context:** Authenticated users and admins need a predictable event listing endpoint (`GET /api/events`) that supports the events dashboard, including rendering already-started and sold-out events in a disabled booking state.
+- **Decision:** Return `{ "events": [...] }` containing all non-deleted (`deletedAt IS NULL`) events—including started and sold-out events—with `deletedAt` omitted, sorted by `startsAt` ascending and `id` ascending for deterministic tie-breaking. Do not paginate `GET /api/events` for the current assessment scope.
+- **Consequences:** Clients receive a consistent object envelope, deterministic ordering across runs, and full visibility of started/sold-out events without extra requests; if event volume grows significantly later, cursor or offset pagination can be added as an optional query parameter.
+
+
+## ADR-017: Event Search Parameters, Boundaries, Wildcards, and Validation
+
+- **Date:** 2026-12-12
+- **Status:** Accepted
+- **Context:** Authenticated users need to search and filter events by keyword, category, date range, and price range via `GET /api/events/search` without SQL injection risks, wildcard surprises, or timezone ambiguity.
+- **Decision:**
+  - Support optional query parameters `q`, `category`, `from`, `to`, `minPrice`, and `maxPrice` combined with logical `AND`, ignoring unknown parameters and blank `q` values while rejecting repeated parameters with `400 VALIDATION_ERROR`.
+  - Match `q` case-insensitively against `name` or `venue` using Prisma's `contains` (`mode: 'insensitive'`), which escapes `%` and `_` so wildcard characters match literally.
+  - Normalize `category` to lowercase and restrict it to `concert`, `conference`, `sports`, or `theatre`.
+  - Require ISO-8601 datetimes with explicit timezone offsets for `from` and `to`, and non-negative integer minor units for `minPrice` and `maxPrice` (mapped to `minPriceCents` / `maxPriceCents`).
+  - Use inclusive bounds (`from <= startsAt <= to`, `minPriceCents <= priceCents <= maxPriceCents`) and reject `from > to` or `minPrice > maxPrice` with `400 VALIDATION_ERROR`.
+  - Register `GET /api/events/search` before `/:id` routes.
+- **Consequences:** All search filtering executes safely via Prisma's parameterized query API, literal `%` and `_` queries work without manual SQL escaping, and boundary comparisons are exact to the millisecond and minor unit.
+
+
+## ADR-018: Atomic Ticket Booking Transaction, Error Precedence, and Overflow Guard
+
+- **Date:** 2026-12-12
+- **Status:** Accepted
+- **Context:** Concurrent booking requests must never oversell seats, booking totals must reflect the event price at booking time without overflowing 32-bit PostgreSQL integers, and error responses must follow a deterministic precedence.
+- **Decision:**
+  - Expose `POST /api/events/:id/book` behind `authenticate` only (both `USER` and `ADMIN` roles may book), accepting `{ "tickets": n }` and returning `201` with `{ id, eventId, tickets, totalPriceCents, status, bookedAt, event }` (omitting `userId`).
+  - Enforce error precedence: `400 VALIDATION_ERROR` (invalid `:id`, invalid `tickets`, or `totalPriceCents > 2147483647`), then `404 EVENT_NOT_FOUND` (missing or soft-deleted), then `409 EVENT_STARTED` (`startsAt <= now`), then `409 INSUFFICIENT_SEATS` (stating remaining seats).
+  - Execute booking inside a single `prisma.$transaction`: perform an atomic conditional `updateMany` (`id`, `deletedAt: null`, `startsAt > now`, `seatsAvailable >= tickets`) decrementing `seatsAvailable`.
+  - When `count === 1`, the `UPDATE` has locked the event row, so read `priceCents` inside the same transaction, check `totalPriceCents <= 2147483647` (rolling back the transaction if exceeded), and insert the `CONFIRMED` booking with `bookedAt = clock.now()`.
+  - When `count === 0`, read the event inside the transaction to classify `event_not_found`, `event_started`, or `insufficient_seats` without modifying any row.
+- **Consequences:** Seat counts can never go below zero under parallel load, price changes cannot race with booking insertion, and failed bookings leave all tables unchanged.
+
+
+## ADR-019: Atomic Booking Cancellation, Ownership Enforcement, and Soft-Deleted Events
+
+- **Date:** 2026-12-12
+- **Status:** Accepted
+- **Context:** Booking owners must be able to cancel confirmed bookings before the event starts, restoring seats atomically even under concurrent cancel or booking requests, without leaking other users' bookings.
+- **Decision:**
+  - Expose `POST /api/bookings/:id/cancel` behind `authenticate` only, returning `200` with `{ id, eventId, tickets, totalPriceCents, status: "CANCELLED", bookedAt, cancelledAt, event }` (omitting `userId`) and leaving `totalPriceCents` unchanged.
+  - Enforce error precedence: `400 VALIDATION_ERROR` (invalid `:id`), then `404 BOOKING_NOT_FOUND` (missing booking or owned by another user—including when called by an `ADMIN`), then `409 BOOKING_ALREADY_CANCELLED`, then `409 EVENT_STARTED` (`startsAt <= now`).
+  - Execute cancellation inside a single `prisma.$transaction`: perform an atomic conditional `updateMany` (`id`, `userId`, `status: CONFIRMED`, `event: { startsAt: { gt: now } }`) setting `status = CANCELLED` and `cancelledAt = now`.
+  - When `count === 1`, read the locked booking's `tickets` and atomically increment `event.seatsAvailable` (even if the event was soft-deleted) inside the same transaction.
+  - When `count === 0`, read the booking inside the transaction to classify `booking_not_found`, `already_cancelled`, or `event_started` without modifying any row.
+- **Consequences:** Duplicate or concurrent cancel requests restore seats at most once, non-owners (including admins) cannot discover or cancel others' bookings, and cancellations on soft-deleted unstarted events still restore event capacity cleanly.
