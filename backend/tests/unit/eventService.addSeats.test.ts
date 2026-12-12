@@ -1,7 +1,11 @@
 import { ValidationError } from '../../src/errors/authErrors';
 import { EventStartedError } from '../../src/errors/bookingErrors';
 import { EventNotFoundError } from '../../src/errors/eventErrors';
-import { EventRecord, EventRepository } from '../../src/repositories/eventRepository';
+import {
+  AddSeatsResult,
+  EventRecord,
+  EventRepository,
+} from '../../src/repositories/eventRepository';
 import { EventService } from '../../src/services/eventService';
 import { FakeClock } from '../helpers/fakeClock';
 
@@ -23,7 +27,7 @@ function createSampleEventRecord(overrides: Partial<EventRecord> = {}): EventRec
 }
 
 function createSpyRepository(
-  addSeatsResult: unknown = {
+  addSeatsResult: AddSeatsResult = {
     outcome: 'added',
     event: createSampleEventRecord(),
   }

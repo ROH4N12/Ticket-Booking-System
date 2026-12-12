@@ -46,5 +46,17 @@ export function createEventController(eventService: EventService) {
         next(error);
       }
     },
+    addSeats: async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+      try {
+        const id = parsePositiveIntId(req.params.id, 'id');
+        const event = await eventService.addSeats({
+          eventId: id,
+          seats: req.body?.seats,
+        });
+        res.status(200).json(event);
+      } catch (error) {
+        next(error);
+      }
+    },
   };
 }

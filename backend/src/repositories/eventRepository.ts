@@ -36,6 +36,18 @@ export interface EventSearchCriteria {
   maxPriceCents?: number;
 }
 
+export interface AddSeatsInput {
+  eventId: number;
+  seats: number;
+  now: Date;
+}
+
+export type AddSeatsResult =
+  | { outcome: 'added'; event: EventRecord }
+  | { outcome: 'event_not_found' }
+  | { outcome: 'event_started' }
+  | { outcome: 'seat_limit_exceeded' };
+
 export interface EventRepository {
   findByCode(code: string): Promise<EventRecord | null>;
   findById?(id: number): Promise<EventRecord | null>;
@@ -43,6 +55,7 @@ export interface EventRepository {
   create(data: CreateEventData): Promise<EventRecord>;
   update?(id: number, data: UpdateEventData): Promise<EventRecord | null>;
   softDelete?(id: number, deletedAt: Date): Promise<EventRecord | null>;
+  addSeats?(input: AddSeatsInput): Promise<AddSeatsResult>;
 }
 
 function escapeLikePattern(value: string): string {
@@ -145,5 +158,44 @@ export class PrismaEventRepository implements EventRepository {
     }
 
     return this.prisma.event.findUnique({ where: { id } });
+  }
+
+  async addSeats(input: AddSeatsInput): Promise<AddSeatsResult> {
+    const MAX_PG_INT32 = 2_147_483_647;
+
+    return this.prisma.$transaction(async (tx) => {
+      const updated = await tx.event.updateMany({
+        where: {
+          id: input.eventId,
+          deletedAt: null,
+          startsAt: { gt: input.now },
+          seatsAvailable: { lte: MAX_PG_INT32 - input.seats },
+        },
+        data: {
+          seatsAvailable: { increment: input.seats },
+        },
+      });
+
+      if (updated.count === 1) {
+        const event = await tx.event.findUniqueOrThrow({
+          where: { id: input.eventId },
+        });
+        return { outcome: 'added', event };
+      }
+
+      const existing = await tx.event.findFirst({
+        where: { id: input.eventId, deletedAt: null },
+      });
+
+      if (!existing) {
+        return { outcome: 'event_not_found' };
+      }
+
+      if (existing.startsAt.getTime() <= input.now.getTime()) {
+        return { outcome: 'event_started' };
+      }
+
+      return { outcome: 'seat_limit_exceeded' };
+    });
   }
 }

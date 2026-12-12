@@ -30,6 +30,7 @@ export function createEventRouter(clock: Clock = systemClock): Router {
   router.get('/search', authenticate, eventController.search);
   router.post('/', authenticate, requireAdmin, eventController.create);
   router.post('/:id/book', authenticate, bookingController.book);
+  router.post('/:id/add-seats', authenticate, requireAdmin, eventController.addSeats);
   router.put('/:id', authenticate, requireAdmin, eventController.update);
   router.delete('/:id', authenticate, requireAdmin, eventController.remove);
 

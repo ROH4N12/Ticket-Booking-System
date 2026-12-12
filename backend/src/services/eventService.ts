@@ -1,3 +1,5 @@
+import { ValidationError } from '../errors/authErrors';
+import { EventStartedError } from '../errors/bookingErrors';
 import { DuplicateEventCodeError, EventNotFoundError } from '../errors/eventErrors';
 import { EventRecord, EventRepository } from '../repositories/eventRepository';
 import { Clock, systemClock } from '../utils/clock';
@@ -6,6 +8,7 @@ import {
   validateUpdateEventInput,
 } from '../utils/eventValidation';
 import { parseEventSearchCriteria } from '../utils/parseEventSearchCriteria';
+import { parseSeatCount } from '../utils/parseSeatCount';
 
 export interface PublicEvent {
   id: number;
@@ -109,5 +112,38 @@ export class EventService {
 
     const events = await this.eventRepository.findMany(criteria);
     return events.map(toPublicEvent);
+  }
+
+  async addSeats(input: { eventId: unknown; seats: unknown }): Promise<PublicEvent> {
+    const seats = parseSeatCount(input.seats);
+
+    if (
+      typeof input.eventId !== 'number' ||
+      !Number.isSafeInteger(input.eventId) ||
+      input.eventId <= 0
+    ) {
+      throw new ValidationError('eventId must be a positive integer');
+    }
+
+    if (!this.eventRepository.addSeats) {
+      throw new Error('EventRepository does not support addSeats operations');
+    }
+
+    const result = await this.eventRepository.addSeats({
+      eventId: input.eventId,
+      seats,
+      now: this.clock.now(),
+    });
+
+    switch (result.outcome) {
+      case 'event_not_found':
+        throw new EventNotFoundError();
+      case 'event_started':
+        throw new EventStartedError('Cannot add seats after the event has started');
+      case 'seat_limit_exceeded':
+        throw new ValidationError('Resulting seats exceed maximum allowed limit');
+      case 'added':
+        return toPublicEvent(result.event);
+    }
   }
 }
