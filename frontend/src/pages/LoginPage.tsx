@@ -1,4 +1,12 @@
-import { Eye, EyeOff, Lock, Mail, Ticket, User as UserIcon } from 'lucide-react';
+import {
+  AlertCircle,
+  Eye,
+  EyeOff,
+  Lock,
+  Mail,
+  Ticket,
+  User as UserIcon,
+} from 'lucide-react';
 import { useRef, useState, type FormEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ApiError, friendlyMessage } from '../api/client';
@@ -143,9 +151,9 @@ export function LoginPage() {
     <main className="flex min-h-screen items-center justify-center px-4 py-10 text-ivory">
       <GlowBackground />
 
-      <section className="glass-strong w-full max-w-md rounded-2xl p-8">
+      <section className="glass-strong w-full max-w-sm rounded-2xl p-7 sm:p-8">
         <div className="flex flex-col items-center text-center">
-          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brass/20 text-brass">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-brass/30 bg-brass/15 text-brass">
             <Ticket className="h-5 w-5" aria-hidden="true" />
           </span>
           <h1 className="mt-4 font-display text-2xl font-semibold text-ivory">
@@ -175,10 +183,10 @@ export function LoginPage() {
             role="tab"
             aria-selected={mode === 'login'}
             onClick={() => switchMode('login')}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+            className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
               mode === 'login'
-                ? 'bg-white/15 text-ivory'
-                : 'text-mist hover:text-ivory'
+                ? 'border-white/15 bg-white/15 text-ivory shadow-sm'
+                : 'border-transparent text-mist hover:text-ivory'
             }`}
           >
             Sign in
@@ -188,10 +196,10 @@ export function LoginPage() {
             role="tab"
             aria-selected={mode === 'register'}
             onClick={() => switchMode('register')}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+            className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
               mode === 'register'
-                ? 'bg-white/15 text-ivory'
-                : 'text-mist hover:text-ivory'
+                ? 'border-white/15 bg-white/15 text-ivory shadow-sm'
+                : 'border-transparent text-mist hover:text-ivory'
             }`}
           >
             Register
@@ -201,9 +209,10 @@ export function LoginPage() {
         {alertMessage && (
           <div
             role="alert"
-            className="mt-5 rounded-xl border border-soldout/50 bg-danger/80 px-4 py-2.5 text-sm text-ivory"
+            className="mt-5 flex items-center gap-2 rounded-xl border border-soldout/40 bg-danger/85 px-3.5 py-2.5 text-sm text-ivory"
           >
-            {alertMessage}
+            <AlertCircle className="h-4 w-4 shrink-0 text-ivory" aria-hidden="true" />
+            <span>{alertMessage}</span>
           </div>
         )}
 
@@ -231,12 +240,20 @@ export function LoginPage() {
                   aria-invalid={errors.name ? true : undefined}
                   aria-describedby={errors.name ? 'auth-name-error' : undefined}
                   placeholder="Elena R."
-                  className="w-full rounded-xl border border-white/15 bg-input py-2.5 pr-4 pl-10 text-sm text-ivory placeholder:text-mist/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                  className={`w-full rounded-xl border bg-input py-2.5 pr-4 pl-10 text-sm text-ivory transition-colors placeholder:text-mist/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+                    errors.name
+                      ? 'border-soldout/60'
+                      : 'border-white/15 hover:border-white/25'
+                  }`}
                 />
               </div>
               {errors.name && (
-                <p id="auth-name-error" className="mt-1.5 text-xs text-soldout">
-                  {errors.name}
+                <p
+                  id="auth-name-error"
+                  className="mt-1.5 flex items-center gap-1.5 text-xs text-soldout"
+                >
+                  <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{errors.name}</span>
                 </p>
               )}
             </div>
@@ -264,12 +281,20 @@ export function LoginPage() {
                 aria-invalid={errors.email ? true : undefined}
                 aria-describedby={errors.email ? 'auth-email-error' : undefined}
                 placeholder="elena@encore.events"
-                className="w-full rounded-xl border border-white/15 bg-input py-2.5 pr-4 pl-10 text-sm text-ivory placeholder:text-mist/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className={`w-full rounded-xl border bg-input py-2.5 pr-4 pl-10 text-sm text-ivory transition-colors placeholder:text-mist/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+                  errors.email
+                    ? 'border-soldout/60'
+                    : 'border-white/15 hover:border-white/25'
+                }`}
               />
             </div>
             {errors.email && (
-              <p id="auth-email-error" className="mt-1.5 text-xs text-soldout">
-                {errors.email}
+              <p
+                id="auth-email-error"
+                className="mt-1.5 flex items-center gap-1.5 text-xs text-soldout"
+              >
+                <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{errors.email}</span>
               </p>
             )}
           </div>
@@ -296,7 +321,11 @@ export function LoginPage() {
                 aria-invalid={errors.password ? true : undefined}
                 aria-describedby={errors.password ? 'auth-password-error' : undefined}
                 placeholder="Enter your password"
-                className="w-full rounded-xl border border-white/15 bg-input py-2.5 pr-11 pl-10 text-sm text-ivory placeholder:text-mist/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className={`w-full rounded-xl border bg-input py-2.5 pr-11 pl-10 text-sm text-ivory transition-colors placeholder:text-mist/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+                  errors.password
+                    ? 'border-soldout/60'
+                    : 'border-white/15 hover:border-white/25'
+                }`}
               />
               <button
                 type="button"
@@ -315,8 +344,12 @@ export function LoginPage() {
               <p className="mt-1.5 text-xs text-mist">At least 8 characters</p>
             )}
             {errors.password && (
-              <p id="auth-password-error" className="mt-1.5 text-xs text-soldout">
-                {errors.password}
+              <p
+                id="auth-password-error"
+                className="mt-1.5 flex items-center gap-1.5 text-xs text-soldout"
+              >
+                <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{errors.password}</span>
               </p>
             )}
           </div>
