@@ -230,3 +230,18 @@ This document records architectural and technical decisions for the Event Ticket
 - **Alternatives considered:** Read-modify-write in application code, or allowing seat additions on started events.
 - **Reasoning:** Atomic conditional increment prevents lost updates under concurrent `add-seats` and `book` traffic while enforcing the 32-bit integer boundary in the same statement.
 - **Trade-offs:** Returning `400 VALIDATION_ERROR` for `seat_limit_exceeded` keeps the error catalog minimal without introducing an extra 4xx code.
+
+### ADR-022: Frontend Foundation — Session Storage, Auth Errors, Formatting & Event States
+- **Date:** 2026-12-12
+- **Status:** Accepted
+- **Context:** The React SPA needs consistent client-side conventions for storing JWT sessions, handling `401` responses, formatting prices and timestamps, deriving event availability states, and completing user registration.
+- **Decision:**
+  - **Session Storage (`sessionStorage`):** JWT tokens and user profiles are stored in `sessionStorage` rather than `localStorage` so sessions automatically clear when the browser tab closes, reducing persistent XSS exposure. `loadSession` decodes the JWT `exp` claim locally to discard expired sessions without verifying the signature.
+  - **401 Handling:** The API client triggers `onUnauthorized` (logging the user out) only for `UNAUTHENTICATED`, `TOKEN_EXPIRED`, and `INVALID_TOKEN`. `401 INVALID_CREDENTIALS` from `POST /api/auth/login` does not call `onUnauthorized` because it represents wrong form credentials rather than an expired session.
+  - **Money Formatting & Input:** All prices remain integer minor units (`priceCents`, `totalPriceCents`) and are formatted as USD (`$85.00`) via `Intl.NumberFormat`; admin dollar inputs are converted strictly to integer cents before submission.
+  - **Local-Time Display:** UTC ISO timestamps from the API are formatted in the user's local timezone using `Intl` (`18 Dec 2026, 8:00 PM` with uppercase `AM`/`PM`), and search date filters convert local `YYYY-MM-DD` boundaries into UTC ISO instants.
+  - **Derived Event States:** Events are classified in precedence order as `started` (`startsAt <= now`), `sold_out` (`seatsAvailable <= 0`), `few_seats` (`seatsAvailable < 10`, `FEW_SEATS_THRESHOLD = 10`), or `available`. Booking is enabled only for `available` and `few_seats`.
+  - **Registration Flow:** Because `POST /api/auth/register` returns only the created `User` without a JWT, the frontend follows successful registration with a `POST /api/auth/login` call to establish the session.
+- **Alternatives considered:** Storing tokens in `localStorage`, returning a JWT from `/register`, or adding date/money libraries (`dayjs`, `big.js`).
+- **Reasoning:** Built-in `Intl` and `sessionStorage` avoid extra dependencies while keeping all monetary math in integer cents and session boundaries clean.
+- **Trade-offs:** Users must sign in again when opening a new tab, and client-side `exp` checks rely on the browser clock (the server remains authoritative).
