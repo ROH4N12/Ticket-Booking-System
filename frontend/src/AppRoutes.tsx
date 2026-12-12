@@ -1,21 +1,10 @@
 import { Link, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/AppShell';
 import { GlowBackground } from './components/GlowBackground';
+import { LoginPage } from './pages/LoginPage';
 import { AdminRoute } from './routes/AdminRoute';
 import { GuestRoute } from './routes/GuestRoute';
 import { ProtectedRoute } from './routes/ProtectedRoute';
-
-function LoginPlaceholder() {
-  return (
-    <main className="flex min-h-screen items-center justify-center p-6">
-      <GlowBackground />
-      <div className="glass rounded-2xl p-8 text-center">
-        <h1 className="font-display text-2xl font-semibold text-ivory">Sign in</h1>
-        <p className="mt-2 text-sm text-mist">Authentication form will be built here.</p>
-      </div>
-    </main>
-  );
-}
 
 function PagePlaceholder({ title, description }: { title: string; description: string }) {
   return (
@@ -52,7 +41,7 @@ export function AppRoutes() {
         path="/login"
         element={
           <GuestRoute>
-            <LoginPlaceholder />
+            <LoginPage />
           </GuestRoute>
         }
       />

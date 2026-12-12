@@ -250,6 +250,8 @@ describe('Route guards and AppRoutes', () => {
       </AuthProvider>
     );
 
-    expect(screen.getByRole('heading', { name: /sign in|login/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /welcome to encore/i })
+    ).toBeInTheDocument();
   });
 });
