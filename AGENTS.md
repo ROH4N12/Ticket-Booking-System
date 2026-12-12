@@ -47,6 +47,7 @@ This document defines the permanent development, testing, security, documentatio
 - Prices are integer minor units. Timestamps are UTC. Time-dependent logic uses an injectable Clock, not `new Date()` inside services.
 - Booking, cancellation and add-seats each run in a single database transaction, with an atomic conditional update so seats never go below zero.
 - Register `/api/events/search` before `/api/events/:id`.
+- Frontend tests use Vitest and React Testing Library; visual components follow design/.
 
 ## Security Practices
 

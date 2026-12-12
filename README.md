@@ -96,7 +96,23 @@ npm run seed:admin
 ```
 The script prints `Admin created` (or `Admin already exists` on subsequent runs) and never modifies an existing `USER` account with the same email.
 
-### 5. Resetting the Database
+### 5. Start the Frontend
+Prerequisites: Node.js 20+ and npm, with the backend API running on `http://localhost:3000` (or set `VITE_API_PROXY_TARGET` in `frontend/.env` from `frontend/.env.example`).
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+Open the Vite URL printed in the terminal (default `http://localhost:5173`). Vite proxies `/api` requests to `VITE_API_PROXY_TARGET` (default `http://localhost:3000`), so run the backend (`cd backend; npm run dev`) and frontend (`cd frontend; npm run dev`) in separate terminals.
+
+Frontend test commands (from `frontend/`):
+```powershell
+npm test
+npm run test:coverage
+```
+
+### 6. Resetting the Database
 If you need to wipe the PostgreSQL volume and re-run initialization (for example, after changing credentials):
 ```powershell
 docker compose down -v

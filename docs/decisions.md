@@ -201,3 +201,32 @@ This document records architectural and technical decisions for the Event Ticket
   - When `count === 1`, read the locked booking's `tickets` and atomically increment `event.seatsAvailable` (even if the event was soft-deleted) inside the same transaction.
   - When `count === 0`, read the booking inside the transaction to classify `booking_not_found`, `already_cancelled`, or `event_started` without modifying any row.
 - **Consequences:** Duplicate or concurrent cancel requests restore seats at most once, non-owners (including admins) cannot discover or cancel others' bookings, and cancellations on soft-deleted unstarted events still restore event capacity cleanly.
+
+### ADR-020: My-Bookings Listing Contract (`GET /api/bookings/me`)
+- **Date:** 2026-12-12
+- **Status:** Accepted
+- **Context:** Authenticated users need a view of their own booking history (`GET /api/bookings/me`), including past bookings, cancelled bookings, and bookings for soft-deleted events.
+- **Decision:**
+  - `GET /api/bookings/me` is registered on the bookings router before any `/:id` route, behind `authenticate` only, and derives `userId` exclusively from the verified JWT token.
+  - The response is `{ bookings: [...] }`, where each item includes `id`, `eventId`, `tickets`, `totalPriceCents`, `status`, `bookedAt` (ISO UTC), `cancelledAt` (`null` while confirmed, ISO UTC when cancelled), and a nested `event` summary (`id`, `code`, `name`, `venue`, `category`, `startsAt`) without `priceCents`, `seatsAvailable`, or `deletedAt`, and never includes `userId`.
+  - Bookings are fetched in a single Prisma query with the event included, ordered newest-first by `bookedAt` descending then `id` descending.
+  - Both `CONFIRMED` and `CANCELLED` bookings, as well as bookings for soft-deleted events, are included.
+  - No pagination is implemented; all matching bookings for the user are returned and any query parameters are ignored.
+  - Admins calling `GET /api/bookings/me` see only their own bookings, matching regular users.
+- **Alternatives considered:** Paginated responses, omitting cancelled bookings or soft-deleted events, or returning a bare JSON array.
+- **Reasoning:** Wrapping in `{ bookings }` matches `{ events }` on `GET /api/events` and `GET /api/events/search`. Keeping cancelled and soft-deleted-event bookings preserves accurate user history.
+- **Trade-offs:** Returning all bookings without pagination keeps the API and client simple for the assessment scope, though a high-volume production system would later add cursor or page pagination.
+
+### ADR-021: Add-Seats Endpoint (`POST /api/events/:id/add-seats`)
+- **Date:** 2026-12-12
+- **Status:** Accepted
+- **Context:** Admins need a dedicated, concurrency-safe endpoint to increase `seatsAvailable` on an upcoming event without risking lost updates against parallel seat additions or ticket bookings.
+- **Decision:**
+  - `POST /api/events/:id/add-seats` is registered behind `authenticate` and `requireAdmin`, accepting `{ "seats": <positive safe integer> }` and returning `200` with the public event representation (excluding `deletedAt`). Extra body fields such as `priceCents`, `seatsAvailable`, or `code` are ignored.
+  - Error precedence is `401` (`UNAUTHENTICATED` / `TOKEN_EXPIRED` / `INVALID_TOKEN`), then `403` (`FORBIDDEN`), then `400` (`VALIDATION_ERROR`), then `404` (`EVENT_NOT_FOUND` for missing or soft-deleted events), then `409` (`EVENT_STARTED`).
+  - Per ADR-002, adding seats is rejected with `409 EVENT_STARTED` when `startsAt <= now`.
+  - Seat counts are capped at PostgreSQL 32-bit signed integer maximum (`2147483647`); additions that would exceed this limit fail with `400 VALIDATION_ERROR` (`seat_limit_exceeded`).
+  - `PrismaEventRepository.addSeats` executes inside a single database transaction using an atomic conditional `updateMany` (`id`, `deletedAt: null`, `startsAt > now`, `seatsAvailable <= 2147483647 - seats`) that increments `seatsAvailable` without a read-modify-write cycle. If 0 rows are updated, it reads the event within the transaction to classify `event_not_found`, `event_started`, or `seat_limit_exceeded`.
+- **Alternatives considered:** Read-modify-write in application code, or allowing seat additions on started events.
+- **Reasoning:** Atomic conditional increment prevents lost updates under concurrent `add-seats` and `book` traffic while enforcing the 32-bit integer boundary in the same statement.
+- **Trade-offs:** Returning `400 VALIDATION_ERROR` for `seat_limit_exceeded` keeps the error catalog minimal without introducing an extra 4xx code.
