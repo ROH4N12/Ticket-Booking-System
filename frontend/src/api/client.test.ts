@@ -238,7 +238,9 @@ describe('API client', () => {
   });
 
   it('searchEvents GETs /api/events/search with URL-encoded provided params and omits blank q', async () => {
-    const fetchImpl = vi.fn().mockResolvedValue(jsonResponse({ events: [] }));
+    const fetchImpl = vi
+      .fn()
+      .mockImplementation(() => Promise.resolve(jsonResponse({ events: [] })));
     const api = createApi({ getToken: () => 'tok', fetchImpl });
 
     await api.searchEvents({
