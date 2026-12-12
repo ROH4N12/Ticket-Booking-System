@@ -15,3 +15,15 @@ export class InsufficientSeatsError extends AppError {
     super(409, 'INSUFFICIENT_SEATS', message);
   }
 }
+
+export class BookingNotFoundError extends AppError {
+  constructor(message = 'Booking not found') {
+    super(404, 'BOOKING_NOT_FOUND', message);
+  }
+}
+
+export class BookingAlreadyCancelledError extends AppError {
+  constructor(message = 'Booking is already cancelled') {
+    super(409, 'BOOKING_ALREADY_CANCELLED', message);
+  }
+}

@@ -37,10 +37,25 @@ export type CreateConfirmedBookingResult =
   | { outcome: 'insufficient_seats'; seatsAvailable: number }
   | { outcome: 'total_too_large' };
 
+export interface CancelConfirmedBookingInput {
+  userId: number;
+  bookingId: number;
+  now: Date;
+}
+
+export type CancelConfirmedBookingResult =
+  | { outcome: 'cancelled'; booking: BookingWithEvent }
+  | { outcome: 'booking_not_found' }
+  | { outcome: 'already_cancelled' }
+  | { outcome: 'event_started' };
+
 export interface BookingRepository {
   createConfirmedBooking(
     input: CreateConfirmedBookingInput
   ): Promise<CreateConfirmedBookingResult>;
+  cancelConfirmedBooking?(
+    input: CancelConfirmedBookingInput
+  ): Promise<CancelConfirmedBookingResult>;
 }
 
 class TotalTooLargeRollbackError extends Error {}
@@ -125,5 +140,71 @@ export class PrismaBookingRepository implements BookingRepository {
       }
       throw error;
     }
+  }
+
+  async cancelConfirmedBooking(
+    input: CancelConfirmedBookingInput
+  ): Promise<CancelConfirmedBookingResult> {
+    return this.prisma.$transaction(async (tx) => {
+      const updated = await tx.booking.updateMany({
+        where: {
+          id: input.bookingId,
+          userId: input.userId,
+          status: 'CONFIRMED',
+          event: {
+            startsAt: { gt: input.now },
+          },
+        },
+        data: {
+          status: 'CANCELLED',
+          cancelledAt: input.now,
+        },
+      });
+
+      if (updated.count === 1) {
+        const booking = await tx.booking.findUniqueOrThrow({
+          where: { id: input.bookingId },
+        });
+
+        const event = await tx.event.update({
+          where: { id: booking.eventId },
+          data: {
+            seatsAvailable: { increment: booking.tickets },
+          },
+        });
+
+        return {
+          outcome: 'cancelled',
+          booking: {
+            ...booking,
+            event: {
+              id: event.id,
+              code: event.code,
+              name: event.name,
+              venue: event.venue,
+              category: event.category,
+              startsAt: event.startsAt,
+            },
+          },
+        };
+      }
+
+      const existing = await tx.booking.findFirst({
+        where: {
+          id: input.bookingId,
+          userId: input.userId,
+        },
+      });
+
+      if (!existing) {
+        return { outcome: 'booking_not_found' };
+      }
+
+      if (existing.status === 'CANCELLED') {
+        return { outcome: 'already_cancelled' };
+      }
+
+      return { outcome: 'event_started' };
+    });
   }
 }

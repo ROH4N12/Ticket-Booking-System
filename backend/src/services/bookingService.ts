@@ -1,6 +1,11 @@
 import { BookingStatus } from '@prisma/client';
 import { ValidationError } from '../errors/authErrors';
-import { EventStartedError, InsufficientSeatsError } from '../errors/bookingErrors';
+import {
+  BookingAlreadyCancelledError,
+  BookingNotFoundError,
+  EventStartedError,
+  InsufficientSeatsError,
+} from '../errors/bookingErrors';
 import { EventNotFoundError } from '../errors/eventErrors';
 import {
   BookingEventSummary,
@@ -20,10 +25,19 @@ export interface PublicBooking {
   event: BookingEventSummary;
 }
 
+export interface CancelledBooking extends PublicBooking {
+  cancelledAt: Date | null;
+}
+
 export interface BookTicketsInput {
   userId: number;
   eventId: unknown;
   tickets: unknown;
+}
+
+export interface CancelBookingInput {
+  userId: number;
+  bookingId: unknown;
 }
 
 function toPublicBooking(booking: BookingWithEvent): PublicBooking {
@@ -82,4 +96,52 @@ export class BookingService {
         return toPublicBooking(result.booking);
     }
   }
+
+  async cancelBooking(input: CancelBookingInput): Promise<CancelledBooking> {
+    const bookingId = parsePositiveBookingId(input.bookingId);
+
+    if (!this.bookingRepository.cancelConfirmedBooking) {
+      throw new Error('BookingRepository does not support cancelConfirmedBooking');
+    }
+
+    const result = await this.bookingRepository.cancelConfirmedBooking({
+      userId: input.userId,
+      bookingId,
+      now: this.clock.now(),
+    });
+
+    switch (result.outcome) {
+      case 'booking_not_found':
+        throw new BookingNotFoundError();
+      case 'already_cancelled':
+        throw new BookingAlreadyCancelledError();
+      case 'event_started':
+        throw new EventStartedError(
+          'Cannot cancel a booking after the event has started'
+        );
+      case 'cancelled':
+        return {
+          ...toPublicBooking(result.booking),
+          cancelledAt: result.booking.cancelledAt,
+        };
+    }
+  }
+}
+
+function parsePositiveBookingId(rawId: unknown): number {
+  if (typeof rawId === 'number') {
+    if (!Number.isSafeInteger(rawId) || rawId <= 0) {
+      throw new ValidationError('bookingId must be a positive integer');
+    }
+    return rawId;
+  }
+
+  if (typeof rawId === 'string' && /^\d+$/.test(rawId)) {
+    const parsed = Number(rawId);
+    if (Number.isSafeInteger(parsed) && parsed > 0) {
+      return parsed;
+    }
+  }
+
+  throw new ValidationError('bookingId must be a positive integer');
 }

@@ -17,5 +17,17 @@ export function createBookingController(bookingService: BookingService) {
         next(error);
       }
     },
+    cancel: async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+      try {
+        const bookingId = parsePositiveIntId(req.params.id, 'id');
+        const booking = await bookingService.cancelBooking({
+          userId: req.user!.id,
+          bookingId,
+        });
+        res.status(200).json(booking);
+      } catch (error) {
+        next(error);
+      }
+    },
   };
 }
