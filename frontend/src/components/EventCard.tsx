@@ -45,15 +45,23 @@ export function EventCard({ event, now, onBook }: EventCardProps) {
   return (
     <article
       data-status={status}
-      className={`glass ticket-notch flex flex-col rounded-2xl p-5 transition-opacity ${
-        status === 'started' ? 'opacity-70' : ''
+      className={`glass ticket-notch flex flex-col rounded-2xl p-4 transition-all sm:p-5 ${
+        status === 'started'
+          ? 'opacity-65'
+          : bookable
+            ? 'hover:border-white/35'
+            : ''
       }`}
     >
       <div
         aria-hidden="true"
         data-category={event.category}
-        className={`relative flex h-32 items-center justify-center overflow-hidden rounded-xl ${art.gradientClass} ${
-          status === 'sold_out' ? 'grayscale' : ''
+        className={`relative flex h-36 items-center justify-center overflow-hidden rounded-xl border border-white/10 ${art.gradientClass} ${
+          status === 'sold_out'
+            ? 'grayscale opacity-75'
+            : status === 'started'
+              ? 'opacity-75'
+              : ''
         }`}
       >
         <CategoryIcon className="h-9 w-9 text-ivory/80" aria-hidden="true" />
@@ -76,14 +84,14 @@ export function EventCard({ event, now, onBook }: EventCardProps) {
 
       <p className="mt-3 text-xs font-medium text-mist">{event.code}</p>
 
-      <h2 className="mt-1 font-display text-lg font-semibold text-ivory">
+      <h2 className="mt-1 font-display text-lg leading-snug font-semibold text-ivory">
         {event.name}
       </h2>
 
       <p className="mt-1 text-sm text-mist">{event.venue}</p>
       <p className="mt-0.5 text-sm text-mist">{formatDateTime(event.startsAt)}</p>
 
-      <div className="my-4 border-t border-dashed border-white/20" />
+      <div className="my-3.5 border-t border-dashed border-white/20" />
 
       <div className="mt-auto flex items-center justify-between gap-2">
         <span className="text-xs text-mist">Ticket price</span>
@@ -105,7 +113,11 @@ export function EventCard({ event, now, onBook }: EventCardProps) {
         <button
           type="button"
           disabled
-          className="mt-4 w-full cursor-not-allowed rounded-full border border-white/15 bg-white/10 px-4 py-2.5 text-sm font-semibold text-mist opacity-75"
+          className={`mt-4 w-full cursor-not-allowed rounded-full border px-4 py-2.5 text-sm font-semibold text-mist ${
+            status === 'sold_out'
+              ? 'border-soldout/25 bg-oxblood/25'
+              : 'border-white/10 bg-ink/50'
+          }`}
         >
           {status === 'sold_out' ? 'Sold out' : 'Started'}
         </button>

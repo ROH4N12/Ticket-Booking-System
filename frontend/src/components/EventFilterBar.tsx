@@ -30,8 +30,8 @@ export function EventFilterBar({
       aria-label="Filter events"
       className="glass rounded-2xl p-4 sm:p-5"
     >
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-5">
-        <div>
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-6">
+        <div className="md:col-span-2">
           <label
             htmlFor="filter-q"
             className="block text-xs font-medium text-mist"
@@ -49,7 +49,7 @@ export function EventFilterBar({
               value={filters.q}
               onChange={(e) => updateField('q', e.target.value)}
               placeholder="Symphony, Blue Note, Theatre..."
-              className="w-full rounded-xl border border-white/15 bg-input py-2 pr-3 pl-9 text-sm text-ivory placeholder:text-mist/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+              className="w-full rounded-xl border border-white/15 bg-input py-2 pr-3 pl-9 text-sm text-ivory transition-colors placeholder:text-mist/60 hover:border-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
             />
           </div>
         </div>
@@ -68,8 +68,8 @@ export function EventFilterBar({
             onChange={(e) => updateField('from', e.target.value)}
             aria-invalid={errors.from ? true : undefined}
             aria-describedby={errors.from ? 'filter-from-error' : undefined}
-            className={`mt-1.5 w-full rounded-xl border bg-input px-3 py-2 text-sm text-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
-              errors.from ? 'border-soldout/60' : 'border-white/15'
+            className={`mt-1.5 w-full rounded-xl border bg-input px-3 py-2 text-sm text-ivory transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+              errors.from ? 'border-soldout/60' : 'border-white/15 hover:border-white/25'
             }`}
           />
           {errors.from && (
@@ -97,8 +97,8 @@ export function EventFilterBar({
             onChange={(e) => updateField('to', e.target.value)}
             aria-invalid={errors.to ? true : undefined}
             aria-describedby={errors.to ? 'filter-to-error' : undefined}
-            className={`mt-1.5 w-full rounded-xl border bg-input px-3 py-2 text-sm text-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
-              errors.to ? 'border-soldout/60' : 'border-white/15'
+            className={`mt-1.5 w-full rounded-xl border bg-input px-3 py-2 text-sm text-ivory transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+              errors.to ? 'border-soldout/60' : 'border-white/15 hover:border-white/25'
             }`}
           />
           {errors.to && (
@@ -128,8 +128,8 @@ export function EventFilterBar({
             aria-invalid={errors.min ? true : undefined}
             aria-describedby={errors.min ? 'filter-min-error' : undefined}
             placeholder="0"
-            className={`mt-1.5 w-full rounded-xl border bg-input px-3 py-2 text-sm text-ivory placeholder:text-mist/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
-              errors.min ? 'border-soldout/60' : 'border-white/15'
+            className={`mt-1.5 w-full rounded-xl border bg-input px-3 py-2 text-sm text-ivory transition-colors placeholder:text-mist/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+              errors.min ? 'border-soldout/60' : 'border-white/15 hover:border-white/25'
             }`}
           />
           {errors.min && (
@@ -159,8 +159,8 @@ export function EventFilterBar({
             aria-invalid={errors.max ? true : undefined}
             aria-describedby={errors.max ? 'filter-max-error' : undefined}
             placeholder="300"
-            className={`mt-1.5 w-full rounded-xl border bg-input px-3 py-2 text-sm text-ivory placeholder:text-mist/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
-              errors.max ? 'border-soldout/60' : 'border-white/15'
+            className={`mt-1.5 w-full rounded-xl border bg-input px-3 py-2 text-sm text-ivory transition-colors placeholder:text-mist/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+              errors.max ? 'border-soldout/60' : 'border-white/15 hover:border-white/25'
             }`}
           />
           {errors.max && (
@@ -187,8 +187,8 @@ export function EventFilterBar({
             onClick={() => updateField('category', '')}
             className={`rounded-full border px-3.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
               filters.category === ''
-                ? 'border-white/25 bg-white/15 text-ivory'
-                : 'border-white/15 text-mist hover:text-ivory'
+                ? 'border-brass/40 bg-brass/15 text-ivory'
+                : 'border-white/15 text-mist hover:border-white/25 hover:text-ivory'
             }`}
           >
             All
@@ -204,8 +204,8 @@ export function EventFilterBar({
                 onClick={() => updateField('category', category)}
                 className={`rounded-full border px-3.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
                   active
-                    ? 'border-white/25 bg-white/15 text-ivory'
-                    : 'border-white/15 text-mist hover:text-ivory'
+                    ? 'border-brass/40 bg-brass/15 text-ivory'
+                    : 'border-white/15 text-mist hover:border-white/25 hover:text-ivory'
                 }`}
               >
                 {categoryLabel(category)}
@@ -221,7 +221,7 @@ export function EventFilterBar({
           <button
             type="button"
             onClick={onReset}
-            className="rounded-full px-2.5 py-1 text-xs font-semibold text-ivory underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+            className="rounded-full px-2.5 py-1 text-xs font-semibold text-ivory transition-colors hover:text-brass focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
           >
             Reset filters
           </button>

@@ -172,12 +172,12 @@ export function EventsPage({ onBook, now: injectedNow }: EventsPageProps) {
         </div>
       ) : events.length === 0 ? (
         <div className="glass rounded-2xl p-10 text-center">
-          <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-mist">
+          <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/10 text-mist">
             <SearchX className="h-5 w-5" aria-hidden="true" />
           </span>
           {activeFilters ? (
             <>
-              <h2 className="mt-4 font-display text-xl font-semibold text-ivory">
+              <h2 className="mt-4 font-display text-lg font-semibold text-ivory">
                 No events match your filters
               </h2>
               <p className="mt-1.5 text-sm text-mist">
@@ -186,7 +186,7 @@ export function EventsPage({ onBook, now: injectedNow }: EventsPageProps) {
               <button
                 type="button"
                 onClick={handleReset}
-                className="mt-5 rounded-full border border-white/20 bg-white/10 px-5 py-2 text-sm font-semibold text-ivory hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="mt-5 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold text-ivory transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
               >
                 Reset filters
               </button>
