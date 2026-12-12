@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -172,7 +172,6 @@ describe('EventsPage', () => {
 
   it('debounces search input by 300ms and sends one searchEvents call for rapid typing', async () => {
     vi.useFakeTimers();
-    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     const searchEvents = vi.fn().mockResolvedValue({ events: [] });
     const listEvents = vi.fn().mockResolvedValue({ events: [] });
 
@@ -185,7 +184,10 @@ describe('EventsPage', () => {
     });
 
     const input = screen.getByLabelText('Search event or venue');
-    await user.type(input, 'jazz');
+    fireEvent.change(input, { target: { value: 'j' } });
+    fireEvent.change(input, { target: { value: 'ja' } });
+    fireEvent.change(input, { target: { value: 'jaz' } });
+    fireEvent.change(input, { target: { value: 'jazz' } });
 
     expect(searchEvents).not.toHaveBeenCalled();
 
@@ -292,7 +294,7 @@ describe('EventsPage', () => {
 
   it('ignores invalid URL parameter values such as min=abc', async () => {
     const listEvents = vi.fn().mockResolvedValue({ events: [] });
-    const searchEvents = vi.fn().mockResolvedValue({ events: [] });
+    const searchEvents = vi.fn().mockResolvedValue({ events: [makeEvent()] });
 
     renderEventsPage({
       initialEntry: '/events?min=abc',
@@ -309,7 +311,7 @@ describe('EventsPage', () => {
   it('Reset filters clears every field and the URL and calls listEvents', async () => {
     const user = userEvent.setup();
     const listEvents = vi.fn().mockResolvedValue({ events: [] });
-    const searchEvents = vi.fn().mockResolvedValue({ events: [] });
+    const searchEvents = vi.fn().mockResolvedValue({ events: [makeEvent()] });
 
     renderEventsPage({
       initialEntry: '/events?category=concert&min=10',
