@@ -89,4 +89,13 @@ export class EventService {
       throw new EventNotFoundError();
     }
   }
+
+  async listEvents(): Promise<PublicEvent[]> {
+    if (!this.eventRepository.findMany) {
+      throw new Error('EventRepository does not support findMany operations');
+    }
+
+    const events = await this.eventRepository.findMany({});
+    return events.map(toPublicEvent);
+  }
 }

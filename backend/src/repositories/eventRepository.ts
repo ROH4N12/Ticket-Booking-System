@@ -27,9 +27,19 @@ export interface CreateEventData {
 
 export type UpdateEventData = Partial<Omit<CreateEventData, 'seatsAvailable'>>;
 
+export interface EventSearchCriteria {
+  q?: string;
+  category?: string;
+  from?: Date;
+  to?: Date;
+  minPriceCents?: number;
+  maxPriceCents?: number;
+}
+
 export interface EventRepository {
   findByCode(code: string): Promise<EventRecord | null>;
   findById?(id: number): Promise<EventRecord | null>;
+  findMany?(criteria: EventSearchCriteria): Promise<EventRecord[]>;
   create(data: CreateEventData): Promise<EventRecord>;
   update?(id: number, data: UpdateEventData): Promise<EventRecord | null>;
   softDelete?(id: number, deletedAt: Date): Promise<EventRecord | null>;
@@ -47,6 +57,13 @@ export class PrismaEventRepository implements EventRepository {
   async findById(id: number): Promise<EventRecord | null> {
     return this.prisma.event.findFirst({
       where: { id, deletedAt: null },
+    });
+  }
+
+  async findMany(_criteria: EventSearchCriteria): Promise<EventRecord[]> {
+    return this.prisma.event.findMany({
+      where: { deletedAt: null },
+      orderBy: [{ startsAt: 'asc' }, { id: 'asc' }],
     });
   }
 

@@ -4,6 +4,14 @@ import { parsePositiveIntId } from '../utils/eventValidation';
 
 export function createEventController(eventService: EventService) {
   return {
+    list: async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
+      try {
+        const events = await eventService.listEvents();
+        res.status(200).json({ events });
+      } catch (error) {
+        next(error);
+      }
+    },
     create: async (req: Request, res: Response, next: NextFunction): Promise<void> => {
       try {
         const event = await eventService.createEvent(req.body);
