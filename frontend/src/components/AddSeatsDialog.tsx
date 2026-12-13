@@ -131,7 +131,7 @@ export function AddSeatsDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby={headingId}
-        className="glass-strong max-h-[90vh] w-full max-w-md overflow-y-auto rounded-t-3xl p-6 text-ivory sm:rounded-2xl"
+        className="glass-strong max-h-dvh w-full max-w-md overflow-y-auto rounded-t-3xl p-6 text-ivory sm:rounded-2xl"
       >
         <div
           aria-hidden="true"
@@ -177,15 +177,19 @@ export function AddSeatsDialog({
               onChange={(e) => setRawSeats(e.target.value)}
               aria-invalid={fieldError ? 'true' : undefined}
               aria-describedby={fieldError ? errorId : undefined}
-              className="mt-1 w-full rounded-xl border border-white/15 bg-input px-3.5 py-2 text-sm text-ivory placeholder:text-mist/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass disabled:cursor-not-allowed disabled:opacity-50"
+              className={`mt-1 w-full rounded-xl border bg-input px-3.5 py-2.5 text-sm text-ivory transition-colors placeholder:text-mist/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass disabled:cursor-not-allowed disabled:opacity-50 ${
+                fieldError
+                  ? 'border-soldout/60'
+                  : 'border-white/15 hover:border-white/25'
+              }`}
             />
             {fieldError && (
               <p
                 id={errorId}
-                className="mt-1 flex items-center gap-1 text-xs text-soldout"
+                className="mt-1.5 flex items-start gap-1.5 text-xs text-soldout"
               >
                 <AlertCircle
-                  className="h-3.5 w-3.5 shrink-0"
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0"
                   aria-hidden="true"
                 />
                 <span>{fieldError}</span>
@@ -193,12 +197,12 @@ export function AddSeatsDialog({
             )}
           </div>
 
-          <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:flex sm:flex-row sm:justify-end">
             {isTerminalStale ? (
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-full border border-white/20 bg-white/10 px-5 py-2 text-sm font-semibold text-ivory hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="col-span-2 rounded-full border border-white/20 bg-white/10 px-5 py-2 text-sm font-semibold text-ivory hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:col-span-1"
               >
                 Close
               </button>

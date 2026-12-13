@@ -49,8 +49,8 @@ function FieldError({ id, message }: { id: string; message?: string }) {
     return null;
   }
   return (
-    <p id={id} className="mt-1 flex items-center gap-1 text-xs text-soldout">
-      <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+    <p id={id} className="mt-1.5 flex items-start gap-1.5 text-xs text-soldout">
+      <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       <span>{message}</span>
     </p>
   );
@@ -236,8 +236,13 @@ export function EventFormDialog({
     setBannerError('Something went wrong. Try again.');
   }
 
-  const inputBaseClass =
-    'mt-1 w-full rounded-xl border border-white/15 bg-input px-3.5 py-2 text-sm text-ivory placeholder:text-mist/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass disabled:cursor-not-allowed disabled:opacity-50';
+  function inputClass(hasError?: boolean): string {
+    return `mt-1 w-full rounded-xl border bg-input px-3.5 py-2.5 text-sm text-ivory transition-colors placeholder:text-mist/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass disabled:cursor-not-allowed disabled:opacity-50 ${
+      hasError
+        ? 'border-soldout/60'
+        : 'border-white/15 hover:border-white/25'
+    }`;
+  }
 
   return (
     <div
@@ -253,7 +258,7 @@ export function EventFormDialog({
         role="dialog"
         aria-modal="true"
         aria-labelledby={headingId}
-        className="glass-strong max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-t-3xl p-6 text-ivory sm:rounded-2xl"
+        className="glass-strong max-h-dvh w-full max-w-xl overflow-y-auto rounded-t-3xl p-6 text-ivory sm:rounded-2xl"
       >
         <div
           aria-hidden="true"
@@ -304,7 +309,7 @@ export function EventFormDialog({
                 onChange={(e) => updateField('code', e.target.value)}
                 aria-invalid={errors.code ? 'true' : undefined}
                 aria-describedby={errors.code ? `${codeId}-error` : undefined}
-                className={inputBaseClass}
+                className={inputClass(Boolean(errors.code))}
               />
               <FieldError id={`${codeId}-error`} message={errors.code} />
             </div>
@@ -326,7 +331,7 @@ export function EventFormDialog({
                 aria-describedby={
                   errors.category ? `${categoryId}-error` : undefined
                 }
-                className={inputBaseClass}
+                className={inputClass(Boolean(errors.category))}
               >
                 <option value="">Select a category</option>
                 {CATEGORIES.map((category) => (
@@ -358,7 +363,7 @@ export function EventFormDialog({
               onChange={(e) => updateField('name', e.target.value)}
               aria-invalid={errors.name ? 'true' : undefined}
               aria-describedby={errors.name ? `${nameId}-error` : undefined}
-              className={inputBaseClass}
+              className={inputClass(Boolean(errors.name))}
             />
             <FieldError id={`${nameId}-error`} message={errors.name} />
           </div>
@@ -379,7 +384,7 @@ export function EventFormDialog({
               onChange={(e) => updateField('venue', e.target.value)}
               aria-invalid={errors.venue ? 'true' : undefined}
               aria-describedby={errors.venue ? `${venueId}-error` : undefined}
-              className={inputBaseClass}
+              className={inputClass(Boolean(errors.venue))}
             />
             <FieldError id={`${venueId}-error`} message={errors.venue} />
           </div>
@@ -403,7 +408,7 @@ export function EventFormDialog({
                 aria-describedby={
                   errors.startsAt ? `${startsAtId}-error` : undefined
                 }
-                className={inputBaseClass}
+                className={inputClass(Boolean(errors.startsAt))}
               />
               <FieldError
                 id={`${startsAtId}-error`}
@@ -428,7 +433,7 @@ export function EventFormDialog({
                 onChange={(e) => updateField('price', e.target.value)}
                 aria-invalid={errors.price ? 'true' : undefined}
                 aria-describedby={errors.price ? `${priceId}-error` : undefined}
-                className={inputBaseClass}
+                className={inputClass(Boolean(errors.price))}
               />
               <FieldError id={`${priceId}-error`} message={errors.price} />
             </div>
@@ -459,8 +464,8 @@ export function EventFormDialog({
                 }
                 className={
                   mode === 'edit'
-                    ? 'mt-1 w-full cursor-default rounded-xl border border-white/10 bg-ink/40 px-3.5 py-2 text-sm text-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass'
-                    : inputBaseClass
+                    ? 'mt-1 w-full cursor-default rounded-xl border border-white/10 bg-ink/40 px-3.5 py-2.5 text-sm text-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass'
+                    : inputClass(Boolean(errors.seats))
                 }
               />
               {mode === 'edit' ? (
@@ -473,12 +478,12 @@ export function EventFormDialog({
             </div>
           </div>
 
-          <div className="mt-6 flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">
+          <div className="mt-6 grid grid-cols-2 gap-3 pt-2 sm:flex sm:flex-row sm:justify-end">
             {isTerminalStale ? (
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-full border border-white/20 bg-white/10 px-5 py-2 text-sm font-semibold text-ivory hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="col-span-2 rounded-full border border-white/20 bg-white/10 px-5 py-2 text-sm font-semibold text-ivory hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:col-span-1"
               >
                 Close
               </button>
