@@ -82,6 +82,25 @@
   background-repeat: repeat;
 }
 
+.toast-viewport {
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+}
+
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toast-enter {
+  animation: toast-enter 150ms ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

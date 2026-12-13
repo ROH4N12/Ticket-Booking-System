@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export function ForbiddenState() {
+  useDocumentTitle('No access');
   return (
     <section className="mx-auto max-w-md py-12">
       <div className="glass rounded-2xl p-8 text-center">

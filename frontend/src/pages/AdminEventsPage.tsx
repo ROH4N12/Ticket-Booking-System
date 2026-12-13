@@ -6,6 +6,8 @@ import { useAuth } from '../auth/AuthProvider';
 import { AdminEventsTable } from '../components/AdminEventsTable';
 import { AdminEventsTableSkeleton } from '../components/AdminEventsTableSkeleton';
 import { DeleteEventDialog } from '../components/DeleteEventDialog';
+import { useToast } from '../components/toast/ToastProvider';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useNow } from '../hooks/useNow';
 import { eventsCountLabel, filterEvents } from '../lib/adminEventFilter';
 
@@ -34,7 +36,9 @@ export function AdminEventsPage({
   now: injectedNow,
 }: AdminEventsPageProps) {
   const { api } = useAuth();
+  const { showToast } = useToast();
   const now = useNow(injectedNow);
+  useDocumentTitle('Event Management');
 
   const [events, setEvents] = useState<EventDto[]>([]);
   const [hasLoadedOnce, setHasLoadedOnce] = useState(false);
@@ -125,7 +129,9 @@ export function AdminEventsPage({
 
   function handleDeleted(deletedEvent: EventDto) {
     setEvents((prev) => prev.filter((item) => item.id !== deletedEvent.id));
-    setStatusMessage(`Event ${deletedEvent.code} deleted`);
+    const message = `Event ${deletedEvent.code} deleted`;
+    setStatusMessage(message);
+    showToast(message);
     closeFocusTargetRef.current = 'page';
     setSelectedForDelete(null);
   }

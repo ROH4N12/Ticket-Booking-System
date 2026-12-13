@@ -12,6 +12,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { ApiError, friendlyMessage } from '../api/client';
 import { useAuth } from '../auth/AuthProvider';
 import { GlowBackground } from '../components/GlowBackground';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 type AuthMode = 'login' | 'register';
 
@@ -50,6 +51,8 @@ export function LoginPage() {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [alertMessage, setAlertMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useDocumentTitle(mode === 'register' ? 'Register' : 'Sign in');
 
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);

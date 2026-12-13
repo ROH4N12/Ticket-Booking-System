@@ -1,6 +1,7 @@
 import { Link, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/AppShell';
 import { GlowBackground } from './components/GlowBackground';
+import { useDocumentTitle } from './hooks/useDocumentTitle';
 import { AdminEventsRoute } from './pages/AdminEventsRoute';
 import { EventsRoute } from './pages/EventsRoute';
 import { LoginPage } from './pages/LoginPage';
@@ -10,6 +11,7 @@ import { GuestRoute } from './routes/GuestRoute';
 import { ProtectedRoute } from './routes/ProtectedRoute';
 
 function NotFoundPage() {
+  useDocumentTitle('Page not found');
   return (
     <main className="flex min-h-screen items-center justify-center p-6">
       <GlowBackground />

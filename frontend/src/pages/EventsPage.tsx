@@ -8,6 +8,7 @@ import { EventCard } from '../components/EventCard';
 import { EventCardSkeleton } from '../components/EventCardSkeleton';
 import { EventFilterBar } from '../components/EventFilterBar';
 import { useDebouncedValue } from '../hooks/useDebouncedValue';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useNow } from '../hooks/useNow';
 import {
   EMPTY_FILTERS,
@@ -41,6 +42,7 @@ export function EventsPage({
 }: EventsPageProps) {
   const { api } = useAuth();
   const now = useNow(injectedNow);
+  useDocumentTitle('Upcoming events');
   const [searchParams, setSearchParams] = useSearchParams();
 
   const appliedFilters = useMemo(

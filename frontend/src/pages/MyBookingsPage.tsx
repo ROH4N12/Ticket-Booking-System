@@ -7,6 +7,8 @@ import { useAuth } from '../auth/AuthProvider';
 import { BookingCard } from '../components/BookingCard';
 import { BookingCardSkeleton } from '../components/BookingCardSkeleton';
 import { CancelBookingDialog } from '../components/CancelBookingDialog';
+import { useToast } from '../components/toast/ToastProvider';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useNow } from '../hooks/useNow';
 
 export interface MyBookingsPageProps {
@@ -22,7 +24,9 @@ function formatError(error: unknown): string {
 
 export function MyBookingsPage({ now: injectedNow }: MyBookingsPageProps) {
   const { api } = useAuth();
+  const { showToast } = useToast();
   const now = useNow(injectedNow);
+  useDocumentTitle('My Bookings');
 
   const [bookings, setBookings] = useState<BookingDto[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -118,7 +122,9 @@ export function MyBookingsPage({ now: injectedNow }: MyBookingsPageProps) {
     setBookings((prev) =>
       prev.map((b) => (b.id === updatedBooking.id ? updatedBooking : b))
     );
-    setStatusMessage(`Booking #${updatedBooking.id} cancelled`);
+    const message = `Booking #${updatedBooking.id} cancelled`;
+    setStatusMessage(message);
+    showToast(message);
     closeFocusTargetRef.current = updatedBooking.id;
     setSelectedBooking(null);
   }

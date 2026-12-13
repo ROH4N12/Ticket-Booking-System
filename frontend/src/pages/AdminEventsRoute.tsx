@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { EventDto } from '../api/types';
 import { AddSeatsDialog } from '../components/AddSeatsDialog';
 import { EventFormDialog } from '../components/EventFormDialog';
+import { useToast } from '../components/toast/ToastProvider';
 import { AdminEventsPage } from './AdminEventsPage';
 
 export interface AdminEventsRouteProps {
@@ -15,6 +16,7 @@ type OpenDialogState =
   | null;
 
 export function AdminEventsRoute({ now }: AdminEventsRouteProps) {
+  const { showToast } = useToast();
   const [events, setEvents] = useState<EventDto[]>([]);
   const [dialogState, setDialogState] = useState<OpenDialogState>(null);
   const [reloadToken, setReloadToken] = useState(0);
@@ -74,14 +76,18 @@ export function AdminEventsRoute({ now }: AdminEventsRouteProps) {
   }
 
   function handleCreated(created: EventDto) {
-    setStatusMessage(`Event ${created.code} created`);
+    const message = `Event ${created.code} created`;
+    setStatusMessage(message);
+    showToast(message);
     closeFocusTargetRef.current = 'page';
     setReloadToken((n) => n + 1);
     setDialogState(null);
   }
 
   function handleUpdated(updated: EventDto) {
-    setStatusMessage(`Event ${updated.code} updated`);
+    const message = `Event ${updated.code} updated`;
+    setStatusMessage(message);
+    showToast(message);
     closeFocusTargetRef.current = 'page';
     setReloadToken((n) => n + 1);
     setDialogState(null);
@@ -90,7 +96,9 @@ export function AdminEventsRoute({ now }: AdminEventsRouteProps) {
   function handleAddedSeats(previousSeats: number, updated: EventDto) {
     const added = updated.seatsAvailable - previousSeats;
     const noun = added === 1 ? 'seat' : 'seats';
-    setStatusMessage(`Added ${added} ${noun} to ${updated.code}`);
+    const message = `Added ${added} ${noun} to ${updated.code}`;
+    setStatusMessage(message);
+    showToast(message);
     closeFocusTargetRef.current = 'page';
     setReloadToken((n) => n + 1);
     setDialogState(null);

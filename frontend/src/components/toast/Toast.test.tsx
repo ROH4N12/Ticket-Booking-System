@@ -14,7 +14,7 @@ function ToastHarness({
 
   useEffect(() => {
     onShowToastRef?.(showToast);
-  }, [onShowToastRef, showToast]);
+  });
 
   return (
     <div>
@@ -125,14 +125,13 @@ describe('ToastProvider and ToastViewport', () => {
 
   it('auto-dismisses a toast after 5000 ms while remaining visible at 4999 ms', async () => {
     vi.useFakeTimers();
-    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     render(
       <ToastProvider>
         <ToastHarness />
       </ToastProvider>
     );
 
-    await user.click(screen.getByRole('button', { name: 'Trigger one' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Trigger one' }));
     expect(screen.getByText('Booking #4821 cancelled')).toBeInTheDocument();
 
     await act(async () => {
@@ -150,14 +149,13 @@ describe('ToastProvider and ToastViewport', () => {
 
   it('pauses auto-dismiss while hovered and restarts a full 5000 ms on mouse leave', async () => {
     vi.useFakeTimers();
-    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     render(
       <ToastProvider>
         <ToastHarness />
       </ToastProvider>
     );
 
-    await user.click(screen.getByRole('button', { name: 'Trigger one' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Trigger one' }));
     const toastText = screen.getByText('Booking #4821 cancelled');
 
     await act(async () => {
@@ -186,14 +184,13 @@ describe('ToastProvider and ToastViewport', () => {
 
   it('pauses auto-dismiss while focused inside a toast and restarts a full 5000 ms on blur', async () => {
     vi.useFakeTimers();
-    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     render(
       <ToastProvider>
         <ToastHarness />
       </ToastProvider>
     );
 
-    await user.click(screen.getByRole('button', { name: 'Trigger one' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Trigger one' }));
     const dismissBtn = screen.getByRole('button', {
       name: 'Dismiss notification',
     });
@@ -240,18 +237,17 @@ describe('ToastProvider and ToastViewport', () => {
 
   it('deduplicates an already visible message and restarts its timer', async () => {
     vi.useFakeTimers();
-    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     render(
       <ToastProvider>
         <ToastHarness />
       </ToastProvider>
     );
 
-    await user.click(screen.getByRole('button', { name: 'Trigger First' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Trigger First' }));
     await act(async () => {
       vi.advanceTimersByTime(4000);
     });
-    await user.click(screen.getByRole('button', { name: 'Trigger First' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Trigger First' }));
 
     const region = screen.getByRole('region', { name: 'Notifications' });
     expect(within(region).getAllByText('First')).toHaveLength(1);
@@ -361,7 +357,6 @@ describe('ToastProvider and ToastViewport', () => {
 
   it('clears pending timers on unmount without act warnings or state updates', async () => {
     vi.useFakeTimers();
-    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     const consoleErrorSpy = vi
       .spyOn(console, 'error')
       .mockImplementation(() => {});
@@ -372,7 +367,7 @@ describe('ToastProvider and ToastViewport', () => {
       </ToastProvider>
     );
 
-    await user.click(screen.getByRole('button', { name: 'Trigger one' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Trigger one' }));
     unmount();
 
     await act(async () => {
