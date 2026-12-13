@@ -64,3 +64,56 @@ export function localDayEndIso(ymd: string): string | null {
   }
   return new Date(parts.year, parts.month - 1, parts.day, 23, 59, 59, 999).toISOString();
 }
+
+function pad2(n: number): string {
+  return String(n).padStart(2, '0');
+}
+
+/** Convert a local YYYY-MM-DDTHH:mm string into a UTC ISO instant, or null if invalid. */
+export function localDateTimeToIso(localValue: string): string | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(localValue);
+  if (!match) {
+    return null;
+  }
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const hour = Number(match[4]);
+  const minute = Number(match[5]);
+
+  if (hour > 23 || minute > 59) {
+    return null;
+  }
+
+  const date = new Date(year, month - 1, day, hour, minute, 0, 0);
+  if (
+    date.getFullYear() !== year ||
+    date.getMonth() !== month - 1 ||
+    date.getDate() !== day ||
+    date.getHours() !== hour ||
+    date.getMinutes() !== minute
+  ) {
+    return null;
+  }
+
+  return date.toISOString();
+}
+
+/** Convert an ISO UTC instant into a local YYYY-MM-DDTHH:mm string for datetime-local inputs. */
+export function isoToLocalDateTimeInput(iso: string): string {
+  if (!iso) {
+    return '';
+  }
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) {
+    return '';
+  }
+
+  const year = String(date.getFullYear()).padStart(4, '0');
+  const month = pad2(date.getMonth() + 1);
+  const day = pad2(date.getDate());
+  const hour = pad2(date.getHours());
+  const minute = pad2(date.getMinutes());
+  return `${year}-${month}-${day}T${hour}:${minute}`;
+}

@@ -160,7 +160,8 @@ describe('AdminEventsRoute', () => {
     await user.click(screen.getByRole('button', { name: 'Save Event' }));
 
     expect(listEvents).toHaveBeenCalledTimes(2);
-    const rows = await screen.findAllByRole('row');
+    await screen.findByText('New Gala');
+    const rows = screen.getAllByRole('row');
     expect(within(rows[1]).getByRole('rowheader')).toHaveTextContent(
       'New Gala'
     );

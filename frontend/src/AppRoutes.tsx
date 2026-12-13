@@ -1,7 +1,7 @@
 import { Link, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/AppShell';
 import { GlowBackground } from './components/GlowBackground';
-import { AdminEventsPage } from './pages/AdminEventsPage';
+import { AdminEventsRoute } from './pages/AdminEventsRoute';
 import { EventsRoute } from './pages/EventsRoute';
 import { LoginPage } from './pages/LoginPage';
 import { MyBookingsPage } from './pages/MyBookingsPage';
@@ -52,7 +52,7 @@ export function AppRoutes() {
           path="/admin"
           element={
             <AdminRoute>
-              <AdminEventsPage />
+              <AdminEventsRoute />
             </AdminRoute>
           }
         />
