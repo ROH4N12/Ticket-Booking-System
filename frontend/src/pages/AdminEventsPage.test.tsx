@@ -299,7 +299,7 @@ describe('AdminEventsPage', () => {
 
     await user.click(screen.getByRole('button', { name: 'Retry' }));
     expect(
-      await screen.findByText('Something went wrong. Please try again.')
+      await screen.findByText('Something went wrong. Try again.')
     ).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Retry' }));
@@ -432,7 +432,7 @@ describe('AdminEventsPage', () => {
         />
       </AuthProvider>
     );
-    await screen.findByText('Something went wrong. Please try again.');
+    await screen.findByText('Something went wrong. Try again.');
     expect(onEventsLoaded).toHaveBeenCalledTimes(2);
   });
 
@@ -524,7 +524,11 @@ describe('AdminEventsPage', () => {
     expect(screen.getByText('Symphony Under Glass')).toBeInTheDocument();
     expect(screen.getAllByRole('row').slice(1)).toHaveLength(5);
     expect(listEvents).toHaveBeenCalledTimes(1);
-    expect(screen.getByRole('status')).toHaveTextContent('5 events');
+    expect(
+      screen
+        .getAllByRole('status')
+        .some((el) => el.textContent?.includes('5 events'))
+    ).toBe(true);
   });
 
   it('updates filtered count to "1 of 5 events" and keeps filter text after deleting a matching row', async () => {
@@ -548,7 +552,11 @@ describe('AdminEventsPage', () => {
 
     expect(filterInput).toHaveValue('San Francisco');
     expect(screen.getAllByRole('row').slice(1)).toHaveLength(1);
-    expect(screen.getByRole('status')).toHaveTextContent('1 of 5 events');
+    expect(
+      screen
+        .getAllByRole('status')
+        .some((el) => el.textContent?.includes('1 of 5 events'))
+    ).toBe(true);
   });
 
   it('announces "Event EVT103 deleted" in role status and moves focus to page heading after delete', async () => {

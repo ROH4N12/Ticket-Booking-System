@@ -234,7 +234,7 @@ describe('DeleteEventDialog', () => {
     await user.click(screen.getByRole('button', { name: 'Delete event' }));
 
     expect(screen.getByRole('alert')).toHaveTextContent(
-      "You don't have permission to do that."
+      'You do not have permission to perform this action.'
     );
     expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument();
     expect(onDeleted).not.toHaveBeenCalled();

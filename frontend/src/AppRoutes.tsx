@@ -1,21 +1,13 @@
 import { Link, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/AppShell';
 import { GlowBackground } from './components/GlowBackground';
+import { AdminEventsPage } from './pages/AdminEventsPage';
 import { EventsRoute } from './pages/EventsRoute';
 import { LoginPage } from './pages/LoginPage';
 import { MyBookingsPage } from './pages/MyBookingsPage';
 import { AdminRoute } from './routes/AdminRoute';
 import { GuestRoute } from './routes/GuestRoute';
 import { ProtectedRoute } from './routes/ProtectedRoute';
-
-function PagePlaceholder({ title, description }: { title: string; description: string }) {
-  return (
-    <section className="glass rounded-2xl p-8">
-      <h1 className="font-display text-2xl font-semibold text-ivory">{title}</h1>
-      <p className="mt-2 text-sm text-mist">{description}</p>
-    </section>
-  );
-}
 
 function NotFoundPage() {
   return (
@@ -60,10 +52,7 @@ export function AppRoutes() {
           path="/admin"
           element={
             <AdminRoute>
-              <PagePlaceholder
-                title="Admin"
-                description="Event creation, updates, deletion, and seat management will be built here."
-              />
+              <AdminEventsPage />
             </AdminRoute>
           }
         />
