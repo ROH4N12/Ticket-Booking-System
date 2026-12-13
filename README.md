@@ -177,7 +177,7 @@ See [docs/test-results/concurrency-tests.md](docs/test-results/concurrency-tests
 
 ## Prerequisites
 
-- **Node.js** `20+` (verified on `v22.19.0`) and **npm**
+- **Node.js** `22.22.2+` LTS (or `24.15.0+`; minimum `20+`, verified on `v22.19.0` where `jsdom@31.2.0` prints a harmless `EBADENGINE` notice because its engine field specifies `^22.22.2 || ^24.15.0 || >=26.0.0`) and **npm**
 - **Docker Desktop** (or a local **PostgreSQL** instance with separate development and test databases)
 
 ---
@@ -218,9 +218,17 @@ See [docs/test-results/concurrency-tests.md](docs/test-results/concurrency-tests
    npx prisma generate
    ```
 8. **Apply database migrations** (working directory: `backend/`):
+   First migrate the development database (`DATABASE_URL` in `backend/.env`):
    ```powershell
    npx prisma migrate dev
    ```
+   Then apply the existing migrations to the separate isolated test database (`TEST_DATABASE_URL` in `backend/.env`) and immediately restore the shell environment variable so `DATABASE_URL` and `TEST_DATABASE_URL` remain strictly isolated:
+   ```powershell
+   $env:DATABASE_URL = (Get-Content .env | Where-Object { $_ -match '^TEST_DATABASE_URL=' }) -replace '^TEST_DATABASE_URL=', ''
+   npx prisma migrate deploy
+   Remove-Item Env:DATABASE_URL -ErrorAction SilentlyContinue
+   ```
+   *(Backend tests use `TEST_DATABASE_URL` and enforce `assertSeparateTestDatabase()` in `backend/src/config/databaseGuard.ts` so tests can never run against the development database.)*
 9. **Seed the administrator account** (working directory: `backend/`):
    ```powershell
    npm run seed:admin

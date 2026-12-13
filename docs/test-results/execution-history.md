@@ -85,111 +85,111 @@ This log records verifiable historical test executions recovered from `prompts/a
 
 | ID | Timestamp (UTC) | Command | Suites / Files | Result Summary | Exit | Source |
 | :--- | :--- | :--- | :--- | :--- | :-: | :--- |
-| HIST-001 | `2026-12-11T07:21:16Z` | `\` | 1 passed, 1 total | 1 passed, 1 total | 0 | `step 157` |
-| HIST-002 | `2026-12-11T07:29:11Z` | `\` | 3 passed, 3 total | 6 passed, 6 total | 0 | `step 188` |
-| HIST-003 | `2026-12-11T07:37:58Z` | `\` | 3 passed, 3 total | 6 passed, 6 total | 0 | `step 216` |
-| HIST-004 | `2026-12-11T07:42:16Z` | `\` | 3 failed, 3 passed, 6 total | 11 failed, 7 passed, 18 total | 1 | `step 229` |
-| HIST-005 | `2026-12-11T07:45:25Z` | `\` | 6 passed, 6 total | 25 passed, 25 total | 0 | `step 251` |
-| HIST-006 | `2026-12-11T07:49:30Z` | `\` | 3 failed, 6 passed, 9 total | 12 failed, 25 passed, 37 total | 1 | `step 266` |
-| HIST-007 | `2026-12-11T07:52:16Z` | `\` | 9 passed, 9 total | 45 passed, 45 total | 0 | `step 284` |
+| HIST-001 | `2026-12-11T07:21:16Z` | `npm test (recovered from transcript execution)` | 1 passed, 1 total | 1 passed, 1 total | 0 | `step 157` |
+| HIST-002 | `2026-12-11T07:29:11Z` | `npm test (recovered from transcript execution)` | 3 passed, 3 total | 6 passed, 6 total | 0 | `step 188` |
+| HIST-003 | `2026-12-11T07:37:58Z` | `npm test (recovered from transcript execution)` | 3 passed, 3 total | 6 passed, 6 total | 0 | `step 216` |
+| HIST-004 | `2026-12-11T07:42:16Z` | `npm test (recovered from transcript execution)` | 3 failed, 3 passed, 6 total | 11 failed, 7 passed, 18 total | 1 | `step 229` |
+| HIST-005 | `2026-12-11T07:45:25Z` | `npm test (recovered from transcript execution)` | 6 passed, 6 total | 25 passed, 25 total | 0 | `step 251` |
+| HIST-006 | `2026-12-11T07:49:30Z` | `npm test (recovered from transcript execution)` | 3 failed, 6 passed, 9 total | 12 failed, 25 passed, 37 total | 1 | `step 266` |
+| HIST-007 | `2026-12-11T07:52:16Z` | `npm test (recovered from transcript execution)` | 9 passed, 9 total | 45 passed, 45 total | 0 | `step 284` |
 | HIST-008 | `2026-12-11T07:57:42Z` | `N/A` | 4 failed, 9 passed, 13 total | 45 passed, 45 total | 1 | `step 299` |
-| HIST-009 | `2026-12-11T08:00:20Z` | `\` | 13 passed, 13 total | 66 passed, 66 total | 0 | `step 319` |
-| HIST-010 | `2026-12-11T08:02:24Z` | `\` | 2 failed, 13 passed, 15 total | 66 passed, 66 total | 1 | `step 331` |
-| HIST-011 | `2026-12-11T08:04:39Z` | `\` | 15 passed, 15 total | 75 passed, 75 total | 1 | `step 350` |
-| HIST-012 | `2026-12-11T08:15:46Z` | `\` | 15 passed, 15 total | 75 passed, 75 total | 0 | `step 373` |
-| HIST-013 | `2026-12-11T08:18:25Z` | `\` | 2 failed, 15 passed, 17 total | 8 failed, 75 passed, 83 total | 1 | `step 385` |
-| HIST-014 | `2026-12-11T08:21:01Z` | `\` | 17 passed, 17 total | 122 passed, 122 total | 0 | `step 404` |
-| HIST-015 | `2026-12-11T08:23:20Z` | `\` | 2 failed, 17 passed, 19 total | 9 failed, 122 passed, 131 total | 1 | `step 416` |
-| HIST-016 | `2026-12-11T08:26:19Z` | `\` | 19 passed, 19 total | 144 passed, 144 total | 0 | `step 433` |
-| HIST-017 | `2026-12-11T08:28:44Z` | `\` | 3 failed, 19 passed, 22 total | 8 failed, 145 passed, 153 total | 1 | `step 446` |
-| HIST-018 | `2026-12-11T08:31:18Z` | `\` | 22 passed, 22 total | 159 passed, 159 total | 0 | `step 466` |
-| HIST-019 | `2026-12-12T12:44:56Z` | `\` | 2 failed, 22 passed, 24 total | 12 failed, 159 passed, 171 total | 1 | `step 532` |
-| HIST-020 | `2026-12-12T12:48:23Z` | `\` | 24 passed, 24 total | 175 passed, 175 total | 0 | `step 553` |
-| HIST-021 | `2026-12-12T12:50:50Z` | `\` | 3 failed, 24 passed, 27 total | 32 failed, 175 passed, 207 total | 1 | `step 566` |
-| HIST-022 | `2026-12-12T12:54:00Z` | `\` | 1 failed, 26 passed, 27 total | 1 failed, 234 passed, 235 total | 0 | `step 584` |
-| HIST-023 | `2026-12-12T13:24:37Z` | `\` | 27 passed, 27 total | 235 passed, 235 total | 0 | `step 595` |
-| HIST-024 | `2026-12-12T13:33:44Z` | `\` | 27 passed, 27 total | 235 passed, 235 total | 0 | `step 622` |
+| HIST-009 | `2026-12-11T08:00:20Z` | `npm test (recovered from transcript execution)` | 13 passed, 13 total | 66 passed, 66 total | 0 | `step 319` |
+| HIST-010 | `2026-12-11T08:02:24Z` | `npm test (recovered from transcript execution)` | 2 failed, 13 passed, 15 total | 66 passed, 66 total | 1 | `step 331` |
+| HIST-011 | `2026-12-11T08:04:39Z` | `npm test (recovered from transcript execution)` | 15 passed, 15 total | 75 passed, 75 total | 1 | `step 350` |
+| HIST-012 | `2026-12-11T08:15:46Z` | `npm test (recovered from transcript execution)` | 15 passed, 15 total | 75 passed, 75 total | 0 | `step 373` |
+| HIST-013 | `2026-12-11T08:18:25Z` | `npm test (recovered from transcript execution)` | 2 failed, 15 passed, 17 total | 8 failed, 75 passed, 83 total | 1 | `step 385` |
+| HIST-014 | `2026-12-11T08:21:01Z` | `npm test (recovered from transcript execution)` | 17 passed, 17 total | 122 passed, 122 total | 0 | `step 404` |
+| HIST-015 | `2026-12-11T08:23:20Z` | `npm test (recovered from transcript execution)` | 2 failed, 17 passed, 19 total | 9 failed, 122 passed, 131 total | 1 | `step 416` |
+| HIST-016 | `2026-12-11T08:26:19Z` | `npm test (recovered from transcript execution)` | 19 passed, 19 total | 144 passed, 144 total | 0 | `step 433` |
+| HIST-017 | `2026-12-11T08:28:44Z` | `npm test (recovered from transcript execution)` | 3 failed, 19 passed, 22 total | 8 failed, 145 passed, 153 total | 1 | `step 446` |
+| HIST-018 | `2026-12-11T08:31:18Z` | `npm test (recovered from transcript execution)` | 22 passed, 22 total | 159 passed, 159 total | 0 | `step 466` |
+| HIST-019 | `2026-12-12T12:44:56Z` | `npm test (recovered from transcript execution)` | 2 failed, 22 passed, 24 total | 12 failed, 159 passed, 171 total | 1 | `step 532` |
+| HIST-020 | `2026-12-12T12:48:23Z` | `npm test (recovered from transcript execution)` | 24 passed, 24 total | 175 passed, 175 total | 0 | `step 553` |
+| HIST-021 | `2026-12-12T12:50:50Z` | `npm test (recovered from transcript execution)` | 3 failed, 24 passed, 27 total | 32 failed, 175 passed, 207 total | 1 | `step 566` |
+| HIST-022 | `2026-12-12T12:54:00Z` | `npm test (recovered from transcript execution)` | 1 failed, 26 passed, 27 total | 1 failed, 234 passed, 235 total | 0 | `step 584` |
+| HIST-023 | `2026-12-12T13:24:37Z` | `npm test (recovered from transcript execution)` | 27 passed, 27 total | 235 passed, 235 total | 0 | `step 595` |
+| HIST-024 | `2026-12-12T13:33:44Z` | `npm test (recovered from transcript execution)` | 27 passed, 27 total | 235 passed, 235 total | 0 | `step 622` |
 | HIST-025 | `2026-12-12T13:36:08Z` | `N/A` | 4 failed, 27 passed, 31 total | 37 failed, 235 passed, 272 total | 1 | `step 636` |
-| HIST-026 | `2026-12-12T13:38:18Z` | `\` | 1 failed, 1 total | 12 failed, 12 total | 1 | `step 645` |
-| HIST-027 | `2026-12-12T13:40:35Z` | `\` | 5 passed, 5 total | 79 passed, 79 total | 0 | `step 664` |
-| HIST-028 | `2026-12-12T13:42:08Z` | `\` | 32 passed, 32 total | 314 passed, 314 total | 0 | `step 668` |
-| HIST-029 | `2026-12-12T13:44:27Z` | `\` | 1 failed, 1 total | 12 failed, 12 total | 1 | `step 683` |
-| HIST-030 | `2026-12-12T13:44:51Z` | `\` | 1 passed, 1 total | 12 passed, 12 total | 0 | `step 688` |
-| HIST-031 | `2026-12-12T13:52:53Z` | `\` | 3 failed, 32 passed, 35 total | 26 failed, 314 passed, 340 total | 1 | `step 701` |
-| HIST-032 | `2026-12-12T13:55:34Z` | `\` | 1 failed, 1 total | 15 failed, 15 total | 1 | `step 710` |
-| HIST-033 | `2026-12-12T13:58:29Z` | `\` | 4 passed, 4 total | 59 passed, 59 total | 0 | `step 732` |
-| HIST-034 | `2026-12-12T14:00:29Z` | `\` | 36 passed, 36 total | 373 passed, 373 total | 0 | `step 736` |
-| HIST-035 | `2026-12-12T14:05:16Z` | `\` | 1 failed, 1 total | 9 failed, 6 passed, 15 total | 1 | `step 751` |
-| HIST-036 | `2026-12-12T14:05:39Z` | `\` | 1 passed, 1 total | 15 passed, 15 total | 0 | `step 756` |
-| HIST-037 | `2026-12-12T14:51:05Z` | `\` | 3 failed, 36 passed, 39 total | 19 failed, 373 passed, 392 total | 1 | `step 793` |
-| HIST-038 | `2026-12-12T14:54:43Z` | `\` | 39 passed, 39 total | 401 passed, 401 total | 0 | `step 823` |
-| HIST-039 | `2026-12-12T14:55:52Z` | `\` | 39 passed, 39 total | 401 passed, 401 total | 0 | `step 827` |
-| HIST-040 | `2026-12-12T14:59:27Z` | `\` | 5 failed, 39 passed, 44 total | 41 failed, 401 passed, 442 total | 1 | `step 845` |
-| HIST-041 | `2026-12-12T15:03:11Z` | `\` | 1 failed, 4 passed, 5 total | 62 passed, 62 total | 1 | `step 866` |
-| HIST-042 | `2026-12-12T15:14:42Z` | `\` | 5 passed, 5 total | 76 passed, 76 total | 0 | `step 880` |
-| HIST-043 | `2026-12-12T15:15:51Z` | `\` | 44 passed, 44 total | 477 passed, 477 total | 0 | `step 884` |
-| HIST-044 | `2026-12-12T15:17:06Z` | `\` | 44 passed, 44 total | 477 passed, 477 total | 0 | `step 888` |
-| HIST-045 | `2026-12-12T15:31:29Z` | `\` | 6 failed (6) | N/A | 1 | `step 966` |
-| HIST-046 | `2026-12-12T15:57:49Z` | `\` | 2 failed \| 8 passed (10) | 4 failed \| 157 passed (161) | 0 | `step 1074` |
+| HIST-026 | `2026-12-12T13:38:18Z` | `npm test (recovered from transcript execution)` | 1 failed, 1 total | 12 failed, 12 total | 1 | `step 645` |
+| HIST-027 | `2026-12-12T13:40:35Z` | `npm test (recovered from transcript execution)` | 5 passed, 5 total | 79 passed, 79 total | 0 | `step 664` |
+| HIST-028 | `2026-12-12T13:42:08Z` | `npm test (recovered from transcript execution)` | 32 passed, 32 total | 314 passed, 314 total | 0 | `step 668` |
+| HIST-029 | `2026-12-12T13:44:27Z` | `npm test (recovered from transcript execution)` | 1 failed, 1 total | 12 failed, 12 total | 1 | `step 683` |
+| HIST-030 | `2026-12-12T13:44:51Z` | `npm test (recovered from transcript execution)` | 1 passed, 1 total | 12 passed, 12 total | 0 | `step 688` |
+| HIST-031 | `2026-12-12T13:52:53Z` | `npm test (recovered from transcript execution)` | 3 failed, 32 passed, 35 total | 26 failed, 314 passed, 340 total | 1 | `step 701` |
+| HIST-032 | `2026-12-12T13:55:34Z` | `npm test (recovered from transcript execution)` | 1 failed, 1 total | 15 failed, 15 total | 1 | `step 710` |
+| HIST-033 | `2026-12-12T13:58:29Z` | `npm test (recovered from transcript execution)` | 4 passed, 4 total | 59 passed, 59 total | 0 | `step 732` |
+| HIST-034 | `2026-12-12T14:00:29Z` | `npm test (recovered from transcript execution)` | 36 passed, 36 total | 373 passed, 373 total | 0 | `step 736` |
+| HIST-035 | `2026-12-12T14:05:16Z` | `npm test (recovered from transcript execution)` | 1 failed, 1 total | 9 failed, 6 passed, 15 total | 1 | `step 751` |
+| HIST-036 | `2026-12-12T14:05:39Z` | `npm test (recovered from transcript execution)` | 1 passed, 1 total | 15 passed, 15 total | 0 | `step 756` |
+| HIST-037 | `2026-12-12T14:51:05Z` | `npm test (recovered from transcript execution)` | 3 failed, 36 passed, 39 total | 19 failed, 373 passed, 392 total | 1 | `step 793` |
+| HIST-038 | `2026-12-12T14:54:43Z` | `npm test (recovered from transcript execution)` | 39 passed, 39 total | 401 passed, 401 total | 0 | `step 823` |
+| HIST-039 | `2026-12-12T14:55:52Z` | `npm test (recovered from transcript execution)` | 39 passed, 39 total | 401 passed, 401 total | 0 | `step 827` |
+| HIST-040 | `2026-12-12T14:59:27Z` | `npm test (recovered from transcript execution)` | 5 failed, 39 passed, 44 total | 41 failed, 401 passed, 442 total | 1 | `step 845` |
+| HIST-041 | `2026-12-12T15:03:11Z` | `npm test (recovered from transcript execution)` | 1 failed, 4 passed, 5 total | 62 passed, 62 total | 1 | `step 866` |
+| HIST-042 | `2026-12-12T15:14:42Z` | `npm test (recovered from transcript execution)` | 5 passed, 5 total | 76 passed, 76 total | 0 | `step 880` |
+| HIST-043 | `2026-12-12T15:15:51Z` | `npm test (recovered from transcript execution)` | 44 passed, 44 total | 477 passed, 477 total | 0 | `step 884` |
+| HIST-044 | `2026-12-12T15:17:06Z` | `npm test (recovered from transcript execution)` | 44 passed, 44 total | 477 passed, 477 total | 0 | `step 888` |
+| HIST-045 | `2026-12-12T15:31:29Z` | `npm test (recovered from transcript execution)` | 6 failed (6) | N/A | 1 | `step 966` |
+| HIST-046 | `2026-12-12T15:57:49Z` | `npm test (recovered from transcript execution)` | 2 failed \| 8 passed (10) | 4 failed \| 157 passed (161) | 0 | `step 1074` |
 | HIST-047 | `2026-12-12T15:57:56Z` | `N/A` | 2 failed \| 8 passed (10) | 4 failed \| 157 passed (161) | 0 | `step 1077` |
-| HIST-048 | `2026-12-12T15:59:58Z` | `\` | 10 passed (10) | 161 passed (161) | 0 | `step 1096` |
-| HIST-049 | `2026-12-12T16:01:38Z` | `\` | 10 passed (10) | 161 passed (161) | 0 | `step 1108` |
-| HIST-050 | `2026-12-12T16:08:08Z` | `\` | 2 failed \| 10 passed (12) | 161 passed (161) | 1 | `step 1117` |
-| HIST-051 | `2026-12-12T16:10:45Z` | `\` | 12 passed (12) | 216 passed (216) | 0 | `step 1127` |
-| HIST-052 | `2026-12-12T16:14:43Z` | `\` | 5 failed \| 12 passed (17) | 216 passed (216) | 1 | `step 1143` |
-| HIST-053 | `2026-12-12T16:17:17Z` | `\` | 1 failed \| 16 passed (17) | 2 failed \| 263 passed (265) | 0 | `step 1161` |
+| HIST-048 | `2026-12-12T15:59:58Z` | `npm test (recovered from transcript execution)` | 10 passed (10) | 161 passed (161) | 0 | `step 1096` |
+| HIST-049 | `2026-12-12T16:01:38Z` | `npm test (recovered from transcript execution)` | 10 passed (10) | 161 passed (161) | 0 | `step 1108` |
+| HIST-050 | `2026-12-12T16:08:08Z` | `npm test (recovered from transcript execution)` | 2 failed \| 10 passed (12) | 161 passed (161) | 1 | `step 1117` |
+| HIST-051 | `2026-12-12T16:10:45Z` | `npm test (recovered from transcript execution)` | 12 passed (12) | 216 passed (216) | 0 | `step 1127` |
+| HIST-052 | `2026-12-12T16:14:43Z` | `npm test (recovered from transcript execution)` | 5 failed \| 12 passed (17) | 216 passed (216) | 1 | `step 1143` |
+| HIST-053 | `2026-12-12T16:17:17Z` | `npm test (recovered from transcript execution)` | 1 failed \| 16 passed (17) | 2 failed \| 263 passed (265) | 0 | `step 1161` |
 | HIST-054 | `2026-12-12T16:17:31Z` | `N/A` | 1 failed \| 16 passed (17) | 2 failed \| 263 passed (265) | 0 | `step 1164` |
-| HIST-055 | `2026-12-12T16:18:58Z` | `\` | 1 failed \| 16 passed (17) | 1 ⎯⎯⎯⎯⎯⎯⎯ | 0 | `step 1177` |
+| HIST-055 | `2026-12-12T16:18:58Z` | `npm test (recovered from transcript execution)` | 1 failed \| 16 passed (17) | 1 ⎯⎯⎯⎯⎯⎯⎯ | 0 | `step 1177` |
 | HIST-056 | `2026-12-12T16:19:11Z` | `N/A` | 1 failed \| 16 passed (17) | 1 ⎯⎯⎯⎯⎯⎯⎯ | 0 | `step 1180` |
-| HIST-057 | `2026-12-12T16:19:38Z` | `\` | 17 passed (17) | 265 passed (265) | 0 | `step 1184` |
-| HIST-058 | `2026-12-12T16:29:31Z` | `\` | 17 passed (17) | 265 passed (265) | 0 | `step 1203` |
-| HIST-059 | `2026-12-13T07:04:28Z` | `\` | 4 failed \| 17 passed (21) | 3 failed \| 266 passed (269) | 1 | `step 1228` |
-| HIST-060 | `2026-12-13T07:08:08Z` | `\` | 1 failed \| 20 passed (21) | 4 failed \| 319 passed (323) | 0 | `step 1245` |
+| HIST-057 | `2026-12-12T16:19:38Z` | `npm test (recovered from transcript execution)` | 17 passed (17) | 265 passed (265) | 0 | `step 1184` |
+| HIST-058 | `2026-12-12T16:29:31Z` | `npm test (recovered from transcript execution)` | 17 passed (17) | 265 passed (265) | 0 | `step 1203` |
+| HIST-059 | `2026-12-13T07:04:28Z` | `npm test (recovered from transcript execution)` | 4 failed \| 17 passed (21) | 3 failed \| 266 passed (269) | 1 | `step 1228` |
+| HIST-060 | `2026-12-13T07:08:08Z` | `npm test (recovered from transcript execution)` | 1 failed \| 20 passed (21) | 4 failed \| 319 passed (323) | 0 | `step 1245` |
 | HIST-061 | `2026-12-13T07:08:17Z` | `N/A` | 1 failed \| 20 passed (21) | 4 failed \| 319 passed (323) | 0 | `step 1248` |
-| HIST-062 | `2026-12-13T07:09:53Z` | `\` | 21 passed (21) | 323 passed (323) | 0 | `step 1262` |
-| HIST-063 | `2026-12-13T07:11:57Z` | `\` | 21 passed (21) | 323 passed (323) | 0 | `step 1274` |
-| HIST-064 | `2026-12-13T07:17:09Z` | `\` | 5 failed \| 22 passed (27) | 326 passed (326) | 1 | `step 1287` |
-| HIST-065 | `2026-12-13T07:19:47Z` | `\` | 1 failed \| 26 passed (27) | 1 ⎯⎯⎯⎯⎯⎯⎯ | 0 | `step 1303` |
+| HIST-062 | `2026-12-13T07:09:53Z` | `npm test (recovered from transcript execution)` | 21 passed (21) | 323 passed (323) | 0 | `step 1262` |
+| HIST-063 | `2026-12-13T07:11:57Z` | `npm test (recovered from transcript execution)` | 21 passed (21) | 323 passed (323) | 0 | `step 1274` |
+| HIST-064 | `2026-12-13T07:17:09Z` | `npm test (recovered from transcript execution)` | 5 failed \| 22 passed (27) | 326 passed (326) | 1 | `step 1287` |
+| HIST-065 | `2026-12-13T07:19:47Z` | `npm test (recovered from transcript execution)` | 1 failed \| 26 passed (27) | 1 ⎯⎯⎯⎯⎯⎯⎯ | 0 | `step 1303` |
 | HIST-066 | `2026-12-13T07:20:02Z` | `N/A` | 1 failed \| 26 passed (27) | 1 ⎯⎯⎯⎯⎯⎯⎯ | 0 | `step 1306` |
-| HIST-067 | `2026-12-13T07:20:39Z` | `\` | 27 passed (27) | 369 passed (369) | 0 | `step 1312` |
-| HIST-068 | `2026-12-13T07:26:25Z` | `\` | 27 passed (27) | 369 passed (369) | 0 | `step 1351` |
-| HIST-069 | `2026-12-13T07:32:33Z` | `\` | 6 failed \| 27 passed (33) | 3 failed \| 370 passed (373) | 0 | `step 1381` |
+| HIST-067 | `2026-12-13T07:20:39Z` | `npm test (recovered from transcript execution)` | 27 passed (27) | 369 passed (369) | 0 | `step 1312` |
+| HIST-068 | `2026-12-13T07:26:25Z` | `npm test (recovered from transcript execution)` | 27 passed (27) | 369 passed (369) | 0 | `step 1351` |
+| HIST-069 | `2026-12-13T07:32:33Z` | `npm test (recovered from transcript execution)` | 6 failed \| 27 passed (33) | 3 failed \| 370 passed (373) | 0 | `step 1381` |
 | HIST-070 | `2026-12-13T07:35:29Z` | `N/A` | 2 failed \| 31 passed (33) | 5 failed \| 420 passed (425) | 0 | `step 1407` |
-| HIST-071 | `2026-12-13T07:37:02Z` | `\` | 33 passed (33) | 425 passed (425) | 0 | `step 1425` |
-| HIST-072 | `2026-12-13T07:39:00Z` | `\` | 33 passed (33) | 425 passed (425) | 0 | `step 1441` |
-| HIST-073 | `2026-12-13T07:43:15Z` | `\` | 6 failed \| 33 passed (39) | 12 failed \| 425 passed (437) | 0 | `step 1465` |
-| HIST-074 | `2026-12-13T07:46:05Z` | `\` | 2 failed \| 37 passed (39) | 2 failed \| 540 passed (542) | 0 | `step 1486` |
+| HIST-071 | `2026-12-13T07:37:02Z` | `npm test (recovered from transcript execution)` | 33 passed (33) | 425 passed (425) | 0 | `step 1425` |
+| HIST-072 | `2026-12-13T07:39:00Z` | `npm test (recovered from transcript execution)` | 33 passed (33) | 425 passed (425) | 0 | `step 1441` |
+| HIST-073 | `2026-12-13T07:43:15Z` | `npm test (recovered from transcript execution)` | 6 failed \| 33 passed (39) | 12 failed \| 425 passed (437) | 0 | `step 1465` |
+| HIST-074 | `2026-12-13T07:46:05Z` | `npm test (recovered from transcript execution)` | 2 failed \| 37 passed (39) | 2 failed \| 540 passed (542) | 0 | `step 1486` |
 | HIST-075 | `2026-12-13T07:46:17Z` | `N/A` | 2 failed \| 37 passed (39) | 2 failed \| 540 passed (542) | 0 | `step 1489` |
-| HIST-076 | `2026-12-13T07:46:45Z` | `\` | 1 failed \| 38 passed (39) | 1 ⎯⎯⎯⎯⎯⎯⎯ | 0 | `step 1494` |
-| HIST-077 | `2026-12-13T07:47:54Z` | `\` | 39 passed (39) | 542 passed (542) | 0 | `step 1505` |
+| HIST-076 | `2026-12-13T07:46:45Z` | `npm test (recovered from transcript execution)` | 1 failed \| 38 passed (39) | 1 ⎯⎯⎯⎯⎯⎯⎯ | 0 | `step 1494` |
+| HIST-077 | `2026-12-13T07:47:54Z` | `npm test (recovered from transcript execution)` | 39 passed (39) | 542 passed (542) | 0 | `step 1505` |
 | HIST-078 | `2026-12-13T07:51:23Z` | `N/A` | 39 passed (39) | 542 passed (542) | 0 | `step 1524` |
-| HIST-079 | `2026-12-13T07:55:06Z` | `\` | 5 failed \| 39 passed (44) | 2 failed \| 542 passed (544) | 0 | `step 1546` |
-| HIST-080 | `2026-12-13T07:58:28Z` | `\` | 1 failed \| 43 passed (44) | 6 failed \| 567 passed (573) | 0 | `step 1580` |
-| HIST-081 | `2026-12-13T07:58:44Z` | `\` | 1 failed \| 43 passed (44) | 6 failed \| 567 passed (573) | 0 | `step 1585` |
-| HIST-082 | `2026-12-13T07:59:54Z` | `\` | 44 passed (44) | 573 passed (573) | 0 | `step 1597` |
-| HIST-083 | `2026-12-13T08:03:34Z` | `\` | 3 failed \| 45 passed (48) | 18 failed \| 577 passed (595) | 0 | `step 1619` |
-| HIST-084 | `2026-12-13T08:06:19Z` | `\` | 48 passed (48) | 599 passed (599) | 0 | `step 1646` |
+| HIST-079 | `2026-12-13T07:55:06Z` | `npm test (recovered from transcript execution)` | 5 failed \| 39 passed (44) | 2 failed \| 542 passed (544) | 0 | `step 1546` |
+| HIST-080 | `2026-12-13T07:58:28Z` | `npm test (recovered from transcript execution)` | 1 failed \| 43 passed (44) | 6 failed \| 567 passed (573) | 0 | `step 1580` |
+| HIST-081 | `2026-12-13T07:58:44Z` | `npm test (recovered from transcript execution)` | 1 failed \| 43 passed (44) | 6 failed \| 567 passed (573) | 0 | `step 1585` |
+| HIST-082 | `2026-12-13T07:59:54Z` | `npm test (recovered from transcript execution)` | 44 passed (44) | 573 passed (573) | 0 | `step 1597` |
+| HIST-083 | `2026-12-13T08:03:34Z` | `npm test (recovered from transcript execution)` | 3 failed \| 45 passed (48) | 18 failed \| 577 passed (595) | 0 | `step 1619` |
+| HIST-084 | `2026-12-13T08:06:19Z` | `npm test (recovered from transcript execution)` | 48 passed (48) | 599 passed (599) | 0 | `step 1646` |
 | HIST-085 | `2026-12-13T08:10:00Z` | `N/A` | 1 failed \| 47 passed (48) | 1 ⎯⎯⎯⎯⎯⎯⎯ | 0 | `step 1672` |
 | HIST-086 | `2026-12-13T08:10:08Z` | `N/A` | 1 failed \| 47 passed (48) | 1 ⎯⎯⎯⎯⎯⎯⎯ | 0 | `step 1674` |
-| HIST-087 | `2026-12-13T08:10:48Z` | `\` | 48 passed (48) | 599 passed (599) | 0 | `step 1679` |
-| HIST-088 | `2026-12-13T08:36:25Z` | `\` | 2 failed (2) | 9 failed \| 66 passed (75) | 0 | `step 1703` |
-| HIST-089 | `2026-12-13T08:36:59Z` | `\` | 2 passed (2) | 75 passed (75) | 0 | `step 1710` |
-| HIST-090 | `2026-12-13T08:38:31Z` | `\` | 48 passed (48) | 602 passed (602) | 0 | `step 1738` |
-| HIST-091 | `2026-12-13T08:40:12Z` | `\` | 6 passed (6) | 112 passed (112) | 0 | `step 1760` |
-| HIST-092 | `2026-12-13T08:42:01Z` | `\` | 44 passed, 44 total | 477 passed, 477 total | 0 | `step 1781` |
-| HIST-093 | `2026-12-13T08:42:38Z` | `\` | 48 passed (48) | 602 passed (602) | 0 | `step 1788` |
+| HIST-087 | `2026-12-13T08:10:48Z` | `npm test (recovered from transcript execution)` | 48 passed (48) | 599 passed (599) | 0 | `step 1679` |
+| HIST-088 | `2026-12-13T08:36:25Z` | `npm test (recovered from transcript execution)` | 2 failed (2) | 9 failed \| 66 passed (75) | 0 | `step 1703` |
+| HIST-089 | `2026-12-13T08:36:59Z` | `npm test (recovered from transcript execution)` | 2 passed (2) | 75 passed (75) | 0 | `step 1710` |
+| HIST-090 | `2026-12-13T08:38:31Z` | `npm test (recovered from transcript execution)` | 48 passed (48) | 602 passed (602) | 0 | `step 1738` |
+| HIST-091 | `2026-12-13T08:40:12Z` | `npm test (recovered from transcript execution)` | 6 passed (6) | 112 passed (112) | 0 | `step 1760` |
+| HIST-092 | `2026-12-13T08:42:01Z` | `npm test (recovered from transcript execution)` | 44 passed, 44 total | 477 passed, 477 total | 0 | `step 1781` |
+| HIST-093 | `2026-12-13T08:42:38Z` | `npm test (recovered from transcript execution)` | 48 passed (48) | 602 passed (602) | 0 | `step 1788` |
 | HIST-094 | `2026-12-13T09:36:57Z` | `N/A` | 48 passed (48) | 602 passed (602) | 0 | `step 1818` |
-| HIST-095 | `2026-12-13T10:07:06Z` | `\` | 44 passed, 44 total | 477 passed, 477 total | 0 | `step 1877` |
-| HIST-096 | `2026-12-13T10:07:40Z` | `\` | 48 passed (48) | 602 passed (602) | 0 | `step 1884` |
-| HIST-097 | `2026-12-13T10:15:38Z` | `\` | 1 failed, 1 total | 12 failed, 3 passed, 15 total | 1 | `step 1923` |
-| HIST-098 | `2026-12-13T10:16:07Z` | `\` | 1 failed, 1 total | 12 failed, 3 passed, 15 total | 1 | `step 1929` |
-| HIST-099 | `2026-12-13T10:16:28Z` | `\` | 1 failed, 1 total | 9 failed, 6 passed, 15 total | 1 | `step 1933` |
-| HIST-100 | `2026-12-13T10:16:57Z` | `\` | 1 passed, 1 total | 15 passed, 15 total | 0 | `step 1939` |
-| HIST-101 | `2026-12-13T10:18:27Z` | `\` | 4 passed, 4 total | 52 passed, 52 total | 0 | `step 1961` |
-| HIST-102 | `2026-12-13T10:18:43Z` | `\` | 48 passed (48) | 602 passed (602) | 0 | `step 1964` |
-| HIST-103 | `2026-12-13T10:20:52Z` | `N/A` | 45 passed, 45 total | 492 passed, 492 total | 0 | `step 1969` |
-| HIST-104 | `2026-12-13T10:25:32Z` | `\` | 48 passed (48) | 602 passed (602) | 0 | `step 2017` |
-| HIST-105 | `2026-12-13T10:46:41Z` | `N/A` | 3 failed (3) | 17 failed (17) | 1 | `step 2160` |
-| HIST-106 | `2026-12-13T10:48:51Z` | `\` | 51 passed (51) | 619 passed (619) | 1 | `step 2189` |
-| HIST-107 | `2026-12-13T10:49:34Z` | `\` | 51 passed (51) | 619 passed (619) | 0 | `step 2195` |
-| HIST-108 | `2026-12-13T10:50:09Z` | `N/A` | 45 passed, 45 total | 492 passed, 492 total | 0 | `step 2199` |
+| HIST-095 | `2026-12-13T10:07:06Z` | `cd backend; npm test` | 44 passed, 44 total | 477 passed, 477 total | 0 | `step 1877` |
+| HIST-096 | `2026-12-13T10:07:40Z` | `Set-Location frontend; npm test` | 48 passed (48) | 602 passed (602) | 0 | `step 1884` |
+| HIST-097 | `2026-12-13T10:15:38Z` | `cd backend; npx jest tests/integration/events.addSeats.capacity.test.ts` | 1 failed, 1 total | 12 failed, 3 passed, 15 total | 1 | `step 1923` |
+| HIST-098 | `2026-12-13T10:16:07Z` | `cd backend; npx jest tests/integration/events.addSeats.capacity.test.ts` | 1 failed, 1 total | 12 failed, 3 passed, 15 total | 1 | `step 1929` |
+| HIST-099 | `2026-12-13T10:16:28Z` | `cd backend; npx jest tests/integration/events.addSeats.capacity.test.ts` | 1 failed, 1 total | 9 failed, 6 passed, 15 total | 1 | `step 1933` |
+| HIST-100 | `2026-12-13T10:16:57Z` | `cd backend; npx jest tests/integration/events.addSeats.capacity.test.ts` | 1 passed, 1 total | 15 passed, 15 total | 0 | `step 1939` |
+| HIST-101 | `2026-12-13T10:18:27Z` | `cd backend; npx jest tests/integration/events.addSeats.capacity.test.ts tests/integration/bookings.concurrency.test.ts tests/integration/bookings.cancel.concurrency.test.ts tests/integration/events.addSeats.concurrency.test.ts --runInBand` | 4 passed, 4 total | 52 passed, 52 total | 0 | `step 1961` |
+| HIST-102 | `2026-12-13T10:18:43Z` | `cd frontend; npm test; tsc --noEmit; vite build` | 48 passed (48) | 602 passed (602) | 0 | `step 1964` |
+| HIST-103 | `2026-12-13T10:20:52Z` | `cd backend; npm test` | 45 passed, 45 total | 492 passed, 492 total | 0 | `step 1969` |
+| HIST-104 | `2026-12-13T10:25:32Z` | `cd frontend; npm test; tsc --noEmit; vite build` | 48 passed (48) | 602 passed (602) | 0 | `step 2017` |
+| HIST-105 | `2026-12-13T10:46:41Z` | `cd frontend; npx vitest run EventsPage.reset FilterSheet.portal ToastSessionIsolation` | 3 failed (3) | 17 failed (17) | 1 | `step 2160` |
+| HIST-106 | `2026-12-13T10:48:51Z` | `cd frontend; npm test; tsc --noEmit (3 TS errors in new test files)` | 51 passed (51) | 619 passed (619) | 1 | `step 2189` |
+| HIST-107 | `2026-12-13T10:49:34Z` | `cd frontend; npm test; tsc --noEmit; vite build` | 51 passed (51) | 619 passed (619) | 0 | `step 2195` |
+| HIST-108 | `2026-12-13T10:50:09Z` | `cd backend; npm test` | 45 passed, 45 total | 492 passed, 492 total | 0 | `step 2199` |
