@@ -140,6 +140,10 @@ export function DeleteEventDialog({
         aria-labelledby={headingId}
         className="glass-strong w-full max-w-md rounded-t-3xl p-6 text-ivory sm:rounded-2xl"
       >
+        <div
+          aria-hidden="true"
+          className="mx-auto mb-4 h-1 w-10 rounded-full bg-white/25 sm:hidden"
+        />
         <h2
           id={headingId}
           className="font-display text-lg font-semibold text-ivory"

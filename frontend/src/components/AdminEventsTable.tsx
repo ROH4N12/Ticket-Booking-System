@@ -59,7 +59,7 @@ export function AdminEventsTable({
       tabIndex={0}
       className="overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
     >
-      <table className="w-full min-w-[920px] border-collapse text-left">
+      <table className="w-full min-w-max border-collapse text-left lg:min-w-full">
         <caption className="sr-only">Events</caption>
         <thead>
           <tr className="border-b border-white/10 text-xs font-semibold text-mist">
@@ -111,11 +111,13 @@ export function AdminEventsTable({
                 </td>
                 <th
                   scope="row"
-                  className="px-4 py-3.5 font-display text-sm font-semibold text-ivory"
+                  className="min-w-44 max-w-56 px-4 py-3.5 font-display text-sm font-semibold leading-snug text-ivory"
                 >
                   {event.name}
                 </th>
-                <td className="px-4 py-3.5 text-sm text-mist">{event.venue}</td>
+                <td className="min-w-40 max-w-52 px-4 py-3.5 text-xs leading-relaxed text-mist">
+                  {event.venue}
+                </td>
                 <td className="whitespace-nowrap px-4 py-3.5">
                   <span
                     className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${categoryArt.badgeClass}`}
@@ -150,7 +152,7 @@ export function AdminEventsTable({
                       disabled={isStarted}
                       aria-label={`Add seats to ${event.name}`}
                       onClick={() => onAddSeats(event)}
-                      className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-ivory transition-colors hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                      className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-ivory transition-colors hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
                     >
                       Add seats
                     </button>
@@ -158,7 +160,7 @@ export function AdminEventsTable({
                       type="button"
                       aria-label={`Edit ${event.name}`}
                       onClick={() => onEdit(event)}
-                      className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-ivory transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                      className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-ivory transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
                     >
                       Edit
                     </button>
@@ -166,7 +168,7 @@ export function AdminEventsTable({
                       type="button"
                       aria-label={`Delete ${event.name}`}
                       onClick={() => onDelete(event)}
-                      className="rounded-full border border-white/10 bg-danger px-3 py-1 text-xs font-semibold text-ivory transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                      className="rounded-full border border-soldout/25 bg-danger px-3 py-1.5 text-xs font-semibold text-ivory transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
                     >
                       Delete
                     </button>
