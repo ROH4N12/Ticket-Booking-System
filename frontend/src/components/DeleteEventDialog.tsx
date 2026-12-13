@@ -3,8 +3,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { ApiError, friendlyMessage } from '../api/client';
 import type { EventDto } from '../api/types';
 import { useAuth } from '../auth/AuthProvider';
-import { useFocusTrap } from '../hooks/useFocusTrap';
-import { useScrollLock } from '../hooks/useScrollLock';
+import { ModalShell } from './ModalShell';
 
 export interface DeleteEventDialogProps {
   event: EventDto;
@@ -61,7 +60,6 @@ export function DeleteEventDialog({
 }: DeleteEventDialogProps) {
   const { api } = useAuth();
   const headingId = useId();
-  const dialogRef = useRef<HTMLDivElement>(null);
   const cancelBtnRef = useRef<HTMLButtonElement>(null);
   const isMountedRef = useRef(true);
 
@@ -69,27 +67,12 @@ export function DeleteEventDialog({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isTerminal, setIsTerminal] = useState(false);
 
-  useScrollLock(true);
-  useFocusTrap(dialogRef, true, cancelBtnRef);
-
   useEffect(() => {
     isMountedRef.current = true;
     return () => {
       isMountedRef.current = false;
     };
   }, []);
-
-  useEffect(() => {
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape' && !isSubmitting) {
-        onClose();
-      }
-    }
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [isSubmitting, onClose]);
 
   async function handleConfirm() {
     if (isSubmitting) {
@@ -125,31 +108,18 @@ export function DeleteEventDialog({
   }
 
   return (
-    <div
-      onClick={(e) => {
-        if (e.target === e.currentTarget && !isSubmitting) {
-          onClose();
-        }
-      }}
-      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/80 backdrop-blur-md sm:items-center sm:p-4"
+    <ModalShell
+      labelledBy={headingId}
+      initialFocusRef={cancelBtnRef}
+      disableDismiss={isSubmitting}
+      onClose={onClose}
     >
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={headingId}
-        className="glass-strong w-full max-w-md rounded-t-3xl p-6 text-ivory sm:rounded-2xl"
+      <h2
+        id={headingId}
+        className="font-display text-lg font-semibold text-ivory"
       >
-        <div
-          aria-hidden="true"
-          className="mx-auto mb-4 h-1 w-10 rounded-full bg-white/25 sm:hidden"
-        />
-        <h2
-          id={headingId}
-          className="font-display text-lg font-semibold text-ivory"
-        >
-          Delete {event.name} ({event.code})?
-        </h2>
+        Delete {event.name} ({event.code})?
+      </h2>
 
         <p className="mt-1.5 text-sm text-mist">
           The event is removed from all listings. Existing bookings keep their
@@ -197,7 +167,6 @@ export function DeleteEventDialog({
             </>
           )}
         </div>
-      </div>
-    </div>
+    </ModalShell>
   );
 }

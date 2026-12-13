@@ -46,7 +46,7 @@ export function FilterDateFields({
           onChange={(e) => onUpdate('from', e.target.value)}
           aria-invalid={errors.from ? true : undefined}
           aria-describedby={errors.from ? 'filter-from-error' : undefined}
-          className={`mt-1.5 w-full rounded-xl border bg-input px-3 py-2 text-sm text-ivory transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${inputClassName} ${
+          className={`mt-1.5 w-full rounded-xl border bg-input px-3 py-2.5 text-sm text-ivory transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${inputClassName} ${
             errors.from
               ? 'border-soldout/60'
               : 'border-white/15 hover:border-white/25'
@@ -69,7 +69,7 @@ export function FilterDateFields({
           onChange={(e) => onUpdate('to', e.target.value)}
           aria-invalid={errors.to ? true : undefined}
           aria-describedby={errors.to ? 'filter-to-error' : undefined}
-          className={`mt-1.5 w-full rounded-xl border bg-input px-3 py-2 text-sm text-ivory transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${inputClassName} ${
+          className={`mt-1.5 w-full rounded-xl border bg-input px-3 py-2.5 text-sm text-ivory transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${inputClassName} ${
             errors.to
               ? 'border-soldout/60'
               : 'border-white/15 hover:border-white/25'
@@ -110,7 +110,7 @@ export function FilterPriceFields({
           aria-invalid={errors.min ? true : undefined}
           aria-describedby={errors.min ? 'filter-min-error' : undefined}
           placeholder="0"
-          className={`mt-1.5 w-full rounded-xl border bg-input px-3 py-2 text-sm text-ivory transition-colors placeholder:text-mist/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${inputClassName} ${
+          className={`mt-1.5 w-full rounded-xl border bg-input px-3 py-2.5 text-sm text-ivory transition-colors placeholder:text-mist/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${inputClassName} ${
             errors.min
               ? 'border-soldout/60'
               : 'border-white/15 hover:border-white/25'
@@ -135,7 +135,7 @@ export function FilterPriceFields({
           aria-invalid={errors.max ? true : undefined}
           aria-describedby={errors.max ? 'filter-max-error' : undefined}
           placeholder="300"
-          className={`mt-1.5 w-full rounded-xl border bg-input px-3 py-2 text-sm text-ivory transition-colors placeholder:text-mist/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${inputClassName} ${
+          className={`mt-1.5 w-full rounded-xl border bg-input px-3 py-2.5 text-sm text-ivory transition-colors placeholder:text-mist/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${inputClassName} ${
             errors.max
               ? 'border-soldout/60'
               : 'border-white/15 hover:border-white/25'

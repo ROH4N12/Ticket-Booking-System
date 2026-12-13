@@ -133,7 +133,7 @@ export function EventFilterBar({
               <button
                 type="button"
                 onClick={onReset}
-                className="rounded-full px-2.5 py-1 font-semibold text-ivory transition-colors hover:text-brass focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="inline-flex min-h-11 items-center rounded-full px-2.5 py-1 font-semibold text-ivory transition-colors hover:text-brass focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:min-h-0"
               >
                 Reset filters
               </button>
@@ -180,7 +180,7 @@ export function EventFilterBar({
               value={filters.q}
               onChange={(e) => updateField('q', e.target.value)}
               placeholder="Symphony, Blue Note, Theatre..."
-              className="w-full rounded-xl border border-white/15 bg-input py-2 pr-3 pl-9 text-sm text-ivory transition-colors placeholder:text-mist/60 hover:border-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+              className="w-full rounded-xl border border-white/15 bg-input py-2.5 pr-3 pl-9 text-sm text-ivory transition-colors placeholder:text-mist/60 hover:border-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
             />
           </div>
         </div>

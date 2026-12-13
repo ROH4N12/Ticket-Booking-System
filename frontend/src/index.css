@@ -11,8 +11,8 @@
 
   --color-available: #34D399;
   --color-few: #FBBF24;
-  --color-soldout: #FB7185;
-  --color-cancelled: #94A3B8;
+  --color-soldout: #FDA4AF;
+  --color-cancelled: #B8C4D4;
 
   /* estimated from PNG screenshots */
   --color-danger: #991B1B;
@@ -23,11 +23,86 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: dark;
+  }
+
   body {
     background-color: var(--color-ink);
     color: var(--color-ivory);
     font-family: var(--font-sans);
     font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background-color: rgba(232, 179, 75, 0.3);
+    color: var(--color-ivory);
+  }
+
+  select {
+    color-scheme: dark;
+  }
+
+  select option {
+    background-color: var(--color-ink);
+    color: var(--color-ivory);
+  }
+
+  select option:checked {
+    background-color: var(--color-oxblood);
+    color: var(--color-ivory);
+  }
+
+  input[type='date']::-webkit-calendar-picker-indicator,
+  input[type='datetime-local']::-webkit-calendar-picker-indicator {
+    filter: invert(0.92) sepia(0.18) saturate(0.85) hue-rotate(355deg);
+    opacity: 0.85;
+    cursor: pointer;
+    transition: opacity 150ms ease;
+  }
+
+  input[type='date']::-webkit-calendar-picker-indicator:hover,
+  input[type='datetime-local']::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  select:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px rgba(26, 7, 16, 0.92) inset;
+    -webkit-text-fill-color: var(--color-ivory);
+    caret-color: var(--color-ivory);
+    transition: background-color 9999s ease-out 0s;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(232, 179, 75, 0.35) rgba(26, 7, 16, 0.45);
+  }
+
+  *::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: rgba(26, 7, 16, 0.45);
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: rgba(217, 200, 195, 0.28);
+    border-radius: 9999px;
+    border: 1px solid rgba(26, 7, 16, 0.4);
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(232, 179, 75, 0.55);
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: transparent;
   }
 }
 
@@ -88,6 +163,30 @@
 
 .safe-bottom {
   padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+.glow-blob {
+  pointer-events: none;
+  position: absolute;
+  border-radius: 9999px;
+}
+
+.glow-blob-oxblood {
+  width: 34rem;
+  height: 34rem;
+  filter: blur(130px);
+}
+
+.glow-blob-petrol {
+  width: 30rem;
+  height: 30rem;
+  filter: blur(130px);
+}
+
+.glow-blob-ember {
+  width: 28rem;
+  height: 28rem;
+  filter: blur(140px);
 }
 
 @keyframes toast-enter {

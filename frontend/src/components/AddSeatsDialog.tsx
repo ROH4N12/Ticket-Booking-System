@@ -3,9 +3,8 @@ import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { ApiError, friendlyMessage } from '../api/client';
 import type { EventDto } from '../api/types';
 import { useAuth } from '../auth/AuthProvider';
-import { useFocusTrap } from '../hooks/useFocusTrap';
-import { useScrollLock } from '../hooks/useScrollLock';
 import { currentSeatsLabel, parseSeatsToAdd } from '../lib/seatsToAdd';
+import { ModalShell } from './ModalShell';
 
 export interface AddSeatsDialogProps {
   event: EventDto;
@@ -25,7 +24,6 @@ export function AddSeatsDialog({
   const inputId = useId();
   const errorId = useId();
 
-  const dialogRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const isMountedRef = useRef(true);
 
@@ -35,27 +33,12 @@ export function AddSeatsDialog({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isTerminalStale, setIsTerminalStale] = useState(false);
 
-  useScrollLock(true);
-  useFocusTrap(dialogRef, true, inputRef);
-
   useEffect(() => {
     isMountedRef.current = true;
     return () => {
       isMountedRef.current = false;
     };
   }, []);
-
-  useEffect(() => {
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape' && !isSubmitting) {
-        onClose();
-      }
-    }
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [isSubmitting, onClose]);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -118,32 +101,18 @@ export function AddSeatsDialog({
   }
 
   return (
-    <div
-      onClick={(e) => {
-        if (e.target === e.currentTarget && !isSubmitting) {
-          onClose();
-        }
-      }}
-      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/80 backdrop-blur-md sm:items-center sm:p-4"
+    <ModalShell
+      labelledBy={headingId}
+      initialFocusRef={inputRef}
+      disableDismiss={isSubmitting}
+      onClose={onClose}
     >
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={headingId}
-        className="glass-strong max-h-dvh w-full max-w-md overflow-y-auto rounded-t-3xl p-6 text-ivory sm:rounded-2xl"
+      <h2
+        id={headingId}
+        className="font-display text-xl font-semibold text-ivory"
       >
-        <div
-          aria-hidden="true"
-          className="mx-auto mb-4 h-1 w-10 rounded-full bg-white/25 sm:hidden"
-        />
-
-        <h2
-          id={headingId}
-          className="font-display text-xl font-semibold text-ivory"
-        >
-          Add seats · {event.name}
-        </h2>
+        Add seats · {event.name}
+      </h2>
 
         <p className="mt-1.5 text-sm text-mist">
           {currentSeatsLabel(event.seatsAvailable)}
@@ -227,7 +196,6 @@ export function AddSeatsDialog({
             )}
           </div>
         </form>
-      </div>
-    </div>
+    </ModalShell>
   );
 }

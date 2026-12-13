@@ -233,7 +233,7 @@ export function AdminEventsPage({
                 placeholder="Filter by event or venue..."
                 value={filterText}
                 onChange={(e) => setFilterText(e.target.value)}
-                className="w-full rounded-full border border-white/15 bg-input py-2 pr-4 pl-10 text-sm text-ivory transition-colors placeholder:text-mist/70 hover:border-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="w-full rounded-full border border-white/15 bg-input py-2.5 pr-4 pl-10 text-sm text-ivory transition-colors placeholder:text-mist/70 hover:border-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
               />
             </div>
 

@@ -99,7 +99,7 @@ export function BookingCard({ booking, now, onCancel }: BookingCardProps) {
             type="button"
             aria-label={`Cancel booking #${booking.id} for ${booking.event.name}`}
             onClick={() => onCancel(booking)}
-            className="rounded-full border border-white/10 bg-danger px-4 py-2 text-xs font-semibold text-ivory transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+            className="min-h-11 rounded-full border border-white/10 bg-danger px-4 py-2 text-xs font-semibold text-ivory transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:min-h-0"
           >
             Cancel
           </button>

@@ -5,7 +5,7 @@ import { GlowBackground } from './GlowBackground';
 
 function navLinkClass({ isActive }: { isActive: boolean }): string {
   const base =
-    'rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass';
+    'inline-flex min-h-11 items-center rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:min-h-0';
   return isActive
     ? `${base} bg-brass text-ink font-semibold`
     : `${base} text-mist hover:text-ivory`;
@@ -64,7 +64,7 @@ export function AppShell() {
             <button
               type="button"
               onClick={handleSignOut}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3.5 py-1.5 text-sm font-medium text-ivory hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/20 px-3.5 py-1.5 text-sm font-medium text-ivory hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:min-h-0"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Sign out</span>
@@ -84,7 +84,7 @@ export function AppShell() {
               type="button"
               onClick={dismissSessionExpired}
               aria-label="Dismiss"
-              className="rounded-full p-1 text-mist hover:text-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full p-1 text-mist hover:text-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:min-h-0 sm:min-w-0"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>

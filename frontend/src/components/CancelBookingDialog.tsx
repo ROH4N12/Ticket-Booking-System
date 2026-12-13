@@ -3,9 +3,8 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { ApiError, friendlyMessage } from '../api/client';
 import type { BookingDto } from '../api/types';
 import { useAuth } from '../auth/AuthProvider';
-import { useFocusTrap } from '../hooks/useFocusTrap';
-import { useScrollLock } from '../hooks/useScrollLock';
 import { ticketsLabel } from '../lib/bookingState';
+import { ModalShell } from './ModalShell';
 
 export interface CancelBookingDialogProps {
   booking: BookingDto;
@@ -48,7 +47,6 @@ export function CancelBookingDialog({
 }: CancelBookingDialogProps) {
   const { api } = useAuth();
   const headingId = useId();
-  const dialogRef = useRef<HTMLDivElement>(null);
   const keepBtnRef = useRef<HTMLButtonElement>(null);
   const isMountedRef = useRef(true);
 
@@ -56,27 +54,12 @@ export function CancelBookingDialog({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isTerminalStale, setIsTerminalStale] = useState(false);
 
-  useScrollLock(true);
-  useFocusTrap(dialogRef, true, keepBtnRef);
-
   useEffect(() => {
     isMountedRef.current = true;
     return () => {
       isMountedRef.current = false;
     };
   }, []);
-
-  useEffect(() => {
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape' && !isSubmitting) {
-        onClose();
-      }
-    }
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [isSubmitting, onClose]);
 
   async function handleConfirm() {
     if (isSubmitting) {
@@ -110,32 +93,18 @@ export function CancelBookingDialog({
   }
 
   return (
-    <div
-      onClick={(e) => {
-        if (e.target === e.currentTarget && !isSubmitting) {
-          onClose();
-        }
-      }}
-      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/80 backdrop-blur-md sm:items-center sm:p-4"
+    <ModalShell
+      labelledBy={headingId}
+      initialFocusRef={keepBtnRef}
+      disableDismiss={isSubmitting}
+      onClose={onClose}
     >
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={headingId}
-        className="glass-strong w-full max-w-md rounded-t-3xl p-6 text-ivory sm:rounded-2xl"
+      <h2
+        id={headingId}
+        className="font-display text-lg font-semibold text-ivory"
       >
-        <div
-          aria-hidden="true"
-          className="mx-auto mb-4 h-1 w-10 rounded-full bg-white/25 sm:hidden"
-        />
-
-        <h2
-          id={headingId}
-          className="font-display text-lg font-semibold text-ivory"
-        >
-          Cancel {ticketsLabel(booking.tickets)} for {booking.event.name}?
-        </h2>
+        Cancel {ticketsLabel(booking.tickets)} for {booking.event.name}?
+      </h2>
 
         <p className="mt-1.5 text-sm text-mist">
           The tickets return to the event.
@@ -182,7 +151,6 @@ export function CancelBookingDialog({
             </>
           )}
         </div>
-      </div>
-    </div>
+    </ModalShell>
   );
 }

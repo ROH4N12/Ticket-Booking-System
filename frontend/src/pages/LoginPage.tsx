@@ -334,7 +334,7 @@ export function LoginPage() {
                 type="button"
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
                 onClick={() => setShowPassword((prev) => !prev)}
-                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full p-1.5 text-mist hover:text-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="absolute top-1/2 right-1 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-full p-1.5 text-mist hover:text-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:right-2.5 sm:min-h-0 sm:min-w-0"
               >
                 {showPassword ? (
                   <EyeOff className="h-4 w-4" aria-hidden="true" />

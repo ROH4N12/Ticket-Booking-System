@@ -260,3 +260,101 @@ This document records architectural and technical decisions for the Event Ticket
 - **Alternatives considered:** Storing filters only in component state, or fetching with a `setInterval` poll.
 - **Reasoning:** URL-backed filters survive navigation and refresh; a local 30s clock updates `Started` state without unnecessary network traffic.
 - **Trade-offs:** Search queries wait up to `300ms` after typing stops, and seat counts only refresh on navigation/search/booking rather than background polling.
+
+### ADR-024: Booking Modal & EventsRoute Composition
+- **Date:** 2026-12-13
+- **Status:** Accepted
+- **Context:** Users need an accessible modal/bottom-sheet flow to book tickets from the Events page, keep seat counts synchronized after bookings or conflicts, and preserve existing `EventsPage` tests without rewriting them.
+- **Decision:**
+  - **`EventsRoute` Composition:** `EventsRoute` wraps `EventsPage` and `BookingModal`, keeping `EventsPage` decoupled from modal state so existing `EventsPage` tests remain untouched. `EventsPage` exposes optional `reloadToken` and `onEventsLoaded` props.
+  - **Reload Flow & Fresh Event Data:** `EventsRoute` stores the selected event snapshot plus the latest `events` list from `onEventsLoaded`. Both `onBooked` and `onStale` increment `reloadToken`, reloading `EventsPage` with active URL filters intact; `BookingModal` receives the freshest matching event from `latestEvents` or falls back to its snapshot if the event disappears.
+  - **Focus & Scroll Management:** Reusable `useFocusTrap` and `useScrollLock` hooks trap Tab navigation, lock body scroll while open, and return focus to the triggering Book button on close (falling back to the `Upcoming events` `h1` with `tabIndex={-1}` if disabled or removed).
+  - **Ticket Input Rules & Messages:** `parseTicketInput` and `stepTickets` enforce whole numbers `>= 1` (`"Enter a whole number of at least 1"`) and `<= seatsAvailable` (`"Only N seats left"` / `"Only 1 seat left"`).
+  - **Error-to-View Mapping & Pending State:** While submitting, inputs/stepper/Close/Escape/overlay clicks are disabled and the button shows `"Booking…"`. `INSUFFICIENT_SEATS` shows the server message inline and triggers `onStale`; `EVENT_STARTED` switches to the started view and triggers `onStale`; `EVENT_NOT_FOUND` switches to `"This event is no longer available."` and triggers `onStale`; `NETWORK_ERROR` / `VALIDATION_ERROR` / unknown errors keep the form open for retry.
+- **Alternatives considered:** Embedding modal state inside `EventsPage` or adding an external modal/focus-trap library.
+- **Reasoning:** Wrapper composition keeps components small and preserves existing test isolation without extra dependencies.
+- **Trade-offs:** Booking requests do not currently send a client-generated idempotency key; double-submits are guarded in UI state via `isSubmitting` while the request is in flight.
+
+### ADR-025: My Bookings Page & Cancellation Flow
+- **Date:** 2026-12-13
+- **Status:** Accepted
+- **Context:** Authenticated users need to view their confirmed and cancelled bookings in server order, see live status transitions when events start, and cancel upcoming bookings safely.
+- **Decision:**
+  - **Row States & Cancel Rule:** `getBookingRowState` derives `cancelled` (`status === 'CANCELLED'`), `cancellable` (`CONFIRMED` and `startsAt > now`), or `event_started` (`CONFIRMED` and `startsAt <= now`). Only `cancellable` rows render the `Cancel` button; `event_started` rows show an `Event started` chip; `cancelled` rows retain `totalPriceCents` without any refund wording.
+  - **In-Place Cancellation Update:** On a successful `POST /api/bookings/:id/cancel`, `MyBookingsPage` replaces the updated booking in local state without re-fetching `GET /api/bookings/me`, announces `"Booking #<id> cancelled"` in a `role="status"` region, and moves focus to that row's heading (`tabIndex={-1}`).
+  - **State-Changed Errors (`BOOKING_ALREADY_CANCELLED`, `EVENT_STARTED`, `BOOKING_NOT_FOUND`):** `CancelBookingDialog` displays the error in `role="alert"` with a single `Close` button and calls `onStale()` to reload the list immediately.
+  - **Focus Restoration:** Dismissing the dialog with `Keep booking` returns focus to the triggering `Cancel` button; closing after a stale-state reload moves focus to the `"My Bookings"` page heading (`tabIndex={-1}`).
+- **Alternatives considered:** Always re-fetching `GET /api/bookings/me` after every cancel, or showing refund copy on cancelled bookings.
+- **Reasoning:** In-place replacement avoids an extra network round trip on the happy path while stale-error reloads reconcile concurrent changes. Omitting refund copy matches `docs/requirements.md`.
+- **Trade-offs:** In-place cancellation assumes no external seat-count display on the My Bookings page itself.
+
+---
+
+## ADR-026: Admin Events Page, Table, Filter & Delete Flow
+
+- **Status:** Accepted
+- **Date:** 2026-12-13
+- **Context:** The `/admin` route requires a desktop-first event management workspace with a table of all events (including started and sold-out listings), client-side filtering, and a soft-delete confirmation flow.
+- **Decision:**
+  1. **Data Source & Ordering:** `AdminEventsPage` calls `GET /api/events` (`listEvents`) once on mount and on `reloadToken` changes, rendering rows in the exact order returned by the server without client-side re-sorting.
+  2. **Client-Side Filter:** Filtering by event name, venue, or code is performed client-side via literal case-insensitive substring matching (`filterEvents`), avoiding extra search requests and regex errors on special characters.
+  3. **Started Event `Add seats` Disabled (ADR-002):** Because the backend rejects `add-seats` on started events (`EVENT_STARTED`), `AdminEventsTable` disables the `Add seats` action when `getEventStatus` returns `started`, while keeping `Edit` and `Delete` enabled.
+  4. **In-Place Delete & Stale Reload:** Successful deletion removes the row from local state and announces `Event <code> deleted` without refetching `listEvents`. If `DELETE /api/events/:id` returns `EVENT_NOT_FOUND`, the dialog calls `onStale` to reload the list.
+  5. **Focus Management:** Opening `DeleteEventDialog` captures the active element (`openerRef`); cancelling returns focus to that row's `Delete` button, while deleting or closing after `EVENT_NOT_FOUND` moves focus to the `"Event Management"` heading (`tabIndex={-1}`).
+  6. **Optional Callbacks & Desktop-First Layout:** `onAddEvent`, `onEdit`, `onAddSeats`, `reloadToken`, and `onEventsLoaded` are exposed as optional props so the create/edit/add-seats dialogs can be wired in the next stage without placeholder UI. The admin table is desktop-first and wrapped in a keyboard-focusable horizontal scroll region (`role="region"`, `tabIndex={0}`) for smaller screens.
+- **Trade-offs:** Client-side filtering assumes the unpaginated event list fits comfortably in memory (consistent with ADR-016).
+
+---
+
+## ADR-027: Admin Event Form, Add Seats Dialog & Route Orchestration
+
+- **Status:** Accepted
+- **Date:** 2026-12-13
+- **Context:** Admins need dialogs to create events, edit existing events, and add seats, wired cleanly into `/admin` without resetting form state during background reloads or losing focus.
+- **Decision:**
+  1. **Route-Level Dialog Composition:** `AdminEventsRoute` owns the active dialog state, the `reloadToken` counter, `events` loaded via `onEventsLoaded`, a visually hidden (`sr-only`) `role="status"` announcement (until toast notifications are added), and focus restoration. Cancelling returns focus to the triggering button (falling back to `"Event Management"` `h1`), while saving or closing after stale errors moves focus to `"Event Management"` `h1` (`tabIndex={-1}`). Closing never prompts for confirmation.
+  2. **Form Rules & Local Time Conversion:** `EventFormDialog` validates on submit (not per keystroke), focuses the first invalid field, and converts `datetime-local` values (`YYYY-MM-DDTHH:mm`) to UTC ISO instants via `localDateTimeToIso`. Past dates and `$0.00` prices are allowed (ADR-005).
+  3. **Changed-Fields-Only PUT & Read-Only Seats (ADR-014):** In edit mode, `toUpdateInput` compares normalized values against the original event and sends only changed fields. `seatsAvailable` is rendered read-only with an explanatory note and is never sent in `PUT /api/events/:id`.
+  4. **Duplicate Code Field Error:** `DUPLICATE_EVENT_CODE` maps to an inline field error under `Event code` (`Event code <CODE> already exists`), focuses the input, and clears when the user edits the code field.
+  5. **Reload on Mutation:** Creating, editing, or adding seats increments `reloadToken` so the server-ordered list (ADR-016) stays authoritative instead of inserting rows client-side.
+- **Trade-offs:** Client-side code validation uses `[A-Z0-9]{3,20}` to match the backend `EVENT_CODE_REGEX` (`ADR-013`).
+
+---
+
+## ADR-028: Toast Notifications, Document Titles & Error Boundary
+
+- **Status:** Accepted
+- **Date:** 2026-12-13
+- **Context:** Users need non-blocking visual confirmation after mutations across routes, clear browser tab titles per page/mode, and a safe fallback if an unexpected render error occurs.
+- **Decision:**
+  1. **Success Toasts Only:** Only completed mutations (`cancelBooking`, `deleteEvent`, `createEvent`, `updateEvent`, `addSeats`) trigger toasts. Errors stay inline inside their dialog/page banner so users can read and act on them without auto-dismissal; the design sheet's decorative error toast is omitted.
+  2. **Visual-Only Toast Beside Hidden Announcements:** `ToastViewport` renders inside `role="region" aria-label="Notifications"` with no `role="status"`, `role="alert"`, or `aria-live` inside it. Pages continue to render their single `role="status"` announcement using the exact same message variable passed to `showToast(message)` so screen readers never hear duplicate announcements.
+  3. **Timing, Limit & Deduplication:** Toasts auto-dismiss after `5000 ms`, pause while hovered or focused and restart a full `5000 ms` on leave/blur, cap at `3` visible items (evicting the oldest), ignore blank messages, and deduplicate identical visible messages by restarting their timer.
+  4. **Provider Placement & Safe No-Op:** `ToastProvider` mounts in `App.tsx` above `AuthProvider` and `AppRoutes` so toasts persist across navigation. `useToast()` defaults to a no-op outside a provider so isolated component tests do not require wrapping.
+  5. **Document Titles:** `index.html` defaults to `Encore`, and `useDocumentTitle(title)` sets `<title> · Encore` across `LoginPage` (`Sign in` / `Register`), `EventsPage`, `MyBookingsPage`, `AdminEventsPage`, `ForbiddenState` (`No access`), and `NotFoundPage` (`Page not found`).
+  6. **Error Boundary:** `ErrorBoundary` wraps `<BrowserRouter><App /></BrowserRouter>` in `main.tsx`, catches render errors without exposing error messages or stacks in the UI, and offers a `Reload page` button.
+- **Trade-offs:** Keeping `role="status"` announcements in individual pages means toast-only triggers outside those pages would need their own live region if added later.
+
+---
+
+## ADR-029: Responsive Mobile Filter Sheet (`useMediaQuery` & `FilterSheet`)
+
+- **Status:** Accepted
+- **Date:** 2026-12-13
+- **Context:** On narrow mobile viewports (`<= 639px`), the 5-column filter bar and category chip strip take excessive vertical space above the event list.
+- **Decision:**
+  1. **640px Breakpoint & Single-Layout Rendering:** `EventFilterBar` subscribes to `(max-width: 639px)` via `useMediaQuery` (returning `false` when `window.matchMedia` is unavailable) and renders either the compact mobile bar or the full desktop bar—never both in the DOM simultaneously.
+  2. **Immediate Sheet Application & Live Count:** Opening `FilterSheet` renders the shared `CategoryChips`, `FilterDateFields`, and `FilterPriceFields` components inside a `.glass-strong` bottom sheet (`max-h-dvh`, safe-area padding, `>= 44px` tap targets). Edits apply immediately via `onChange`, updating the primary brass button label live (`Show N events` / `Show 1 event`, or `Show results` while initial loading is pending).
+  3. **Focus & Scroll Behavior:** Opening `FilterSheet` locks body scroll (`useScrollLock`) and moves focus to the `"Filters"` `h2` (`tabIndex={-1}`) with a focus trap (`useFocusTrap`). Closing via `Escape`, overlay click, `"Close filters"`, or the primary button restores scroll and returns focus to the `"Filters"` trigger button. If the viewport widens above `639px` while open, the sheet closes automatically.
+  4. **Design Deviation:** The mobile filter bottom sheet itself is not shown in the `design/` screenshots (`110157.png` shows only the collapsed bar) and is styled using the `.glass-strong` bottom-sheet tokens from `docs/design-spec.md`.
+- **Trade-offs:** Switching layouts via `matchMedia` rather than CSS-only hiding avoids duplicate form IDs and duplicate accessibility landmarks, assuming JS media-query support in modern browsers.
+
+---
+
+## ADR-030: Shared `ModalShell` Dialog Container
+
+- **Status:** Accepted
+- **Date:** 2026-12-13
+- **Context:** Six modal dialogs (`BookingModal`, `CancelBookingDialog`, `DeleteEventDialog`, `EventFormDialog`, `AddSeatsDialog`, `FilterSheet`) duplicated `useScrollLock`, `useFocusTrap`, `Escape` key handling, backdrop dismissal, `role="dialog"` / `aria-modal="true"` attributes, and scrollable `.glass-strong` bottom-sheet/dialog framing.
+- **Decision:** Extract a lightweight composition wrapper `ModalShell` (`children` + `labelledBy`, `initialFocusRef`, `disableDismiss`, `onClose`, and optional class overrides) while keeping all domain logic, validation, and submission state inside each dialog component.
+- **Trade-offs:** Keeps shared accessibility and scroll-lock behavior in one place without coupling form or mutation semantics to the shell.

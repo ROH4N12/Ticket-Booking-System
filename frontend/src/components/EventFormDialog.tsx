@@ -1,11 +1,10 @@
-import { AlertCircle } from 'lucide-react';
+import { AlertCircle, ChevronDown } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { ApiError, friendlyMessage } from '../api/client';
 import type { EventDto } from '../api/types';
 import { useAuth } from '../auth/AuthProvider';
-import { useFocusTrap } from '../hooks/useFocusTrap';
-import { useScrollLock } from '../hooks/useScrollLock';
 import { CATEGORIES, categoryLabel } from '../lib/categories';
+import { ModalShell } from './ModalShell';
 import {
   EMPTY_EVENT_FORM,
   eventToFormValues,
@@ -74,7 +73,6 @@ export function EventFormDialog({
   const seatsId = useId();
   const seatsNoteId = useId();
 
-  const dialogRef = useRef<HTMLDivElement>(null);
   const codeRef = useRef<HTMLInputElement>(null);
   const categoryRef = useRef<HTMLSelectElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
@@ -94,9 +92,6 @@ export function EventFormDialog({
   const [isTerminalStale, setIsTerminalStale] = useState(false);
   const pendingFocusRef = useRef<EventFormField | null>(null);
 
-  useScrollLock(true);
-  useFocusTrap(dialogRef, true, codeRef);
-
   useEffect(() => {
     isMountedRef.current = true;
     return () => {
@@ -111,18 +106,6 @@ export function EventFormDialog({
       focusField(target);
     }
   }, [isSubmitting]);
-
-  useEffect(() => {
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape' && !isSubmitting) {
-        onClose();
-      }
-    }
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [isSubmitting, onClose]);
 
   function focusField(field: EventFormField) {
     const map: Record<EventFormField, HTMLElement | null> = {
@@ -245,32 +228,19 @@ export function EventFormDialog({
   }
 
   return (
-    <div
-      onClick={(e) => {
-        if (e.target === e.currentTarget && !isSubmitting) {
-          onClose();
-        }
-      }}
-      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/80 backdrop-blur-md sm:items-center sm:p-4"
+    <ModalShell
+      labelledBy={headingId}
+      initialFocusRef={codeRef}
+      disableDismiss={isSubmitting}
+      onClose={onClose}
+      panelClassName="max-w-xl p-6 sm:rounded-2xl"
     >
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={headingId}
-        className="glass-strong max-h-dvh w-full max-w-xl overflow-y-auto rounded-t-3xl p-6 text-ivory sm:rounded-2xl"
+      <h2
+        id={headingId}
+        className="font-display text-xl font-semibold text-ivory"
       >
-        <div
-          aria-hidden="true"
-          className="mx-auto mb-4 h-1 w-10 rounded-full bg-white/25 sm:hidden"
-        />
-
-        <h2
-          id={headingId}
-          className="font-display text-xl font-semibold text-ivory"
-        >
-          {mode === 'create' ? 'Add Event' : 'Edit Event'}
-        </h2>
+        {mode === 'create' ? 'Add Event' : 'Edit Event'}
+      </h2>
 
         {bannerError && (
           <div
@@ -321,25 +291,31 @@ export function EventFormDialog({
               >
                 Category
               </label>
-              <select
-                ref={categoryRef}
-                id={categoryId}
-                disabled={isSubmitting || isTerminalStale}
-                value={values.category}
-                onChange={(e) => updateField('category', e.target.value)}
-                aria-invalid={errors.category ? 'true' : undefined}
-                aria-describedby={
-                  errors.category ? `${categoryId}-error` : undefined
-                }
-                className={inputClass(Boolean(errors.category))}
-              >
-                <option value="">Select a category</option>
-                {CATEGORIES.map((category) => (
-                  <option key={category} value={category}>
-                    {categoryLabel(category)}
-                  </option>
-                ))}
-              </select>
+              <div className="relative">
+                <select
+                  ref={categoryRef}
+                  id={categoryId}
+                  disabled={isSubmitting || isTerminalStale}
+                  value={values.category}
+                  onChange={(e) => updateField('category', e.target.value)}
+                  aria-invalid={errors.category ? 'true' : undefined}
+                  aria-describedby={
+                    errors.category ? `${categoryId}-error` : undefined
+                  }
+                  className={`${inputClass(Boolean(errors.category))} appearance-none pr-10`}
+                >
+                  <option value="">Select a category</option>
+                  {CATEGORIES.map((category) => (
+                    <option key={category} value={category}>
+                      {categoryLabel(category)}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown
+                  className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-mist"
+                  aria-hidden="true"
+                />
+              </div>
               <FieldError
                 id={`${categoryId}-error`}
                 message={errors.category}
@@ -389,33 +365,33 @@ export function EventFormDialog({
             <FieldError id={`${venueId}-error`} message={errors.venue} />
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div>
-              <label
-                htmlFor={startsAtId}
-                className="block text-xs font-medium text-mist"
-              >
-                Date and time
-              </label>
-              <input
-                ref={startsAtRef}
-                id={startsAtId}
-                type="datetime-local"
-                disabled={isSubmitting || isTerminalStale}
-                value={values.startsAt}
-                onChange={(e) => updateField('startsAt', e.target.value)}
-                aria-invalid={errors.startsAt ? 'true' : undefined}
-                aria-describedby={
-                  errors.startsAt ? `${startsAtId}-error` : undefined
-                }
-                className={inputClass(Boolean(errors.startsAt))}
-              />
-              <FieldError
-                id={`${startsAtId}-error`}
-                message={errors.startsAt}
-              />
-            </div>
+          <div>
+            <label
+              htmlFor={startsAtId}
+              className="block text-xs font-medium text-mist"
+            >
+              Date and time
+            </label>
+            <input
+              ref={startsAtRef}
+              id={startsAtId}
+              type="datetime-local"
+              disabled={isSubmitting || isTerminalStale}
+              value={values.startsAt}
+              onChange={(e) => updateField('startsAt', e.target.value)}
+              aria-invalid={errors.startsAt ? 'true' : undefined}
+              aria-describedby={
+                errors.startsAt ? `${startsAtId}-error` : undefined
+              }
+              className={inputClass(Boolean(errors.startsAt))}
+            />
+            <FieldError
+              id={`${startsAtId}-error`}
+              message={errors.startsAt}
+            />
+          </div>
 
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label
                 htmlFor={priceId}
@@ -508,7 +484,6 @@ export function EventFormDialog({
             )}
           </div>
         </form>
-      </div>
-    </div>
+    </ModalShell>
   );
 }

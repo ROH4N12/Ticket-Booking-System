@@ -204,7 +204,7 @@ describe('EventFormDialog', () => {
     const expected: Array<[string, string]> = [
       [
         'Event code',
-        'Enter an event code of 3 to 20 letters, numbers, hyphens or underscores',
+        'Enter an event code of 3 to 20 letters or numbers',
       ],
       ['Category', 'Choose a category'],
       ['Name', 'Enter a name'],

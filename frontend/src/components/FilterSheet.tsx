@@ -1,13 +1,12 @@
 import { X } from 'lucide-react';
-import { useEffect, useId, useRef } from 'react';
-import { useFocusTrap } from '../hooks/useFocusTrap';
-import { useScrollLock } from '../hooks/useScrollLock';
+import { useId, useRef } from 'react';
 import type { EventFilters, FilterErrors } from '../lib/eventFilters';
 import {
   CategoryChips,
   FilterDateFields,
   FilterPriceFields,
 } from './FilterFields';
+import { ModalShell } from './ModalShell';
 
 export interface FilterSheetProps {
   filters: EventFilters;
@@ -34,23 +33,7 @@ export function FilterSheet({
   onClose,
 }: FilterSheetProps) {
   const headingId = useId();
-  const dialogRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
-
-  useScrollLock(true);
-  useFocusTrap(dialogRef, true, headingRef);
-
-  useEffect(() => {
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    }
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [onClose]);
 
   function updateField<K extends keyof EventFilters>(
     key: K,
@@ -60,27 +43,15 @@ export function FilterSheet({
   }
 
   return (
-    <div
-      onClick={(e) => {
-        if (e.target === e.currentTarget) {
-          onClose();
-        }
-      }}
-      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/80 backdrop-blur-md"
+    <ModalShell
+      labelledBy={headingId}
+      initialFocusRef={headingRef}
+      onClose={onClose}
+      backdropClassName="fixed inset-0 z-50 flex items-end justify-center bg-ink/80 backdrop-blur-md"
+      panelClassName="max-w-lg p-5"
+      handleClassName="mb-3"
     >
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={headingId}
-        className="glass-strong safe-bottom max-h-dvh w-full max-w-lg overflow-y-auto rounded-t-3xl p-5 text-ivory"
-      >
-        <div
-          aria-hidden="true"
-          className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/25"
-        />
-
-        <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-3">
           <h2
             ref={headingRef}
             id={headingId}
@@ -143,7 +114,6 @@ export function FilterSheet({
             {primaryButtonLabel(resultCount)}
           </button>
         </div>
-      </div>
-    </div>
+    </ModalShell>
   );
 }

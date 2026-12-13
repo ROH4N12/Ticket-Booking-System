@@ -3,7 +3,7 @@
 ## Description
 An event ticket booking system built for the Incubyte assessment, enabling users to browse events, view seat or ticket availability, and book tickets reliably.
 
-## Planned Features
+## Implemented Features
 - Event listing and details view
 - Real-time ticket/seat availability tracking
 - Ticket booking and reservation flow

@@ -33,7 +33,7 @@ export const EMPTY_EVENT_FORM: EventFormValues = {
   seats: '',
 };
 
-const CODE_REGEX = /^[A-Z0-9_-]{3,20}$/;
+const CODE_REGEX = /^[A-Z0-9]{3,20}$/;
 
 /** Convert an existing EventDto into form string values for editing. */
 export function eventToFormValues(event: EventDto): EventFormValues {
@@ -57,8 +57,7 @@ export function validateEventForm(
 
   const normalizedCode = values.code.trim().toUpperCase();
   if (!CODE_REGEX.test(normalizedCode)) {
-    errors.code =
-      'Enter an event code of 3 to 20 letters, numbers, hyphens or underscores';
+    errors.code = 'Enter an event code of 3 to 20 letters or numbers';
   }
 
   const name = values.name.trim();

@@ -56,7 +56,7 @@ export function ToastViewport({
             type="button"
             aria-label="Dismiss notification"
             onClick={() => onDismiss(toast.id)}
-            className="rounded-full p-1 text-mist transition-colors hover:bg-white/10 hover:text-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full p-1 text-mist transition-colors hover:bg-white/10 hover:text-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:min-h-0 sm:min-w-0"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>

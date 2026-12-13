@@ -12,8 +12,6 @@ import { useNavigate } from 'react-router-dom';
 import { ApiError, friendlyMessage } from '../api/client';
 import type { BookingDto, EventDto } from '../api/types';
 import { useAuth } from '../auth/AuthProvider';
-import { useFocusTrap } from '../hooks/useFocusTrap';
-import { useScrollLock } from '../hooks/useScrollLock';
 import { getCategoryArt } from '../lib/categoryArt';
 import { formatDateTime } from '../lib/dates';
 import { getEventStatus } from '../lib/eventStatus';
@@ -23,6 +21,7 @@ import {
   seatsLeftLabel,
   stepTickets,
 } from '../lib/ticketCount';
+import { ModalShell } from './ModalShell';
 
 export interface BookingModalProps {
   event: EventDto;
@@ -57,7 +56,6 @@ export function BookingModal({
 
   const headingId = useId();
   const ticketErrorId = useId();
-  const dialogRef = useRef<HTMLDivElement>(null);
   const ticketInputRef = useRef<HTMLInputElement>(null);
   const successHeadingRef = useRef<HTMLHeadingElement>(null);
   const isMountedRef = useRef(true);
@@ -71,9 +69,6 @@ export function BookingModal({
   );
   const [confirmedBooking, setConfirmedBooking] = useState<BookingDto | null>(null);
 
-  useScrollLock(true);
-  useFocusTrap(dialogRef, true, ticketInputRef);
-
   useEffect(() => {
     isMountedRef.current = true;
     return () => {
@@ -86,18 +81,6 @@ export function BookingModal({
       successHeadingRef.current?.focus();
     }
   }, [confirmedBooking]);
-
-  useEffect(() => {
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape' && !isSubmitting) {
-        onClose();
-      }
-    }
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [isSubmitting, onClose]);
 
   const status = getEventStatus(event, now);
   const art = getCategoryArt(event.category);
@@ -196,7 +179,7 @@ export function BookingModal({
             aria-label="Close"
             disabled={isSubmitting}
             onClick={onClose}
-            className="rounded-full border border-white/15 bg-white/10 p-1.5 text-mist transition-colors hover:text-ivory disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/15 bg-white/10 p-1.5 text-mist transition-colors hover:text-ivory disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:min-h-0 sm:min-w-0"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -206,26 +189,14 @@ export function BookingModal({
   }
 
   return (
-    <div
-      onClick={(e) => {
-        if (e.target === e.currentTarget && !isSubmitting) {
-          onClose();
-        }
-      }}
-      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/80 backdrop-blur-md sm:items-center sm:p-4"
+    <ModalShell
+      labelledBy={confirmedBooking ? undefined : headingId}
+      initialFocusRef={ticketInputRef}
+      disableDismiss={isSubmitting}
+      onClose={onClose}
+      panelClassName="max-w-md p-5 sm:rounded-2xl sm:p-6"
     >
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={confirmedBooking ? undefined : headingId}
-        className="glass-strong w-full max-w-md rounded-t-3xl p-5 text-ivory sm:rounded-2xl sm:p-6"
-      >
-        <div
-          aria-hidden="true"
-          className="mx-auto mb-4 h-1 w-10 rounded-full bg-white/25 sm:hidden"
-        />
-        {confirmedBooking ? (
+      {confirmedBooking ? (
           <div className="space-y-5 text-center">
             <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-available/30 bg-available/15 text-available">
               <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
@@ -361,7 +332,7 @@ export function BookingModal({
                     aria-label="Decrease tickets"
                     disabled={isSubmitting || (parsed.ok && numericValue <= 1)}
                     onClick={() => handleStep(-1)}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-ivory transition-colors hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                    className="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-ivory transition-colors hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:h-9 sm:w-9 sm:min-h-0 sm:min-w-0"
                   >
                     <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
@@ -391,7 +362,7 @@ export function BookingModal({
                       (parsed.ok && numericValue >= event.seatsAvailable)
                     }
                     onClick={() => handleStep(1)}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-ivory transition-colors hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                    className="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-ivory transition-colors hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:h-9 sm:w-9 sm:min-h-0 sm:min-w-0"
                   >
                     <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
@@ -464,7 +435,6 @@ export function BookingModal({
             </div>
           </form>
         )}
-      </div>
-    </div>
+    </ModalShell>
   );
 }

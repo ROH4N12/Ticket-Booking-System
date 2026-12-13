@@ -74,16 +74,22 @@ describe('validateEventForm', () => {
     expect(validateEventForm(makeValidForm(), 'create')).toEqual({});
   });
 
-  test.each(['', 'ab', 'A'.repeat(21), 'ab c', 'ab$c'])(
-    'returns code error for invalid code %p',
-    (code) => {
-      expect(validateEventForm(makeValidForm({ code }), 'create').code).toBe(
-        'Enter an event code of 3 to 20 letters, numbers, hyphens or underscores'
-      );
-    }
-  );
+  test.each([
+    '',
+    'ab',
+    'A'.repeat(21),
+    'evt-101',
+    'EVT_1',
+    'A-B',
+    'ab c',
+    'ab$c',
+  ])('returns code error for invalid code %p', (code) => {
+    expect(validateEventForm(makeValidForm({ code }), 'create').code).toBe(
+      'Enter an event code of 3 to 20 letters or numbers'
+    );
+  });
 
-  test.each(['evt-101', 'EVT_1', 'A-B', 'A'.repeat(20)])(
+  test.each(['abc', 'evt101', '  evt101  ', 'A'.repeat(20)])(
     'accepts valid code %p',
     (code) => {
       expect(

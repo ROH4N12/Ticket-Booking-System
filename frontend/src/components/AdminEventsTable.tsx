@@ -59,35 +59,35 @@ export function AdminEventsTable({
       tabIndex={0}
       className="overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
     >
-      <table className="w-full min-w-max border-collapse text-left lg:min-w-full">
+      <table className="w-full border-collapse text-left">
         <caption className="sr-only">Events</caption>
         <thead>
           <tr className="border-b border-white/10 text-xs font-semibold text-mist">
-            <th scope="col" className="px-4 py-3">
+            <th scope="col" className="whitespace-nowrap px-3 py-3">
               Code
             </th>
-            <th scope="col" className="px-4 py-3">
+            <th scope="col" className="px-3 py-3">
               Name
             </th>
-            <th scope="col" className="px-4 py-3">
+            <th scope="col" className="px-3 py-3">
               Venue
             </th>
-            <th scope="col" className="px-4 py-3">
+            <th scope="col" className="whitespace-nowrap px-3 py-3">
               Category
             </th>
-            <th scope="col" className="px-4 py-3">
+            <th scope="col" className="whitespace-nowrap px-3 py-3">
               Date and time
             </th>
-            <th scope="col" className="px-4 py-3">
+            <th scope="col" className="whitespace-nowrap px-3 py-3">
               Price
             </th>
-            <th scope="col" className="px-4 py-3">
+            <th scope="col" className="whitespace-nowrap px-3 py-3">
               Seats left
             </th>
-            <th scope="col" className="px-4 py-3">
+            <th scope="col" className="whitespace-nowrap px-3 py-3">
               Status
             </th>
-            <th scope="col" className="px-4 py-3 text-right">
+            <th scope="col" className="whitespace-nowrap px-3 py-3 text-right">
               Actions
             </th>
           </tr>
@@ -106,35 +106,35 @@ export function AdminEventsTable({
                 data-status={status}
                 className="transition-colors hover:bg-white/5"
               >
-                <td className="whitespace-nowrap px-4 py-3.5 text-xs font-medium text-mist">
+                <td className="whitespace-nowrap px-3 py-3.5 text-xs font-medium text-mist">
                   {event.code}
                 </td>
                 <th
                   scope="row"
-                  className="min-w-44 max-w-56 px-4 py-3.5 font-display text-sm font-semibold leading-snug text-ivory"
+                  className="max-w-44 px-3 py-3.5 font-display text-sm font-semibold leading-snug text-ivory"
                 >
                   {event.name}
                 </th>
-                <td className="min-w-40 max-w-52 px-4 py-3.5 text-xs leading-relaxed text-mist">
+                <td className="max-w-44 px-3 py-3.5 text-xs leading-relaxed text-mist">
                   {event.venue}
                 </td>
-                <td className="whitespace-nowrap px-4 py-3.5">
+                <td className="whitespace-nowrap px-3 py-3.5">
                   <span
                     className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${categoryArt.badgeClass}`}
                   >
                     {categoryArt.label}
                   </span>
                 </td>
-                <td className="whitespace-nowrap px-4 py-3.5 text-sm text-ivory">
+                <td className="whitespace-nowrap px-3 py-3.5 text-sm text-ivory">
                   {formatDateTime(event.startsAt)}
                 </td>
-                <td className="whitespace-nowrap px-4 py-3.5 text-sm font-medium text-ivory">
+                <td className="whitespace-nowrap px-3 py-3.5 text-sm font-medium text-ivory">
                   {formatPriceCents(event.priceCents)}
                 </td>
-                <td className="whitespace-nowrap px-4 py-3.5 text-sm text-ivory">
+                <td className="whitespace-nowrap px-3 py-3.5 text-sm text-ivory">
                   {event.seatsAvailable}
                 </td>
-                <td className="whitespace-nowrap px-4 py-3.5">
+                <td className="whitespace-nowrap px-3 py-3.5">
                   <span
                     className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${statusMeta.badgeClass}`}
                   >
@@ -145,14 +145,14 @@ export function AdminEventsTable({
                     <span>{statusMeta.label}</span>
                   </span>
                 </td>
-                <td className="whitespace-nowrap px-4 py-3.5 text-right">
-                  <div className="inline-flex items-center justify-end gap-2">
+                <td className="whitespace-nowrap px-3 py-3.5 text-right">
+                  <div className="inline-flex items-center justify-end gap-1.5">
                     <button
                       type="button"
                       disabled={isStarted}
                       aria-label={`Add seats to ${event.name}`}
                       onClick={() => onAddSeats(event)}
-                      className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-ivory transition-colors hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                      className="min-h-11 rounded-full border border-white/20 bg-white/10 px-2.5 py-1.5 text-xs font-semibold text-ivory transition-colors hover:bg-white/15 active:opacity-85 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:min-h-0"
                     >
                       Add seats
                     </button>
@@ -160,7 +160,7 @@ export function AdminEventsTable({
                       type="button"
                       aria-label={`Edit ${event.name}`}
                       onClick={() => onEdit(event)}
-                      className="rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-ivory transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                      className="min-h-11 rounded-full border border-white/20 bg-white/10 px-2.5 py-1.5 text-xs font-semibold text-ivory transition-colors hover:bg-white/15 active:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:min-h-0"
                     >
                       Edit
                     </button>
@@ -168,7 +168,7 @@ export function AdminEventsTable({
                       type="button"
                       aria-label={`Delete ${event.name}`}
                       onClick={() => onDelete(event)}
-                      className="rounded-full border border-soldout/25 bg-danger px-3 py-1.5 text-xs font-semibold text-ivory transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                      className="min-h-11 rounded-full border border-soldout/25 bg-danger px-2.5 py-1.5 text-xs font-semibold text-ivory transition-opacity hover:opacity-90 active:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:min-h-0"
                     >
                       Delete
                     </button>
