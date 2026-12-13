@@ -161,6 +161,7 @@ export function EventsPage({
         filters={draftFilters}
         errors={errors}
         resultSummary={resultSummary}
+        resultCount={hasLoadedOnce ? events.length : undefined}
         onChange={handleFilterChange}
         onReset={handleReset}
       />
