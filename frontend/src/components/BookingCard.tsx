@@ -20,15 +20,13 @@ export function BookingCard({ booking, now, onCancel }: BookingCardProps) {
   return (
     <article
       data-state={rowState}
-      className={`glass ticket-notch flex flex-col gap-4 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5 ${
-        isCancelled ? 'opacity-80' : ''
-      }`}
+      className="glass ticket-notch flex flex-col gap-4 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5"
     >
       <div className="flex items-start gap-4">
         <div
           aria-hidden="true"
           data-category={booking.event.category}
-          className={`flex h-16 w-20 shrink-0 items-center justify-center rounded-xl border border-white/10 ${art.gradientClass} ${
+          className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-white/10 ${art.gradientClass} ${
             isCancelled ? 'grayscale opacity-75' : ''
           }`}
         >
@@ -79,19 +77,21 @@ export function BookingCard({ booking, now, onCancel }: BookingCardProps) {
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-6 border-t border-dashed border-white/15 pt-3 sm:shrink-0 sm:border-t-0 sm:pt-0">
-        <div>
-          <p className="text-xs text-mist">Tickets</p>
-          <p className="text-sm font-semibold text-ivory">
-            {ticketsLabel(booking.tickets)}
-          </p>
-        </div>
+      <div className="flex items-center justify-between gap-6 border-t border-white/10 pt-3 sm:shrink-0 sm:border-t-0 sm:pt-0">
+        <div className="flex items-center gap-6">
+          <div>
+            <p className="text-xs text-mist">Tickets</p>
+            <p className="text-sm font-semibold text-ivory">
+              {ticketsLabel(booking.tickets)}
+            </p>
+          </div>
 
-        <div>
-          <p className="text-xs text-mist">Total price</p>
-          <p className="text-sm font-semibold text-ivory">
-            {formatPriceCents(booking.totalPriceCents)}
-          </p>
+          <div>
+            <p className="text-xs text-mist">Total price</p>
+            <p className="text-sm font-semibold text-ivory">
+              {formatPriceCents(booking.totalPriceCents)}
+            </p>
+          </div>
         </div>
 
         {rowState === 'cancellable' && (
@@ -99,14 +99,14 @@ export function BookingCard({ booking, now, onCancel }: BookingCardProps) {
             type="button"
             aria-label={`Cancel booking #${booking.id} for ${booking.event.name}`}
             onClick={() => onCancel(booking)}
-            className="rounded-full bg-danger px-4 py-2 text-xs font-semibold text-ivory transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+            className="rounded-full border border-white/10 bg-danger px-4 py-2 text-xs font-semibold text-ivory transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
           >
             Cancel
           </button>
         )}
 
         {rowState === 'event_started' && (
-          <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-medium text-mist">
+          <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-input px-3 py-1.5 text-xs font-medium text-mist">
             <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Event started</span>
           </span>

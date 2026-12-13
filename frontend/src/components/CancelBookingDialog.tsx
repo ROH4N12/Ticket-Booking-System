@@ -151,12 +151,12 @@ export function CancelBookingDialog({
           </div>
         )}
 
-        <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:flex sm:flex-row sm:justify-end">
           {isTerminalStale ? (
             <button
               type="button"
               onClick={onClose}
-              className="rounded-full border border-white/20 bg-white/10 px-5 py-2 text-sm font-semibold text-ivory hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+              className="col-span-2 rounded-full border border-white/20 bg-white/10 px-5 py-2 text-sm font-semibold text-ivory hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:col-span-1"
             >
               Close
             </button>
@@ -175,7 +175,7 @@ export function CancelBookingDialog({
                 type="button"
                 disabled={isSubmitting}
                 onClick={handleConfirm}
-                className="rounded-full bg-soldout/25 px-5 py-2 text-sm font-semibold text-ivory transition-colors hover:bg-danger disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="rounded-full border border-soldout/35 bg-soldout/25 px-5 py-2 text-sm font-semibold text-ivory transition-colors hover:bg-danger disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
               >
                 {isSubmitting ? 'Cancelling…' : 'Yes, cancel booking'}
               </button>

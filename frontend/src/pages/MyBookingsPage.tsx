@@ -193,7 +193,7 @@ export function MyBookingsPage({ now: injectedNow }: MyBookingsPageProps) {
           </p>
           <Link
             to="/events"
-            className="mt-5 inline-flex rounded-full bg-brass px-5 py-2 text-sm font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+            className="mt-5 inline-flex w-full justify-center rounded-full bg-brass px-6 py-2.5 text-sm font-semibold text-ink transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:w-auto"
           >
             Browse events
           </Link>
