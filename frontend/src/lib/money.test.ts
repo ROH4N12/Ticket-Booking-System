@@ -3,10 +3,11 @@ import { dollarsToCents, formatPriceCents, totalCents } from './money';
 
 describe('money helpers', () => {
   test.each([
-    [8500, '$85.00'],
-    [0, '$0.00'],
-    [123450, '$1,234.50'],
-    [5, '$0.05'],
+    [8500, '₹85.00'],
+    [0, '₹0.00'],
+    [123450, '₹1,234.50'],
+    [12345678, '₹1,23,456.78'],
+    [5, '₹0.05'],
   ])('formatPriceCents(%i) returns %s', (cents, expected) => {
     expect(formatPriceCents(cents)).toBe(expected);
   });
@@ -29,6 +30,7 @@ describe('money helpers', () => {
     '1e3',
     '12,5',
     '$5',
+    '₹5',
     'NaN',
   ])('dollarsToCents(%p) returns null for invalid input', (input) => {
     expect(dollarsToCents(input)).toBeNull();

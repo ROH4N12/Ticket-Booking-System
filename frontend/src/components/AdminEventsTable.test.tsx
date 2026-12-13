@@ -89,7 +89,7 @@ describe('AdminEventsTable', () => {
     expect(within(row).getByText('Walt Disney Concert Hall, Los Angeles')).toBeInTheDocument();
     expect(within(row).getByText('Concert')).toBeInTheDocument();
     expect(within(row).getByText('18 Dec 2026, 8:00 PM')).toBeInTheDocument();
-    expect(within(row).getByText('$85.00')).toBeInTheDocument();
+    expect(within(row).getByText('₹85.00')).toBeInTheDocument();
     expect(within(row).getByText('18')).toBeInTheDocument();
   });
 

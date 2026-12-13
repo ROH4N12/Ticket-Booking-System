@@ -72,7 +72,7 @@ async function fillValidCreateForm(user: ReturnType<typeof userEvent.setup>) {
   fireEvent.change(screen.getByLabelText('Date and time'), {
     target: { value: '2026-12-22T14:30' },
   });
-  await user.type(screen.getByLabelText('Ticket price ($)'), '145.5');
+  await user.type(screen.getByLabelText('Ticket price (₹)'), '145.5');
   await user.type(screen.getByLabelText('Seats available'), '24');
 }
 
@@ -105,7 +105,7 @@ describe('EventFormDialog', () => {
     expect(screen.getByLabelText('Name')).toBeInTheDocument();
     expect(screen.getByLabelText('Venue')).toBeInTheDocument();
     expect(screen.getByLabelText('Date and time')).toBeInTheDocument();
-    expect(screen.getByLabelText('Ticket price ($)')).toBeInTheDocument();
+    expect(screen.getByLabelText('Ticket price (₹)')).toBeInTheDocument();
     expect(screen.getByLabelText('Seats available')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Cancel' })).toBeInTheDocument();
     expect(
@@ -141,7 +141,7 @@ describe('EventFormDialog', () => {
     expect(screen.getByLabelText('Date and time')).toHaveValue(
       '2026-12-18T20:00'
     );
-    expect(screen.getByLabelText('Ticket price ($)')).toHaveValue('85.00');
+    expect(screen.getByLabelText('Ticket price (₹)')).toHaveValue('85.00');
 
     const seatsInput = screen.getByLabelText('Seats available');
     expect(seatsInput).toHaveValue('18');
@@ -210,7 +210,7 @@ describe('EventFormDialog', () => {
       ['Name', 'Enter a name'],
       ['Venue', 'Enter a venue'],
       ['Date and time', 'Enter a valid date and time'],
-      ['Ticket price ($)', 'Enter a valid price of 0 or more'],
+      ['Ticket price (₹)', 'Enter a valid price of 0 or more'],
       ['Seats available', 'Enter a whole number of 0 or more'],
     ];
 
@@ -262,7 +262,7 @@ describe('EventFormDialog', () => {
     fireEvent.change(screen.getByLabelText('Date and time'), {
       target: { value: '2020-01-01T10:00' },
     });
-    await user.type(screen.getByLabelText('Ticket price ($)'), '0');
+    await user.type(screen.getByLabelText('Ticket price (₹)'), '0');
     await user.type(screen.getByLabelText('Seats available'), '10');
 
     await user.click(screen.getByRole('button', { name: 'Save Event' }));
@@ -462,7 +462,7 @@ describe('EventFormDialog', () => {
     const updateEvent = vi.fn().mockResolvedValue(makeEvent());
     renderDialog({ mode: 'edit', apiOverrides: { updateEvent } });
 
-    const priceInput = screen.getByLabelText('Ticket price ($)');
+    const priceInput = screen.getByLabelText('Ticket price (₹)');
     await user.clear(priceInput);
     await user.type(priceInput, '99.5');
     await user.click(screen.getByRole('button', { name: 'Save Event' }));

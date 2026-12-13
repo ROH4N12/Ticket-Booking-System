@@ -110,7 +110,7 @@ describe('BookingModal', () => {
       screen.getByText(/Walt Disney Concert Hall, Los Angeles/)
     ).toBeInTheDocument();
     expect(screen.getByText(/18 Dec 2026, 8:00 PM/)).toBeInTheDocument();
-    expect(screen.getAllByText('$85.00').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('₹85.00').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('per ticket')).toBeInTheDocument();
     expect(screen.getAllByText('18 seats left').length).toBeGreaterThanOrEqual(1);
   });
@@ -127,12 +127,12 @@ describe('BookingModal', () => {
     ).toBeInTheDocument();
   });
 
-  it('shows "1 × $85.00" and "Total $85.00" initially', () => {
+  it('shows "1 × ₹85.00" and "Total ₹85.00" initially', () => {
     renderModal();
 
-    expect(screen.getByText('1 × $85.00')).toBeInTheDocument();
+    expect(screen.getByText('1 × ₹85.00')).toBeInTheDocument();
     const totalRow = screen.getByText('Total').closest('div');
-    expect(totalRow).toHaveTextContent('$85.00');
+    expect(totalRow).toHaveTextContent('₹85.00');
   });
 
   it('moves focus to the ticket field on open', () => {
@@ -191,15 +191,15 @@ describe('BookingModal', () => {
     expect(document.body.style.overflow).toBe('auto');
   });
 
-  it('clicking Increase updates count to 2 and total to $170.00', async () => {
+  it('clicking Increase updates count to 2 and total to ₹170.00', async () => {
     const user = userEvent.setup();
     renderModal();
 
     await user.click(screen.getByRole('button', { name: 'Increase tickets' }));
 
     expect(screen.getByLabelText('Number of tickets')).toHaveValue('2');
-    expect(screen.getByText('2 × $85.00')).toBeInTheDocument();
-    expect(screen.getByText('Total').closest('div')).toHaveTextContent('$170.00');
+    expect(screen.getByText('2 × ₹85.00')).toBeInTheDocument();
+    expect(screen.getByText('Total').closest('div')).toHaveTextContent('₹170.00');
   });
 
   it('disables Decrease at 1 and Increase at seatsAvailable', () => {
@@ -235,8 +235,8 @@ describe('BookingModal', () => {
     await user.clear(input);
     await user.type(input, '3');
 
-    expect(screen.getByText('3 × $85.00')).toBeInTheDocument();
-    expect(screen.getByText('Total').closest('div')).toHaveTextContent('$255.00');
+    expect(screen.getByText('3 × ₹85.00')).toBeInTheDocument();
+    expect(screen.getByText('Total').closest('div')).toHaveTextContent('₹255.00');
   });
 
   it('typing 0 shows error, sets aria-invalid and aria-describedby, shows "—", and disables Confirm', async () => {
@@ -289,7 +289,7 @@ describe('BookingModal', () => {
     expect(screen.getByRole('button', { name: 'Confirm Booking' })).toBeEnabled();
   });
 
-  it('shows "Total $0.00" for a free event and allows booking', async () => {
+  it('shows "Total ₹0.00" for a free event and allows booking', async () => {
     const user = userEvent.setup();
     const bookTickets = vi
       .fn()
@@ -299,7 +299,7 @@ describe('BookingModal', () => {
       apiOverrides: { bookTickets },
     });
 
-    expect(screen.getByText('Total').closest('div')).toHaveTextContent('$0.00');
+    expect(screen.getByText('Total').closest('div')).toHaveTextContent('₹0.00');
     await user.click(screen.getByRole('button', { name: 'Confirm Booking' }));
     expect(bookTickets).toHaveBeenCalledWith(1, 1);
   });
@@ -376,7 +376,7 @@ describe('BookingModal', () => {
     });
     expect(successHeading).toHaveFocus();
     expect(
-      screen.getByText('Symphony Under Glass · 2 tickets · Total $170.00')
+      screen.getByText('Symphony Under Glass · 2 tickets · Total ₹170.00')
     ).toBeInTheDocument();
     expect(screen.getByText('Booking #4918')).toBeInTheDocument();
     expect(screen.getByRole('status')).toBeInTheDocument();
@@ -437,7 +437,7 @@ describe('BookingModal', () => {
 
     await user.click(screen.getByRole('button', { name: 'Confirm Booking' }));
     expect(
-      await screen.findByText('Symphony Under Glass · 1 ticket · Total $85.00')
+      await screen.findByText('Symphony Under Glass · 1 ticket · Total ₹85.00')
     ).toBeInTheDocument();
   });
 

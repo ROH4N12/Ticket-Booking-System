@@ -170,7 +170,7 @@ describe('EventsPage reset filters and search debounce', () => {
     await act(async () => {
       vi.advanceTimersByTime(300);
     });
-    await user.type(screen.getByLabelText('Min price ($)'), '50');
+    await user.type(screen.getByLabelText('Min price (₹)'), '50');
     await user.type(screen.getByLabelText('From date'), '2026-12-20');
 
     await user.click(screen.getByRole('button', { name: 'Reset filters' }));
@@ -179,7 +179,7 @@ describe('EventsPage reset filters and search debounce', () => {
     });
 
     expect(screen.getByLabelText('Search event or venue')).toHaveValue('');
-    expect(screen.getByLabelText('Min price ($)')).toHaveValue('');
+    expect(screen.getByLabelText('Min price (₹)')).toHaveValue('');
     expect(screen.getByLabelText('From date')).toHaveValue('');
     expect(screen.getByTestId('loc')).toHaveTextContent(/^\/events$/);
   });

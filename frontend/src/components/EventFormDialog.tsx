@@ -397,7 +397,7 @@ export function EventFormDialog({
                 htmlFor={priceId}
                 className="block text-xs font-medium text-mist"
               >
-                Ticket price ($)
+                Ticket price (₹)
               </label>
               <input
                 ref={priceRef}

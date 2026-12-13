@@ -50,7 +50,7 @@ describe('BookingCard', () => {
     expect(screen.getByText(/Booked 09 Dec 2026, 2:15 PM/)).toBeInTheDocument();
     expect(screen.getByText('2 tickets')).toBeInTheDocument();
     expect(screen.getByText('Total price')).toBeInTheDocument();
-    expect(screen.getByText('$170.00')).toBeInTheDocument();
+    expect(screen.getByText('₹170.00')).toBeInTheDocument();
   });
 
   it('shows Confirmed and a Cancel button for a cancellable booking', () => {
@@ -102,7 +102,7 @@ describe('BookingCard', () => {
     render(<BookingCard booking={booking} now={fixedNow} onCancel={vi.fn()} />);
 
     expect(screen.getByText('Cancelled')).toBeInTheDocument();
-    expect(screen.getByText('$170.00')).toBeInTheDocument();
+    expect(screen.getByText('₹170.00')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /cancel/i })).not.toBeInTheDocument();
     expect(screen.getByRole('article').textContent).not.toMatch(/refund/i);
   });

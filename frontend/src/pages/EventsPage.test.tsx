@@ -243,8 +243,8 @@ describe('EventsPage', () => {
     renderEventsPage({ apiOverrides: { searchEvents } });
     await screen.findByRole('heading', { level: 1, name: 'Upcoming events' });
 
-    await user.type(screen.getByLabelText('Min price ($)'), '10');
-    await user.type(screen.getByLabelText('Max price ($)'), '100');
+    await user.type(screen.getByLabelText('Min price (₹)'), '10');
+    await user.type(screen.getByLabelText('Max price (₹)'), '100');
 
     await waitFor(() => {
       expect(searchEvents).toHaveBeenLastCalledWith({
@@ -305,7 +305,7 @@ describe('EventsPage', () => {
       expect(listEvents).toHaveBeenCalledTimes(1);
     });
     expect(searchEvents).not.toHaveBeenCalled();
-    expect(screen.getByLabelText('Min price ($)')).toHaveValue('');
+    expect(screen.getByLabelText('Min price (₹)')).toHaveValue('');
   });
 
   it('Reset filters clears every field and the URL and calls listEvents', async () => {
@@ -328,7 +328,7 @@ describe('EventsPage', () => {
       expect(listEvents).toHaveBeenCalledTimes(1);
     });
     expect(screen.getByTestId('location-search')).toHaveTextContent('');
-    expect(screen.getByLabelText('Min price ($)')).toHaveValue('');
+    expect(screen.getByLabelText('Min price (₹)')).toHaveValue('');
     expect(screen.getByRole('button', { name: 'All' })).toHaveAttribute(
       'aria-pressed',
       'true'
@@ -342,7 +342,7 @@ describe('EventsPage', () => {
     renderEventsPage({ apiOverrides: { searchEvents } });
     await screen.findByRole('heading', { level: 1, name: 'Upcoming events' });
 
-    const minInput = screen.getByLabelText('Min price ($)');
+    const minInput = screen.getByLabelText('Min price (₹)');
     await user.type(minInput, 'abc');
 
     expect(await screen.findByText('Enter a valid amount')).toBeInTheDocument();
@@ -363,13 +363,13 @@ describe('EventsPage', () => {
     renderEventsPage({ apiOverrides: { searchEvents } });
     await screen.findByRole('heading', { level: 1, name: 'Upcoming events' });
 
-    await user.type(screen.getByLabelText('Min price ($)'), '100');
+    await user.type(screen.getByLabelText('Min price (₹)'), '100');
     await waitFor(() => {
       expect(searchEvents).toHaveBeenCalledWith({ minPrice: 10000 });
     });
 
     searchEvents.mockClear();
-    await user.type(screen.getByLabelText('Max price ($)'), '50');
+    await user.type(screen.getByLabelText('Max price (₹)'), '50');
 
     expect(
       await screen.findByText('Maximum price must be at least the minimum')
@@ -583,10 +583,10 @@ describe('EventsPage', () => {
     expect(screen.getByLabelText('To date')).toHaveFocus();
 
     await user.tab();
-    expect(screen.getByLabelText('Min price ($)')).toHaveFocus();
+    expect(screen.getByLabelText('Min price (₹)')).toHaveFocus();
 
     await user.tab();
-    expect(screen.getByLabelText('Max price ($)')).toHaveFocus();
+    expect(screen.getByLabelText('Max price (₹)')).toHaveFocus();
 
     await user.tab();
     expect(screen.getByRole('button', { name: 'All' })).toHaveFocus();

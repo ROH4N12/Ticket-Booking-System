@@ -50,8 +50,8 @@ describe('EventFilterBar mobile layout', () => {
     expect(filtersBtn).toHaveAttribute('aria-haspopup', 'dialog');
     expect(screen.queryByLabelText('From date')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('To date')).not.toBeInTheDocument();
-    expect(screen.queryByLabelText('Min price ($)')).not.toBeInTheDocument();
-    expect(screen.queryByLabelText('Max price ($)')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Min price (₹)')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Max price (₹)')).not.toBeInTheDocument();
     expect(
       screen.queryByRole('group', { name: 'Category' })
     ).not.toBeInTheDocument();
@@ -153,8 +153,8 @@ describe('EventFilterBar mobile layout', () => {
     ).toBeInTheDocument();
     expect(within(dialog).getByLabelText('From date')).toBeInTheDocument();
     expect(within(dialog).getByLabelText('To date')).toBeInTheDocument();
-    expect(within(dialog).getByLabelText('Min price ($)')).toBeInTheDocument();
-    expect(within(dialog).getByLabelText('Max price ($)')).toBeInTheDocument();
+    expect(within(dialog).getByLabelText('Min price (₹)')).toBeInTheDocument();
+    expect(within(dialog).getByLabelText('Max price (₹)')).toBeInTheDocument();
     expect(
       within(dialog).getByRole('button', { name: 'Reset filters' })
     ).toBeInTheDocument();
@@ -355,7 +355,7 @@ describe('EventFilterBar mobile layout', () => {
       from: '2026-12-18',
     });
 
-    await user.type(within(dialog).getByLabelText('Min price ($)'), '5');
+    await user.type(within(dialog).getByLabelText('Min price (₹)'), '5');
     expect(onChange).toHaveBeenCalledWith({
       ...EMPTY_FILTERS,
       category: 'concert',
@@ -396,10 +396,10 @@ describe('EventFilterBar mobile layout', () => {
       'To error'
     );
     expect(
-      within(dialog).getByLabelText('Min price ($)')
+      within(dialog).getByLabelText('Min price (₹)')
     ).toHaveAccessibleDescription('Min error');
     expect(
-      within(dialog).getByLabelText('Max price ($)')
+      within(dialog).getByLabelText('Max price (₹)')
     ).toHaveAccessibleDescription('Max error');
   });
 

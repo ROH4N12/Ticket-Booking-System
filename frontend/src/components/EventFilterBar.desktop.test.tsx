@@ -36,8 +36,8 @@ describe('EventFilterBar desktop regression', () => {
     ).not.toBeInTheDocument();
     expect(screen.getByLabelText('From date')).toBeInTheDocument();
     expect(screen.getByLabelText('To date')).toBeInTheDocument();
-    expect(screen.getByLabelText('Min price ($)')).toBeInTheDocument();
-    expect(screen.getByLabelText('Max price ($)')).toBeInTheDocument();
+    expect(screen.getByLabelText('Min price (₹)')).toBeInTheDocument();
+    expect(screen.getByLabelText('Max price (₹)')).toBeInTheDocument();
     expect(
       screen.getByRole('group', { name: 'Category' })
     ).toBeInTheDocument();

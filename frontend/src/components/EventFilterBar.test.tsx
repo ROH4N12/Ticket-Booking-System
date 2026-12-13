@@ -35,8 +35,8 @@ describe('EventFilterBar', () => {
     expect(screen.getByLabelText('Search event or venue')).toBeInTheDocument();
     expect(screen.getByLabelText('From date')).toBeInTheDocument();
     expect(screen.getByLabelText('To date')).toBeInTheDocument();
-    expect(screen.getByLabelText('Min price ($)')).toBeInTheDocument();
-    expect(screen.getByLabelText('Max price ($)')).toBeInTheDocument();
+    expect(screen.getByLabelText('Min price (₹)')).toBeInTheDocument();
+    expect(screen.getByLabelText('Max price (₹)')).toBeInTheDocument();
   });
 
   it('renders Category group with All, Concert, Conference, Sports, and Theatre chips and aria-pressed', () => {
@@ -115,7 +115,7 @@ describe('EventFilterBar', () => {
       from: '2026-12-18',
     });
 
-    await user.type(screen.getByLabelText('Min price ($)'), '5');
+    await user.type(screen.getByLabelText('Min price (₹)'), '5');
     expect(onChange).toHaveBeenCalledWith({
       ...EMPTY_FILTERS,
       min: '5',
@@ -160,8 +160,8 @@ describe('EventFilterBar', () => {
       />
     );
 
-    const minInput = screen.getByLabelText('Min price ($)');
-    const maxInput = screen.getByLabelText('Max price ($)');
+    const minInput = screen.getByLabelText('Min price (₹)');
+    const maxInput = screen.getByLabelText('Max price (₹)');
 
     expect(minInput).toHaveAttribute('aria-invalid', 'true');
     const describedById = minInput.getAttribute('aria-describedby');

@@ -41,7 +41,7 @@ describe('EventCard', () => {
     ).toBeInTheDocument();
     expect(screen.getByText('18 Dec 2026, 8:00 PM')).toBeInTheDocument();
     expect(screen.getByText('Ticket price')).toBeInTheDocument();
-    expect(screen.getByText('$85.00')).toBeInTheDocument();
+    expect(screen.getByText('₹85.00')).toBeInTheDocument();
   });
 
   it('shows "18 seats available" and an enabled Book Tickets button for an available event', () => {

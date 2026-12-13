@@ -155,7 +155,7 @@ describe('AdminEventsRoute', () => {
     fireEvent.change(screen.getByLabelText('Date and time'), {
       target: { value: '2026-12-20T19:00' },
     });
-    await user.type(screen.getByLabelText('Ticket price ($)'), '50');
+    await user.type(screen.getByLabelText('Ticket price (₹)'), '50');
     await user.type(screen.getByLabelText('Seats available'), '100');
     await user.click(screen.getByRole('button', { name: 'Save Event' }));
 

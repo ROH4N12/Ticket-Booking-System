@@ -1,16 +1,16 @@
-const usdFormatter = new Intl.NumberFormat('en-US', {
+const inrFormatter = new Intl.NumberFormat('en-IN', {
   style: 'currency',
-  currency: 'USD',
+  currency: 'INR',
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
 
-/** Format integer minor units (cents) as a USD currency string. */
+/** Format integer minor units (paise) as an INR currency string. */
 export function formatPriceCents(cents: number): string {
-  return usdFormatter.format(cents / 100);
+  return inrFormatter.format(cents / 100);
 }
 
-/** Parse a non-negative dollar string with up to two decimals into integer cents. */
+/** Parse a non-negative rupee string with up to two decimals into integer minor units (paise). */
 export function dollarsToCents(raw: string): number | null {
   const trimmed = raw.trim();
   const match = /^(\d+)(?:\.(\d{1,2}))?$/.exec(trimmed);

@@ -99,7 +99,7 @@ export function FilterPriceFields({
           htmlFor="filter-min"
           className="block text-xs font-medium text-mist"
         >
-          Min price ($)
+          Min price (₹)
         </label>
         <input
           id="filter-min"
@@ -124,7 +124,7 @@ export function FilterPriceFields({
           htmlFor="filter-max"
           className="block text-xs font-medium text-mist"
         >
-          Max price ($)
+          Max price (₹)
         </label>
         <input
           id="filter-max"
