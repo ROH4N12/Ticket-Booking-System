@@ -245,3 +245,18 @@ This document records architectural and technical decisions for the Event Ticket
 - **Alternatives considered:** Storing tokens in `localStorage`, returning a JWT from `/register`, or adding date/money libraries (`dayjs`, `big.js`).
 - **Reasoning:** Built-in `Intl` and `sessionStorage` avoid extra dependencies while keeping all monetary math in integer cents and session boundaries clean.
 - **Trade-offs:** Users must sign in again when opening a new tab, and client-side `exp` checks rely on the browser clock (the server remains authoritative).
+
+### ADR-023: Events Dashboard — URL Filter State, Debounced Search & Client Status
+- **Date:** 2026-12-12
+- **Status:** Accepted
+- **Context:** The Events page needs shareable/bookmarkable filter state, responsive search without spamming the API on invalid inputs or stale responses, live status transitions as start times pass, and a clean hook for the upcoming booking modal.
+- **Decision:**
+  - **URL Query String State:** Applied filters (`q`, `category`, `from` as local `YYYY-MM-DD`, `to` as local `YYYY-MM-DD`, `min` and `max` as dollar strings) live in URL search parameters (`useSearchParams`), while local draft state drives form inputs. Invalid URL parameters are silently sanitized to empty values.
+  - **Debounce & Validation Gate:** Only `q` is debounced (`300ms` via `useDebouncedValue`); category, date, and price changes apply immediately when valid. Invalid filter values display inline errors and never trigger API requests.
+  - **Request Selection & Stale Response Guard:** Empty filters call `GET /api/events`; non-empty valid filters call `GET /api/events/search` via `toApiSearchParams`. An incrementing request counter ignores responses/errors from superseded requests and unmounted components.
+  - **Client-Side Status & Refreshing Clock:** `useNow` refreshes every `30s` (with an injectable `now` override for tests) and feeds `getEventStatus` so cards transition to `Started` without a page reload.
+  - **`onBook` Callback:** `EventsPage` accepts an optional `onBook(event)` prop so the booking modal can be integrated in the next slice without coupling modal state prematurely.
+  - **Category Art Module:** `src/lib/categoryArt.ts` isolates category gradients, badges, and icons from `lucide-react` so licensed imagery can replace them later without touching card components.
+- **Alternatives considered:** Storing filters only in component state, or fetching with a `setInterval` poll.
+- **Reasoning:** URL-backed filters survive navigation and refresh; a local 30s clock updates `Started` state without unnecessary network traffic.
+- **Trade-offs:** Search queries wait up to `300ms` after typing stops, and seat counts only refresh on navigation/search/booking rather than background polling.
