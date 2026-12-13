@@ -358,3 +358,17 @@ This document records architectural and technical decisions for the Event Ticket
 - **Context:** Six modal dialogs (`BookingModal`, `CancelBookingDialog`, `DeleteEventDialog`, `EventFormDialog`, `AddSeatsDialog`, `FilterSheet`) duplicated `useScrollLock`, `useFocusTrap`, `Escape` key handling, backdrop dismissal, `role="dialog"` / `aria-modal="true"` attributes, and scrollable `.glass-strong` bottom-sheet/dialog framing.
 - **Decision:** Extract a lightweight composition wrapper `ModalShell` (`children` + `labelledBy`, `initialFocusRef`, `disableDismiss`, `onClose`, and optional class overrides) while keeping all domain logic, validation, and submission state inside each dialog component.
 - **Trade-offs:** Keeps shared accessibility and scroll-lock behavior in one place without coupling form or mutation semantics to the shell.
+
+---
+
+## ADR-031: Event Capacity Invariant & Concurrency-Safe `addSeats` Locking
+
+- **Status:** Accepted
+- **Date:** 2026-12-13
+- **Context:** `PrismaEventRepository.addSeats` previously checked only `seatsAvailable <= MAX_PG_INT32 - seats`. If an event had outstanding `CONFIRMED` bookings, an admin could raise `seatsAvailable` up to `2,147,483,647` (`INT4` max), causing a subsequent eligible booking cancellation (`seatsAvailable + booking.tickets`) to overflow PostgreSQL `INT4` and fail with HTTP `500 INTERNAL_SERVER_ERROR`.
+- **Decision:**
+  1. **Total Capacity Invariant:** For every event, `seatsAvailable + SUM(tickets of CONFIRMED bookings) <= 2,147,483,647` (`MAX_PG_INT32`, shared in `backend/src/config/limits.ts`). `CANCELLED` bookings do not contribute to the sum.
+  2. **Lock Ordering & Atomicity:** Inside `addSeats`'s `$transaction`, acquire a row-level `FOR UPDATE` lock on the target `Event` row first (`SELECT ... FROM "Event" WHERE id = $1 FOR UPDATE`), then validate existence/not-deleted/not-started, aggregate `CONFIRMED` booking tickets via `tx.booking.aggregate`, and check `BigInt(seatsAvailable) + BigInt(confirmedTickets) + BigInt(seats) <= BigInt(MAX_PG_INT32)` before incrementing `seatsAvailable`.
+  3. **Deadlock Avoidance:** `createConfirmedBooking` locks `Event` then inserts `Booking`; `addSeats` locks `Event` then performs a lock-free `SELECT SUM(tickets)` on `Booking`; `cancelConfirmedBooking` locks `Booking` then `Event`. Because `addSeats` never acquires row locks on `Booking`, no lock cycle can form. Concurrent `createConfirmedBooking` transactions serialize on the `Event` row lock before `addSeats` reads the aggregate; concurrent `cancelConfirmedBooking` transactions either commit before `addSeats` locks `Event` or remain uncommitted so `addSeats` still sees their tickets as `CONFIRMED` and preserves headroom for the impending seat restoration.
+  4. **Pre-existing Invalid State:** If an event already violates the invariant, any `addSeats` call returns `seat_limit_exceeded` (`400 VALIDATION_ERROR`) without mutating existing user or booking data.
+- **Trade-offs:** `addSeats` serializes with concurrent bookings/cancellations on the same event row via `SELECT ... FOR UPDATE`, which is negligible for an admin-only operation and avoids `SERIALIZABLE` retry complexity.

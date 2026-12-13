@@ -1,6 +1,5 @@
 import { BookingStatus, PrismaClient } from '@prisma/client';
-
-const MAX_PG_INT32 = 2_147_483_647;
+import { MAX_PG_INT32 } from '../config/limits';
 
 export interface BookingEventSummary {
   id: number;

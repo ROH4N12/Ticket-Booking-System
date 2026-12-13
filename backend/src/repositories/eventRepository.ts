@@ -1,4 +1,5 @@
 import { Prisma, PrismaClient } from '@prisma/client';
+import { MAX_PG_INT32 } from '../config/limits';
 import { DuplicateEventCodeError } from '../errors/eventErrors';
 
 export interface EventRecord {
@@ -161,33 +162,25 @@ export class PrismaEventRepository implements EventRepository {
   }
 
   async addSeats(input: AddSeatsInput): Promise<AddSeatsResult> {
-    const MAX_PG_INT32 = 2_147_483_647;
-
     return this.prisma.$transaction(async (tx) => {
-      const updated = await tx.event.updateMany({
-        where: {
-          id: input.eventId,
-          deletedAt: null,
-          startsAt: { gt: input.now },
-          seatsAvailable: { lte: MAX_PG_INT32 - input.seats },
-        },
-        data: {
-          seatsAvailable: { increment: input.seats },
-        },
-      });
+      // Lock the Event row first (matching createConfirmedBooking's lock order)
+      // so concurrent bookings/cancellations cannot invalidate the capacity sum.
+      const lockedRows = await tx.$queryRaw<
+        Array<{
+          id: number;
+          seatsAvailable: number;
+          startsAt: Date;
+          deletedAt: Date | null;
+        }>
+      >`
+        SELECT id, "seatsAvailable", "startsAt", "deletedAt"
+        FROM "Event"
+        WHERE id = ${input.eventId}
+        FOR UPDATE
+      `;
 
-      if (updated.count === 1) {
-        const event = await tx.event.findUniqueOrThrow({
-          where: { id: input.eventId },
-        });
-        return { outcome: 'added', event };
-      }
-
-      const existing = await tx.event.findFirst({
-        where: { id: input.eventId, deletedAt: null },
-      });
-
-      if (!existing) {
+      const existing = lockedRows[0];
+      if (!existing || existing.deletedAt !== null) {
         return { outcome: 'event_not_found' };
       }
 
@@ -195,7 +188,32 @@ export class PrismaEventRepository implements EventRepository {
         return { outcome: 'event_started' };
       }
 
-      return { outcome: 'seat_limit_exceeded' };
+      const confirmedAggregate = await tx.booking.aggregate({
+        where: {
+          eventId: input.eventId,
+          status: 'CONFIRMED',
+        },
+        _sum: {
+          tickets: true,
+        },
+      });
+
+      const confirmedTickets = BigInt(confirmedAggregate._sum.tickets ?? 0);
+      const totalCapacity =
+        BigInt(existing.seatsAvailable) + confirmedTickets + BigInt(input.seats);
+
+      if (totalCapacity > BigInt(MAX_PG_INT32)) {
+        return { outcome: 'seat_limit_exceeded' };
+      }
+
+      const event = await tx.event.update({
+        where: { id: input.eventId },
+        data: {
+          seatsAvailable: { increment: input.seats },
+        },
+      });
+
+      return { outcome: 'added', event };
     });
   }
 }
