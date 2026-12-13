@@ -6,7 +6,7 @@ Navigation hub for specifications, architecture decisions, development history, 
 
 - [requirements.md](requirements.md) — Core assessment requirements, API contracts, data models, and business rules.
 - [design-spec.md](design-spec.md) — UI design tokens, glassmorphism rules, and component specifications derived from `design/`.
-- [decisions.md](decisions.md) — Architecture Decision Records (`ADR-001` through `ADR-031`).
+- [decisions.md](decisions.md) — Architecture Decision Records (`ADR-001` through `ADR-032`).
 - [commit-history.md](commit-history.md) — Complete 80-commit Git history, diffs, uncommitted working tree status, and attribution audit.
 - [tdd-history.md](tdd-history.md) — Chronological Red → Green → Refactor cycles with transcript and commit evidence.
 - [ai-session-index.md](ai-session-index.md) — Inventory of available and missing AI conversation exports in `prompts/`.

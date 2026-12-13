@@ -69,3 +69,22 @@ All 15 screenshots exist and were refreshed after all fixes (`01`–`12` at `144
 - [05-booking-modal.png](../screenshots/05-booking-modal.png), [06-my-bookings.png](../screenshots/06-my-bookings.png), [07-cancel-booking.png](../screenshots/07-cancel-booking.png)
 - [08-admin-dashboard.png](../screenshots/08-admin-dashboard.png), [09-add-event.png](../screenshots/09-add-event.png), [10-edit-event.png](../screenshots/10-edit-event.png), [11-add-seats.png](../screenshots/11-add-seats.png), [12-delete-event.png](../screenshots/12-delete-event.png)
 - [13-mobile-events.png](../screenshots/13-mobile-events.png), [14-mobile-filters.png](../screenshots/14-mobile-filters.png), [15-mobile-booking.png](../screenshots/15-mobile-booking.png)
+
+---
+
+## Live Production Smoke Test (`https://encore-roh4n12.onrender.com`)
+
+Performed on `2026-12-13` (UTC) using the same isolated Playwright + headless Chromium environment against the live Render deployment (`b0b2bc3`, Singapore). All checks were **strictly non-destructive** (read-only HTTP requests and public route navigation only; no accounts registered, no events created, and no bookings submitted).
+
+| Check | Target / Condition | Observed Result | Status |
+| :--- | :--- | :--- | :---: |
+| Health endpoint | `GET /api/health` | `200 OK` (`496ms`), `{"status":"ok"}` | PASS |
+| Protected Events API | `GET /api/events` (unauthenticated) | `401 Unauthorized` (`106ms`), `{"error":{"code":"UNAUTHENTICATED","message":"Authentication required"}}` | PASS |
+| Non-existent Bookings root | `GET /api/bookings` (unauthenticated) | `404 Not Found` (`114ms`, expected; API exposes `/api/bookings/me`) | PASS |
+| Root & HTTPS | `https://encore-roh4n12.onrender.com/` | Redirects to `/login` over HTTPS (`1365ms`), title `Sign in · Encore`, `h1` `Welcome to Encore` | PASS |
+| Auth UI tabs | `/login` Sign in & Register tabs | Sign in form renders; switching to Register displays `Name` input & `Register` button (not submitted) | PASS |
+| Client route guards | Direct `/events`, `/bookings`, `/admin` | All three redirect unauthenticated visitors to `/login` | PASS |
+| Asset & runtime health | Console, `pageerror`, network `>= 400` | `0` console errors, `0` page errors, `0` failed asset responses | PASS |
+| Responsive layout | `/login` at `390×844`, `1366×768`, `1920×1080` | `scrollWidth === innerWidth` (`overflowX: false` on all 3 viewports) | PASS |
+
+> **Scope Limitation:** Production booking, cancellation, and admin CRUD mutations were intentionally not executed against the live Render database during this smoke test.

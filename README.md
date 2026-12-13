@@ -1,11 +1,17 @@
 # Encore — Event Ticket Booking System
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Render-46E3B7?style=flat-square)](https://encore-roh4n12.onrender.com)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Ticket--Booking--System-181717?style=flat-square)](https://github.com/ROH4N12/Ticket-Booking-System)
+
 Encore is a full-stack event ticket booking platform built for the Incubyte software engineering assessment. It supports authenticated customer event discovery, multi-criteria filtering, concurrency-safe ticket reservations and cancellations, and role-gated administrator event and seat management.
+
+**Live Application:** [https://encore-roh4n12.onrender.com](https://encore-roh4n12.onrender.com) · **Health Check:** [`/api/health`](https://encore-roh4n12.onrender.com/api/health)
 
 ![Encore Events Dashboard](docs/screenshots/03-events-dashboard.png)
 
 | Section | Jump To |
 | :--- | :--- |
+| Deployed Application | [Live Demo](#live-demo) |
 | Setup & Local Run | [Getting Started](#getting-started) |
 | Capabilities | [Features](#features) |
 | System Design | [Architecture](#architecture) |
@@ -14,6 +20,25 @@ Encore is a full-stack event ticket booking platform built for the Incubyte soft
 | UI Gallery | [Application Screenshots](#application-screenshots) |
 | AI Workflow & Reflection | [My AI Usage](#my-ai-usage) |
 | Technical Reports | [Documentation](#documentation) |
+
+---
+
+## Live Demo
+
+- **Live Application:** [https://encore-roh4n12.onrender.com](https://encore-roh4n12.onrender.com)
+- **Health Endpoint:** [https://encore-roh4n12.onrender.com/api/health](https://encore-roh4n12.onrender.com/api/health)
+- **GitHub Repository:** [https://github.com/ROH4N12/Ticket-Booking-System](https://github.com/ROH4N12/Ticket-Booking-System)
+
+> [!NOTE]
+> **Cold-Start Notice:** The live deployment runs on Render's Free tier. If the service has been idle, the first request may take **30–60 seconds** while the container wakes up. Subsequent requests respond normally.
+> **Database Notice:** The hosted Render PostgreSQL Free-tier database is ephemeral for assessment demonstration and expires on **12 January 2027**.
+
+### Deployment Architecture
+
+- **Hosting Provider & Region:** Render (Singapore), automatic deployment from `main` (deployed commit `b0b2bc3`).
+- **Runtime & Serving Model:** Node.js `22.22.2`, Express API + React/Vite production build served from the same origin (`https://encore-roh4n12.onrender.com`).
+- **Persistence:** Render PostgreSQL (`Free` plan) with Prisma migrations and administrator seeding executed during startup via Render environment configuration (no repository source code was modified for hosting).
+- **Verified Production Smoke Checks:** Non-destructive Playwright + HTTP verification confirmed HTTPS delivery, `GET /api/health` (`200 {"status":"ok"}`), `GET /api/events` unauthenticated rejection (`401 UNAUTHENTICATED`), direct `/events`, `/bookings`, and `/admin` redirects to `/login`, clean Login/Register UI rendering without console or asset errors, and zero horizontal overflow across `390×844`, `1366×768`, and `1920×1080`. Production booking and cancellation workflows have not been independently executed against the live database.
 
 ---
 
@@ -429,7 +454,7 @@ Reviewing every AI change against real PostgreSQL transactions and a real browse
 | [docs/README.md](docs/README.md) | Documentation navigation index |
 | [docs/requirements.md](docs/requirements.md) | Assessment requirements and business rules |
 | [docs/design-spec.md](docs/design-spec.md) | UI design tokens and component specification |
-| [docs/decisions.md](docs/decisions.md) | Architecture Decision Records (`ADR-001`–`ADR-031`) |
+| [docs/decisions.md](docs/decisions.md) | Architecture Decision Records (`ADR-001`–`ADR-032`) |
 | [docs/commit-history.md](docs/commit-history.md) | Complete 80-commit Git history & attribution audit |
 | [docs/tdd-history.md](docs/tdd-history.md) | Chronological Red → Green → Refactor cycles |
 | [docs/test-report.md](docs/test-report.md) | Consolidated assessment test report |

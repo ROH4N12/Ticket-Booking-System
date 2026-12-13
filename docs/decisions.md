@@ -372,3 +372,16 @@ This document records architectural and technical decisions for the Event Ticket
   3. **Deadlock Avoidance:** `createConfirmedBooking` locks `Event` then inserts `Booking`; `addSeats` locks `Event` then performs a lock-free `SELECT SUM(tickets)` on `Booking`; `cancelConfirmedBooking` locks `Booking` then `Event`. Because `addSeats` never acquires row locks on `Booking`, no lock cycle can form. Concurrent `createConfirmedBooking` transactions serialize on the `Event` row lock before `addSeats` reads the aggregate; concurrent `cancelConfirmedBooking` transactions either commit before `addSeats` locks `Event` or remain uncommitted so `addSeats` still sees their tickets as `CONFIRMED` and preserves headroom for the impending seat restoration.
   4. **Pre-existing Invalid State:** If an event already violates the invariant, any `addSeats` call returns `seat_limit_exceeded` (`400 VALIDATION_ERROR`) without mutating existing user or booking data.
 - **Trade-offs:** `addSeats` serializes with concurrent bookings/cancellations on the same event row via `SELECT ... FOR UPDATE`, which is negligible for an admin-only operation and avoids `SERIALIZABLE` retry complexity.
+
+---
+
+## ADR-032: Production Deployment on Render (Same-Origin Serving & Ephemeral PostgreSQL)
+
+- **Status:** Accepted
+- **Date:** 2026-12-13
+- **Context:** After completing all local TDD cycles, concurrency fixes (`ADR-031`), and fresh-clone verification, the Encore application was deployed publicly for assessment evaluation without altering application source code (`b0b2bc3`).
+- **Decision:**
+  1. **Hosting & Same-Origin Architecture:** Deploy the React/Vite production bundle and Express/Prisma backend together on Render (Singapore region, Free plan, Node.js `22.22.2`) at `https://encore-roh4n12.onrender.com`, served through a single origin so relative `/api` requests work without cross-origin CORS configuration.
+  2. **Database & Startup Lifecycle:** Provision Render PostgreSQL (Free plan, **expires `12 January 2027`**). Execute Prisma migrations and idempotent administrator seeding (`seed:admin`) during startup using Render-managed environment variables (no secrets committed to Git).
+  3. **Deployment Assistance Transparency:** Render dashboard configuration and deployment troubleshooting were assisted using ChatGPT browser guidance without modifying repository application code.
+- **Trade-offs:** Free-tier web services sleep after inactivity (`30–60s` cold start) and the Free-tier PostgreSQL instance expires on `12 January 2027`. Same-origin serving via external Render configuration works for deployment, though adding an explicit Express static-file/SPA fallback in `backend/src/app.ts` is recommended for repository self-containment (see post-deployment review).

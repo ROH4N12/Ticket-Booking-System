@@ -23,5 +23,6 @@ This index catalogs all identifiable AI-assisted development sessions for the **
 
 | # | AI Tool | Session Date(s) | Development Topic | Target Directory | Availability Status | Notes |
 | :-: | :--- | :--- | :--- | :--- | :--- | :--- |
-| 7 | Google Antigravity (Browser Subagent #2: `a3dcf699`) | 2026-12-13 (15:54 IST) | Second Chrome DevTools verification attempt (blocked by `DevToolsActivePort ENOENT`) | `prompts/antigravity/` | **Unavailable** (`transcript.jsonl` not present on disk) | Cannot be fabricated |
-| 8 | Google Antigravity (Closing Export) | 2026-12-13 | Final documentation, Word report, and audit turns (after `step_index` 2225) | `prompts/antigravity/` | **Pending session completion** | Re-export redacted `session-16e1d4d6` after this session completes |
+| 7 | Google Antigravity (Browser Subagent #2: `a3dcf699`) | 7 | Google Antigravity (Browser Subagent #2: `a3dcf699`) | 2026-12-13 (15:54 IST) | Second Chrome DevTools verification attempt (blocked by `DevToolsActivePort ENOENT`) | `prompts/antigravity/` | **Unavailable** (`transcript.jsonl` not present on disk) | Cannot be fabricated |
+| 8 | ChatGPT (Render Deployment Session) | 2026-12-13 | Render web service + PostgreSQL deployment & troubleshooting | `prompts/chatgpt/` | **Pending export** (performed via ChatGPT browser UI after `chatgpt prompts.pdf`) | Documented in `ADR-032` and `docs/ai-usage-log.md` |
+| 9 | Google Antigravity (Closing Export) | 2026-12-13 | Final documentation, Word report, production smoke test, and audit turns | `prompts/antigravity/` | **Pending session completion** | Re-export redacted `session-16e1d4d6` after this session completes |
