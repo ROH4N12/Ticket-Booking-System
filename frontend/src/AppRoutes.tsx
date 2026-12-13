@@ -3,6 +3,7 @@ import { AppShell } from './components/AppShell';
 import { GlowBackground } from './components/GlowBackground';
 import { EventsRoute } from './pages/EventsRoute';
 import { LoginPage } from './pages/LoginPage';
+import { MyBookingsPage } from './pages/MyBookingsPage';
 import { AdminRoute } from './routes/AdminRoute';
 import { GuestRoute } from './routes/GuestRoute';
 import { ProtectedRoute } from './routes/ProtectedRoute';
@@ -54,15 +55,7 @@ export function AppRoutes() {
         }
       >
         <Route path="/events" element={<EventsRoute />} />
-        <Route
-          path="/bookings"
-          element={
-            <PagePlaceholder
-              title="My Bookings"
-              description="Your booked tickets and cancellations will be built here."
-            />
-          }
-        />
+        <Route path="/bookings" element={<MyBookingsPage />} />
         <Route
           path="/admin"
           element={
