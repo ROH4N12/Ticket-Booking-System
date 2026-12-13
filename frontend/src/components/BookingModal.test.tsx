@@ -110,7 +110,7 @@ describe('BookingModal', () => {
       screen.getByText(/Walt Disney Concert Hall, Los Angeles/)
     ).toBeInTheDocument();
     expect(screen.getByText(/18 Dec 2026, 8:00 PM/)).toBeInTheDocument();
-    expect(screen.getByText('$85.00')).toBeInTheDocument();
+    expect(screen.getAllByText('$85.00').length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('per ticket')).toBeInTheDocument();
     expect(screen.getAllByText('18 seats left').length).toBeGreaterThanOrEqual(1);
   });

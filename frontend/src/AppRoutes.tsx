@@ -1,7 +1,7 @@
 import { Link, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/AppShell';
 import { GlowBackground } from './components/GlowBackground';
-import { EventsPage } from './pages/EventsPage';
+import { EventsRoute } from './pages/EventsRoute';
 import { LoginPage } from './pages/LoginPage';
 import { AdminRoute } from './routes/AdminRoute';
 import { GuestRoute } from './routes/GuestRoute';
@@ -53,7 +53,7 @@ export function AppRoutes() {
           </ProtectedRoute>
         }
       >
-        <Route path="/events" element={<EventsPage />} />
+        <Route path="/events" element={<EventsRoute />} />
         <Route
           path="/bookings"
           element={

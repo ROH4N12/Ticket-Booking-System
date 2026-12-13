@@ -22,6 +22,8 @@ import {
 export interface EventsPageProps {
   onBook?: (event: EventDto) => void;
   now?: Date;
+  reloadToken?: number;
+  onEventsLoaded?: (events: EventDto[]) => void;
 }
 
 function formatErrorMessage(error: unknown): string {
@@ -31,7 +33,12 @@ function formatErrorMessage(error: unknown): string {
   return friendlyMessage(error);
 }
 
-export function EventsPage({ onBook, now: injectedNow }: EventsPageProps) {
+export function EventsPage({
+  onBook,
+  now: injectedNow,
+  reloadToken = 0,
+  onEventsLoaded,
+}: EventsPageProps) {
   const { api } = useAuth();
   const now = useNow(injectedNow);
   const [searchParams, setSearchParams] = useSearchParams();
@@ -50,6 +57,8 @@ export function EventsPage({ onBook, now: injectedNow }: EventsPageProps) {
 
   const requestCounterRef = useRef(0);
   const isMountedRef = useRef(true);
+  const onEventsLoadedRef = useRef(onEventsLoaded);
+  onEventsLoadedRef.current = onEventsLoaded;
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -104,6 +113,7 @@ export function EventsPage({ onBook, now: injectedNow }: EventsPageProps) {
         setEvents(res.events);
         setHasLoadedOnce(true);
         setIsLoading(false);
+        onEventsLoadedRef.current?.(res.events);
       })
       .catch((err) => {
         if (!isMountedRef.current || requestId !== requestCounterRef.current) {
@@ -113,7 +123,7 @@ export function EventsPage({ onBook, now: injectedNow }: EventsPageProps) {
         setHasLoadedOnce(true);
         setIsLoading(false);
       });
-  }, [api, appliedFilters, reloadTick]);
+  }, [api, appliedFilters, reloadTick, reloadToken]);
 
   function handleFilterChange(next: EventFilters) {
     setDraftFilters(next);
@@ -138,7 +148,10 @@ export function EventsPage({ onBook, now: injectedNow }: EventsPageProps) {
 
   return (
     <section className="space-y-6">
-      <h1 className="font-display text-3xl font-semibold text-ivory">
+      <h1
+        tabIndex={-1}
+        className="font-display text-3xl font-semibold text-ivory focus:outline-none"
+      >
         Upcoming events
       </h1>
 
