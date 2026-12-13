@@ -168,7 +168,7 @@ export function AdminEventsPage({
         <button
           type="button"
           onClick={() => onAddEvent?.()}
-          className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-brass px-5 py-2.5 text-sm font-semibold text-ink transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:w-auto"
+          className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-brass px-5 py-2.5 text-sm font-semibold text-ink transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:min-h-0 sm:w-auto"
         >
           <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Add Event</span>
@@ -233,7 +233,7 @@ export function AdminEventsPage({
                 placeholder="Filter by event or venue..."
                 value={filterText}
                 onChange={(e) => setFilterText(e.target.value)}
-                className="w-full rounded-full border border-white/15 bg-input py-2.5 pr-4 pl-10 text-sm text-ivory transition-colors placeholder:text-mist/70 hover:border-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                className="min-h-11 w-full rounded-full border border-white/15 bg-input py-2.5 pr-4 pl-10 text-sm text-ivory transition-colors placeholder:text-mist/70 hover:border-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:min-h-0"
               />
             </div>
 

@@ -15,10 +15,12 @@ const MAX_TOASTS = 3;
 
 export interface ToastContextValue {
   showToast: (message: string) => void;
+  clearToasts: () => void;
 }
 
 const NOOP_TOAST_CONTEXT: ToastContextValue = {
   showToast: () => {},
+  clearToasts: () => {},
 };
 
 const ToastContext = createContext<ToastContextValue>(NOOP_TOAST_CONTEXT);
@@ -92,6 +94,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     [clearTimer, scheduleTimer]
   );
 
+  const clearToasts = useCallback(() => {
+    timersRef.current.forEach((timer) => clearTimeout(timer));
+    timersRef.current.clear();
+    toastsRef.current = [];
+    setToasts([]);
+  }, []);
+
   useEffect(() => {
     const timers = timersRef.current;
     return () => {
@@ -100,7 +109,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const value = useMemo(() => ({ showToast }), [showToast]);
+  const value = useMemo(
+    () => ({ showToast, clearToasts }),
+    [showToast, clearToasts]
+  );
 
   return (
     <ToastContext.Provider value={value}>

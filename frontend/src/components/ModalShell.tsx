@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
+import { createPortal } from 'react-dom';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 import { useScrollLock } from '../hooks/useScrollLock';
 
@@ -41,7 +42,7 @@ export function ModalShell({
     };
   }, [disableDismiss, onClose]);
 
-  return (
+  return createPortal(
     <div
       onClick={(e) => {
         if (e.target === e.currentTarget && !disableDismiss) {
@@ -63,6 +64,7 @@ export function ModalShell({
         />
         {children}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

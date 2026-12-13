@@ -87,6 +87,9 @@ export function EventsPage({
   );
 
   useEffect(() => {
+    if (debouncedQ !== draftFilters.q) {
+      return;
+    }
     if (debouncedQ.trim() === appliedFilters.q) {
       return;
     }
@@ -141,7 +144,11 @@ export function EventsPage({
 
   function handleReset() {
     setDraftFilters(EMPTY_FILTERS);
-    setSearchParams(new URLSearchParams(), { replace: true });
+    const nextParams = new URLSearchParams(searchParams);
+    for (const key of ['q', 'category', 'from', 'to', 'min', 'max']) {
+      nextParams.delete(key);
+    }
+    setSearchParams(nextParams, { replace: true });
   }
 
   const activeFilters = hasActiveFilters(appliedFilters);

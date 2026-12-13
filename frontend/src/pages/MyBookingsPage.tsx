@@ -153,7 +153,7 @@ export function MyBookingsPage({ now: injectedNow }: MyBookingsPageProps) {
 
         <Link
           to="/events"
-          className="inline-flex items-center justify-center rounded-full bg-brass px-5 py-2.5 text-sm font-semibold text-ink transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+          className="inline-flex min-h-11 items-center justify-center rounded-full bg-brass px-5 py-2.5 text-sm font-semibold text-ink transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:min-h-0"
         >
           Browse Events
         </Link>
@@ -199,7 +199,7 @@ export function MyBookingsPage({ now: injectedNow }: MyBookingsPageProps) {
           </p>
           <Link
             to="/events"
-            className="mt-5 inline-flex w-full justify-center rounded-full bg-brass px-6 py-2.5 text-sm font-semibold text-ink transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:w-auto"
+            className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-brass px-6 py-2.5 text-sm font-semibold text-ink transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:min-h-0 sm:w-auto"
           >
             Browse events
           </Link>

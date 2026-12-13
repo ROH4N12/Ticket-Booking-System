@@ -11,7 +11,7 @@
 
   --color-available: #34D399;
   --color-few: #FBBF24;
-  --color-soldout: #FDA4AF;
+  --color-soldout: #FFB5BF;
   --color-cancelled: #B8C4D4;
 
   /* estimated from PNG screenshots */
@@ -53,10 +53,14 @@
     color: var(--color-ivory);
   }
 
+  input[type='date'],
+  input[type='datetime-local'] {
+    color-scheme: dark;
+  }
+
   input[type='date']::-webkit-calendar-picker-indicator,
   input[type='datetime-local']::-webkit-calendar-picker-indicator {
-    filter: invert(0.92) sepia(0.18) saturate(0.85) hue-rotate(355deg);
-    opacity: 0.85;
+    opacity: 0.9;
     cursor: pointer;
     transition: opacity 150ms ease;
   }

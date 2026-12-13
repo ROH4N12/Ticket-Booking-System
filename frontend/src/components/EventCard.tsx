@@ -105,7 +105,7 @@ export function EventCard({ event, now, onBook }: EventCardProps) {
           type="button"
           aria-label={`Book Tickets for ${event.name}`}
           onClick={() => onBook(event)}
-          className="mt-4 w-full rounded-full bg-brass px-4 py-2.5 text-sm font-semibold text-ink transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+          className="mt-4 min-h-11 w-full rounded-full bg-brass px-4 py-2.5 text-sm font-semibold text-ink transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass sm:min-h-0"
         >
           Book Tickets
         </button>
@@ -113,7 +113,7 @@ export function EventCard({ event, now, onBook }: EventCardProps) {
         <button
           type="button"
           disabled
-          className={`mt-4 w-full cursor-not-allowed rounded-full border px-4 py-2.5 text-sm font-semibold text-mist ${
+          className={`mt-4 min-h-11 w-full cursor-not-allowed rounded-full border px-4 py-2.5 text-sm font-semibold text-mist sm:min-h-0 ${
             status === 'sold_out'
               ? 'border-soldout/25 bg-oxblood/25'
               : 'border-white/10 bg-ink/50'

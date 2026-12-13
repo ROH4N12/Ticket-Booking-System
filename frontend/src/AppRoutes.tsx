@@ -1,6 +1,9 @@
+import { useEffect, useRef } from 'react';
 import { Link, Navigate, Route, Routes } from 'react-router-dom';
+import { useAuth } from './auth/AuthProvider';
 import { AppShell } from './components/AppShell';
 import { GlowBackground } from './components/GlowBackground';
+import { useToast } from './components/toast/ToastProvider';
 import { useDocumentTitle } from './hooks/useDocumentTitle';
 import { AdminEventsRoute } from './pages/AdminEventsRoute';
 import { EventsRoute } from './pages/EventsRoute';
@@ -30,6 +33,21 @@ function NotFoundPage() {
 }
 
 export function AppRoutes() {
+  const { user, token } = useAuth();
+  const { clearToasts } = useToast();
+  const prevAuthKeyRef = useRef<string | null | undefined>(undefined);
+
+  useEffect(() => {
+    const authKey = user && token ? `${user.id}:${token}` : null;
+    if (
+      prevAuthKeyRef.current !== undefined &&
+      prevAuthKeyRef.current !== authKey
+    ) {
+      clearToasts();
+    }
+    prevAuthKeyRef.current = authKey;
+  }, [user, token, clearToasts]);
+
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/events" replace />} />
