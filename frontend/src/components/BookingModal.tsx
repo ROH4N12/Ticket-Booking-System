@@ -212,15 +212,19 @@ export function BookingModal({
           onClose();
         }
       }}
-      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/75 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/80 backdrop-blur-md sm:items-center sm:p-4"
     >
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={confirmedBooking ? undefined : headingId}
-        className="glass-strong w-full max-w-md rounded-t-3xl p-6 text-ivory sm:rounded-2xl"
+        className="glass-strong w-full max-w-md rounded-t-3xl p-5 text-ivory sm:rounded-2xl sm:p-6"
       >
+        <div
+          aria-hidden="true"
+          className="mx-auto mb-4 h-1 w-10 rounded-full bg-white/25 sm:hidden"
+        />
         {confirmedBooking ? (
           <div className="space-y-5 text-center">
             <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-available/30 bg-available/15 text-available">
@@ -312,11 +316,11 @@ export function BookingModal({
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
             {renderHeader(true)}
 
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-white/15 bg-white/5 p-3">
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-white/15 bg-input/70 p-3.5">
               <div className="flex items-center gap-3">
                 <div
                   aria-hidden="true"
-                  className={`flex h-12 w-14 shrink-0 items-center justify-center rounded-lg border border-white/10 ${art.gradientClass}`}
+                  className={`flex h-12 w-16 shrink-0 items-center justify-center rounded-lg border border-white/10 ${art.gradientClass}`}
                 >
                   <CategoryIcon
                     className="h-5 w-5 text-ivory/85"
@@ -330,14 +334,14 @@ export function BookingModal({
               </div>
 
               <div className="text-right">
-                <p className="text-base font-semibold text-ivory">
+                <p className="text-lg font-semibold text-ivory">
                   {formatPriceCents(event.priceCents)}
                 </p>
                 <p className="text-xs text-mist">per ticket</p>
               </div>
             </div>
 
-            <div className="rounded-xl border border-white/15 bg-white/5 p-3.5">
+            <div className="rounded-xl border border-white/15 bg-input/70 p-3.5">
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <label
@@ -357,7 +361,7 @@ export function BookingModal({
                     aria-label="Decrease tickets"
                     disabled={isSubmitting || (parsed.ok && numericValue <= 1)}
                     onClick={() => handleStep(-1)}
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/10 text-ivory transition-colors hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-ivory transition-colors hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
                   >
                     <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
@@ -372,8 +376,10 @@ export function BookingModal({
                     onChange={(e) => handleTicketTextChange(e.target.value)}
                     aria-invalid={!parsed.ok ? true : undefined}
                     aria-describedby={!parsed.ok ? ticketErrorId : undefined}
-                    className={`w-14 rounded-lg border bg-input py-1.5 text-center text-sm font-semibold text-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
-                      !parsed.ok ? 'border-soldout/60' : 'border-white/20'
+                    className={`w-14 rounded-xl border bg-input py-1.5 text-center text-sm font-semibold text-ivory transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass ${
+                      !parsed.ok
+                        ? 'border-soldout/60'
+                        : 'border-white/20 hover:border-white/30'
                     }`}
                   />
 
@@ -385,7 +391,7 @@ export function BookingModal({
                       (parsed.ok && numericValue >= event.seatsAvailable)
                     }
                     onClick={() => handleStep(1)}
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/10 text-ivory transition-colors hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-ivory transition-colors hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass"
                   >
                     <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
@@ -427,7 +433,7 @@ export function BookingModal({
               </div>
               <div className="flex items-center justify-between text-base font-semibold">
                 <span className="text-ivory">Total</span>
-                <span className="text-brass">
+                <span className="text-lg font-semibold text-brass">
                   {parsed.ok
                     ? formatPriceCents(totalCents(event.priceCents, parsed.value))
                     : '—'}
